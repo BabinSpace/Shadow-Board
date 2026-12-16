@@ -241,7 +241,7 @@ details[open]>summary .fold{transform:rotate(90deg)}
 .dims small{font-size:15px;color:var(--mute)}
 textarea.code{font:13px/1.4 ui-monospace,monospace;min-height:160px}
 #camSheet{z-index:35}#camVid{width:100%;max-height:58vh;background:#000;border-radius:10px;display:block;object-fit:contain}
-.camwrap{position:relative}#camCount{position:absolute;inset:0;display:grid;place-items:center;font:700 min(30vw,180px)/1 "Inter Tight",sans-serif;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6);pointer-events:none}
+.camwrap{position:relative}#camOv{position:absolute;left:0;top:0;pointer-events:none}#camCount{position:absolute;inset:0;display:grid;place-items:center;font:700 min(30vw,180px)/1 "Inter Tight",sans-serif;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6);pointer-events:none}
 .rlist{display:grid;gap:12px}
 .rcard{border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .rcard .foam{border-radius:0;aspect-ratio:16/7;padding:12px}
@@ -286,7 +286,8 @@ details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[o
 </div></div>
 <div class="sheet" id="camSheet" role="dialog" aria-modal="true" aria-labelledby="camTitle"><div class="in">
   <div class="dhead"><h2 id="camTitle">Camera</h2><button id="camClose">Cancel</button></div>
-  <div class="camwrap"><video id="camVid" autoplay playsinline muted></video><div id="camCount" aria-live="assertive"></div></div>
+  <div class="camwrap"><video id="camVid" autoplay playsinline muted></video><canvas id="camOv" aria-hidden="true"></canvas><div id="camCount" aria-live="assertive"></div></div>
+  <label class="chk" id="camAutoBox"><input type="checkbox" id="camAuto" checked> Auto-capture when the paper fills the frame for 1 second</label>
   <div class="sl"><label for="camTimer">Timer</label><output id="oTimer"></output><input type="range" id="camTimer" min="0" max="10" step="1" value="0"></div>
   <p class="note">Hold the camera square over the paper with the whole sheet in view.</p>
   <div class="row"><div id="camSelBox" hidden><label for="camSel">Camera</label><select id="camSel"></select></div><button id="camShot" class="pri" style="align-self:end">Capture</button></div>
@@ -370,19 +371,19 @@ function setPhoto(canvas){const max=1600,sc=Math.min(1,max/Math.max(canvas.width
   c.width=Math.round(canvas.width*sc);c.height=Math.round(canvas.height*sc);c.getContext('2d').drawImage(canvas,0,0,c.width,c.height);
   S.photoCanvas=c;S.photo=c.getContext('2d').getImageData(0,0,c.width,c.height);S.pw=c.width;S.ph=c.height;S.notches=[];S.pick=null;
   S.corners=detectPaper();runRect();}
-function detectPaper(){const sc=Math.min(1,520/Math.max(S.pw,S.ph)),w=Math.round(S.pw*sc),h=Math.round(S.ph*sc);
-  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(S.photoCanvas,0,0,w,h);const d=x.getImageData(0,0,w,h).data;
+function findQuad(src,W,H,maxDim){const sc=Math.min(1,maxDim/Math.max(W,H)),w=Math.round(W*sc),h=Math.round(H*sc);
+  const c=findQuad.c||(findQuad.c=document.createElement('canvas'));c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0,w,h);const d=x.getImageData(0,0,w,h).data;
   const g=new Uint8Array(w*h),hist=new Array(256).fill(0);for(let i=0;i<w*h;i++){const v=(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)|0;g[i]=v;hist[v]++}
   const t=otsu(hist,w*h);let m=new Uint8Array(w*h);for(let i=0;i<m.length;i++)m[i]=g[i]>t?1:0;m=erode(m,w,h,2);
-  const{lab,sizes}=label(m,w,h),id=largest(sizes);$('#msg').textContent='';
-  if(!id||sizes[id]<w*h*.08){$('#msg').textContent="Couldn't find the paper. Drag the four corners onto the sheet.";
-    return[[S.pw*.15,S.ph*.15],[S.pw*.85,S.ph*.15],[S.pw*.85,S.ph*.85],[S.pw*.15,S.ph*.85]]}
+  const{lab,sizes}=label(m,w,h),id=largest(sizes);if(!id||sizes[id]<w*h*.08)return null;
   const P=[];for(let y=0;y<h;y++){let l=-1,r=-1;for(let xx=0;xx<w;xx++)if(lab[y*w+xx]===id){if(l<0)l=xx;r=xx}if(l>=0){P.push([l,y]);if(r!==l)P.push([r,y])}}
-  const H=hull(P);let q=[H[0],H[0],H[0],H[0]];
-  H.forEach(p=>{if(p[0]+p[1]<q[0][0]+q[0][1])q[0]=p;if(p[0]-p[1]>q[1][0]-q[1][1])q[1]=p;if(p[0]+p[1]>q[2][0]+q[2][1])q[2]=p;if(p[0]-p[1]<q[3][0]-q[3][1])q[3]=p});
-  for(let it=0;it<4;it++)for(let k=0;k<4;k++){let best=polyArea(orderQuad(q)),bp=q[k];for(const p of H){const t2=q.slice();t2[k]=p;const a=polyArea(orderQuad(t2));if(a>best){best=a;bp=p}}q[k]=bp}
-  q=orderQuad(q);const e=2/sc;const cx=q.reduce((s,p)=>s+p[0],0)/4,cy=q.reduce((s,p)=>s+p[1],0)/4;
+  const H2=hull(P);if(H2.length<4)return null;let q=[H2[0],H2[0],H2[0],H2[0]];
+  H2.forEach(p=>{if(p[0]+p[1]<q[0][0]+q[0][1])q[0]=p;if(p[0]-p[1]>q[1][0]-q[1][1])q[1]=p;if(p[0]+p[1]>q[2][0]+q[2][1])q[2]=p;if(p[0]-p[1]<q[3][0]-q[3][1])q[3]=p});
+  for(let it=0;it<4;it++)for(let k=0;k<4;k++){let best=polyArea(orderQuad(q)),bp=q[k];for(const p of H2){const t2=q.slice();t2[k]=p;const a=polyArea(orderQuad(t2));if(a>best){best=a;bp=p}}q[k]=bp}
+  q=orderQuad(q);const e=2/sc,cx=q.reduce((s2,p)=>s2+p[0],0)/4,cy=q.reduce((s2,p)=>s2+p[1],0)/4;
   return q.map(([a,b])=>{const vx=a-cx,vy=b-cy,L=Math.hypot(vx,vy)||1;return[a/sc+vx/L*e,b/sc+vy/L*e]})}
+function detectPaper(){$('#msg').textContent='';const q=findQuad(S.photoCanvas,S.pw,S.ph,520);if(q)return q;
+  $('#msg').textContent="Couldn't find the paper. Drag the four corners onto the sheet.";return[[S.pw*.15,S.ph*.15],[S.pw*.85,S.ph*.15],[S.pw*.85,S.ph*.85],[S.pw*.15,S.ph*.85]]}
 function runRect(){const q=orderQuad(S.corners);S.corners=q;const L=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
   const horiz=(L(q[0],q[1])+L(q[3],q[2]))/2,vert=(L(q[0],q[3])+L(q[1],q[2]))/2;const[a,b]=PAPERS[S.paper];const sh=Math.min(a,b),lg=Math.max(a,b);
   const W=horiz>vert?lg:sh,H=horiz>vert?sh:lg;S.Wmm=W;S.Hmm=H;const ppm=Math.min(4.5,1150/Math.max(W,H));S.ppm=ppm;
@@ -907,8 +908,8 @@ async function startCam(id){stopCam();$('#camShot').disabled=true;$('#camMsg').t
     $('#camSel').innerHTML=devs.map((d,i)=>`<option value="${esc(d.deviceId)}"${d.deviceId===cur?' selected':''}>${esc(d.label||'Camera '+(i+1))}</option>`).join('');
     $('#camSelBox').hidden=devs.length<2;$('#camShot').disabled=false;$('#camMsg').textContent=''}
   catch(e){if(id){LS.set('camId','');return startCam('')}$('#camMsg').textContent=e.name==='NotAllowedError'?'Camera access is blocked. Allow the camera from the icon in the address bar, or use Choose photo.':e.name==='NotFoundError'?'No camera found on this computer. Use Choose photo instead.':'The camera could not start: '+(e.message||e.name)}}
-function openCam(title,cb){camCb=cb;$('#camTitle').textContent=title;$('#camSheet').classList.add('on');startCam(LS.get('camId',''))}
-function closeCam(){cancelCount();stopCam();$('#camSheet').classList.remove('on')}
+function openCam(title,cb,auto){camCb=cb;autoMode=!!auto;lastQ=null;holdStart=0;$('#camAutoBox').hidden=!autoMode;$('#camTitle').textContent=title;$('#camSheet').classList.add('on');startCam(LS.get('camId',''));clearInterval(autoTimer);if(autoMode)autoTimer=setInterval(autoTick,150)}
+function closeCam(){clearInterval(autoTimer);autoTimer=null;autoMode=false;drawOverlay('none',0);cancelCount();stopCam();$('#camSheet').classList.remove('on')}
 $('#camSel').onchange=e=>{LS.set('camId',e.target.value);startCam(e.target.value)};
 $('#camClose').onclick=closeCam;$('#camSheet').onclick=e=>{if(e.target.id==='camSheet')closeCam()};
 let camTick=null;const tset=()=>{const v=+$('#camTimer').value;$('#oTimer').textContent=v?v+' s':'Off'};
@@ -919,9 +920,33 @@ function snap(){const v=$('#camVid');if(!v.videoWidth)return;const c=document.cr
 $('#camShot').onclick=()=>{if(camTick){cancelCount();return}let n=+$('#camTimer').value;if(!n){snap();return}
   $('#camCount').textContent=n;$('#camShot').textContent='Cancel timer';camTick=setInterval(()=>{n--;if(n>0){$('#camCount').textContent=n;return}cancelCount();snap()},1000)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&camStream)closeCam()},true);
-$('#fCam').closest('label').addEventListener('click',e=>{if(!canWebcam)return;e.preventDefault();openCam('Photo to trace',useCanvas)});
+$('#fCam').closest('label').addEventListener('click',e=>{if(!canWebcam)return;e.preventDefault();openCam('Photo to trace',useCanvas,true)});
 $('#detailIn').addEventListener('click',e=>{const l=e.target.closest('label');if(!canWebcam||!W||!l||!l.contains($('#dCam')))return;e.preventDefault();
   openCam('Add a photo',async c=>{if(!W)return;const role=$('#dRole').value;W.photos.push({id:pid(),role,src:canvasJpeg(c,1400,.82),added:Date.now()});renderPhotos();await persist();$('#dMsg').textContent='Added a photo as '+role+'.'})},true);
+
+/* ---------- auto-capture guide frame ---------- */
+let autoMode=false,autoTimer=null,holdStart=0,lastQ=null;
+function guideRect(vw,vh){const[a,b]=PAPERS[S.paper],lg=Math.max(a,b),sh=Math.min(a,b),ar=vw>=vh?lg/sh:sh/lg;let fw=vw*.84,fh=fw/ar;if(fh>vh*.84){fh=vh*.84;fw=fh*ar}return{x:(vw-fw)/2,y:(vh-fh)/2,w:fw,h:fh}}
+function drawOverlay(state,prog){const v=$('#camVid'),cv=$('#camOv'),W=v.clientWidth,H=v.clientHeight,dpr=devicePixelRatio||1;
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px'}
+  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);if(!autoMode||!$('#camAuto').checked||!v.videoWidth)return;
+  const s=Math.min(W/v.videoWidth,H/v.videoHeight),ox=(W-v.videoWidth*s)/2,oy=(H-v.videoHeight*s)/2,g=guideRect(v.videoWidth,v.videoHeight),r={x:ox+g.x*s,y:oy+g.y*s,w:g.w*s,h:g.h*s};
+  x.fillStyle='rgba(0,0,0,.45)';x.beginPath();x.rect(ox,oy,v.videoWidth*s,v.videoHeight*s);x.rect(r.x,r.y,r.w,r.h);x.fill('evenodd');
+  const col=state==='hold'?'#2fd36b':state==='seen'?'#ffd400':'#ffffff';x.strokeStyle=col;x.lineWidth=2;x.setLineDash(state==='hold'?[]:[10,8]);x.strokeRect(r.x,r.y,r.w,r.h);x.setLineDash([]);
+  const L=Math.min(r.w,r.h)*.14;x.lineWidth=6;x.lineCap='round';
+  [[r.x,r.y,1,1],[r.x+r.w,r.y,-1,1],[r.x+r.w,r.y+r.h,-1,-1],[r.x,r.y+r.h,1,-1]].forEach(([cx,cy,dx,dy])=>{x.beginPath();x.moveTo(cx+dx*L,cy);x.lineTo(cx,cy);x.lineTo(cx,cy+dy*L);x.stroke()});
+  if(lastQ&&state!=='none'){x.lineWidth=2;x.beginPath();lastQ.forEach(([a,b],i)=>{const px=ox+a*s,py=oy+b*s;i?x.lineTo(px,py):x.moveTo(px,py)});x.closePath();x.stroke()}
+  if(state==='hold'&&prog>0){x.fillStyle='rgba(0,0,0,.5)';x.fillRect(r.x,r.y+r.h-14,r.w,14);x.fillStyle='#2fd36b';x.fillRect(r.x,r.y+r.h-14,r.w*prog,14)}}
+function autoTick(){const v=$('#camVid');if(!autoMode||camTick||!v.videoWidth)return;
+  if(!$('#camAuto').checked){lastQ=null;holdStart=0;drawOverlay('none',0);return}
+  const g=guideRect(v.videoWidth,v.videoHeight),q=findQuad(v,v.videoWidth,v.videoHeight,320);let state='none';
+  if(q){const sd=Math.min(g.w,g.h),gc=[[g.x,g.y],[g.x+g.w,g.y],[g.x+g.w,g.y+g.h],[g.x,g.y+g.h]],fits=q.every((p,i)=>Math.hypot(p[0]-gc[i][0],p[1]-gc[i][1])<sd*.11);
+    const still=lastQ&&q.every((p,i)=>Math.hypot(p[0]-lastQ[i][0],p[1]-lastQ[i][1])<sd*.03);state=fits?'hold':'seen';lastQ=q;
+    if(fits){if(!still||!holdStart)holdStart=performance.now()-(still?0:0)}else holdStart=0}else{lastQ=null;holdStart=0}
+  const prog=holdStart&&state==='hold'?Math.min(1,(performance.now()-holdStart)/1000):0;
+  $('#camMsg').textContent=state==='hold'?'Hold still…':state==='seen'?'Line the paper up with the frame.':'Fit the whole sheet inside the frame.';
+  drawOverlay(state,prog);if(state==='hold'&&prog>=1){holdStart=0;lastQ=null;snap()}}
+$('#camAuto').checked=LS.get('camAuto',true);$('#camAuto').onchange=e=>{LS.set('camAuto',e.target.checked);if(!e.target.checked)$('#camMsg').textContent=''};
 
 /* ---------- tabs ---------- */
 function show(v){const lib=v==='library';$('#viewTrace').style.display=lib?'none':'grid';$('#viewLib').style.display=lib?'grid':'none';
