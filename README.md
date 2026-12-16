@@ -96,6 +96,15 @@ Anyone using the app can send their traced tools in for review:
 2. **Library owner:** Library → **Review a submission**, pick the file. Each tool shows its outline, photos and
    details with **Approve** or **Reject**. Approved tools get a "Submitted by" line and sync to GitHub.
 
+## Welcome video
+
+The app opens with a demo video. People can tick **Don't show this again**, and the **Demo** button in the
+header opens it any time.
+
+To change the video, edit `welcome.json` in this repository (on GitHub: open the file, click the pencil,
+paste the new YouTube link into `videoUrl`, Commit changes). Anyone who hid the old video sees the new one
+once, then their "don't show again" choice applies to it.
+
 ## Updating the app
 
 Replace `index.html` in the repository, then change `VERSION` in `sw.js` (for example `sb-v2`)

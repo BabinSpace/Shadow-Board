@@ -43,6 +43,7 @@ main{max-width:1240px;margin:0 auto;padding:12px 16px 60px}
 </style>
 <header>
   <h1>Shadow <b>board</b></h1>
+  <button id="btnDemo" class="demo" aria-label="Watch the demo video"><span class="play" aria-hidden="true"></span><span class="dl">Demo</span></button>
   <div class="seg" role="tablist">
     <button id="tabTrace" aria-pressed="true">Trace</button>
     <button id="tabLib" aria-pressed="false">Library <span id="libCount"></span></button>
@@ -262,6 +263,11 @@ details[open]>summary .fold{transform:rotate(90deg)}
 textarea.code{font:13px/1.4 ui-monospace,monospace;min-height:160px}
 #camSheet{z-index:35}#camVid{width:100%;max-height:58vh;background:#000;border-radius:10px;display:block;object-fit:contain}
 .camwrap{position:relative}#camOv{position:absolute;left:0;top:0;pointer-events:none}#camCount{position:absolute;inset:0;display:grid;place-items:center;font:700 min(30vw,180px)/1 "Inter Tight",sans-serif;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6);pointer-events:none}
+.demo{flex:none;background:transparent;color:#fff;border-color:#444;display:inline-flex;align-items:center;gap:8px;min-height:40px}
+.play{width:0;height:0;border-left:9px solid var(--red);border-top:6px solid transparent;border-bottom:6px solid transparent}
+header h1{white-space:nowrap;flex:0 0 auto}header .seg{margin-left:auto}@media(max-width:460px){header .seg{flex:1 1 100%}header .seg button{flex:1}}@media(max-width:460px){.dl{display:none}.demo{padding:0 12px}header h1{font-size:20px}header{gap:8px}}
+#welcome{z-index:40}#welcome .in{max-width:860px}
+.vid{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .rlist{display:grid;gap:12px}
 .rcard{border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .rcard .foam{border-radius:0;aspect-ratio:16/7;padding:12px}
@@ -291,6 +297,14 @@ details.panel summary{cursor:pointer;list-style:none}details.panel summary::-web
 details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[open] summary h2::after{content:" ▾"}
 </style>
 <div class="sheet" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="in" id="detailIn"></div></div>
+<div class="sheet" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle"><div class="in">
+  <div class="dhead"><h2 id="wTitle">How Shadow board works</h2><button id="wClose">Close</button></div>
+  <p class="note" id="wNote"></p>
+  <div class="vid" id="wVideo"></div>
+  <p class="note">Video not playing? <a id="wLink" href="#" target="_blank" rel="noopener noreferrer">Watch it on YouTube</a>. You can open this again any time with the Demo button at the top.</p>
+  <label class="chk"><input type="checkbox" id="wSkip"> Don't show this again</label>
+  <div class="row"><button id="wStart" class="pri">Start using the app</button></div>
+</div></div>
 <div class="sheet" id="subSheet" role="dialog" aria-modal="true" aria-labelledby="subTitle"><div class="in">
   <div class="dhead"><h2 id="subTitle">Submit tools to the library</h2><button id="subClose">Close</button></div>
   <p class="note">Pick the tools you traced, then send the file to the library owner by text, email or Teams. They review it and approve what goes into the shared library.</p>
@@ -1015,6 +1029,20 @@ $('#selGo').onclick=()=>{const sel=tools.filter(t=>selSet.has(t.id)).sort(byName
   const files=[],used={};for(const t of sel){let base=slug(t.name);if(used[base])base+='_'+(++used[base]);else used[base]=1;
     if(fmt==='dxf')files.push({name:`${base}_shadow.dxf`,data:dxfFile(t)});else files.push({name:app?`${base}_${app.suffix}.svg`:`${base}_shadow.svg`,data:app?svgFile(t,app.stroke,app.name):svgFile(t)})}
   saveFile(`${tag}_${suffix}.zip`,makeZip(files),'application/zip');$('#selMsg').textContent=`Saved a ZIP with ${plural(n,'file')}.`+(app?' '+app.tip:'')};
+
+/* ---------- welcome video ---------- */
+const WELCOME_DEFAULT={videoUrl:'https://youtu.be/cLCeIunj8bQ',title:'How Shadow board works',note:'Shadow board is in beta. Watch this quick demo, then trace your first tool.'};
+let welcome=WELCOME_DEFAULT;
+const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/)||String(u||'').match(/^([A-Za-z0-9_-]{11})$/);return m?m[1]:''};
+function openWelcome(){const id=ytId(welcome.videoUrl);$('#wTitle').textContent=String(welcome.title||WELCOME_DEFAULT.title).slice(0,120);$('#wNote').textContent=String(welcome.note||'').slice(0,400);
+  $('#wVideo').innerHTML=id?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1" title="Shadow board demo video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`:'<p class="note" style="color:#fff;padding:20px">The demo video is not available right now.</p>';
+  $('#wLink').href=id?'https://youtu.be/'+id:'#';$('#wSkip').checked=LS.get('welcomeSeen','')===id&&!!id;$('#welcome').classList.add('on')}
+function closeWelcome(){const id=ytId(welcome.videoUrl);if($('#wSkip').checked)LS.set('welcomeSeen',id);else LS.set('welcomeSeen','');$('#wVideo').innerHTML='';$('#welcome').classList.remove('on')}
+$('#wClose').onclick=closeWelcome;$('#wStart').onclick=closeWelcome;$('#welcome').onclick=e=>{if(e.target.id==='welcome')closeWelcome()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#welcome').classList.contains('on'))closeWelcome()},true);
+$('#btnDemo').onclick=openWelcome;
+(async()=>{try{const r=await fetch('welcome.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&typeof j==='object'&&ytId(j.videoUrl))welcome=Object.assign({},WELCOME_DEFAULT,j)}}catch(e){}
+  if(LS.get('welcomeSeen','')!==ytId(welcome.videoUrl))openWelcome()})();
 
 /* ---------- tabs ---------- */
 function show(v){const lib=v==='library';$('#viewTrace').style.display=lib?'none':'grid';$('#viewLib').style.display=lib?'grid':'none';
