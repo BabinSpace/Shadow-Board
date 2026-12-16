@@ -45,13 +45,15 @@ pushed to this repository reaches Store users automatically.
 
 **Category:** Productivity (secondary: Utilities & tools)
 
+**Publisher display name** (set when you create the developer account): BABIN.SPACE
+
 **Price:** Free
 
 **Privacy policy URL:** https://babinspace.github.io/Shadow-Board/privacy.html
 
 **Website / support URL:** https://babinspace.github.io/Shadow-Board/ and https://github.com/BabinSpace/Shadow-Board/issues
 
-**Copyright and trademark info:** © 2026 James Babin. All rights reserved. Shadow Board is a trademark of James Babin.
+**Copyright and trademark info:** © 2026 BABIN.SPACE. All rights reserved. Shadow Board is a trademark of BABIN.SPACE.
 
 **Screenshots** (in this folder): `screenshot-wide-trace.png`, `screenshot-wide-library.png`, `screenshot-narrow-trace.png`, `screenshot-narrow-tool.png`
 
@@ -59,7 +61,7 @@ pushed to this repository reaches Store users automatically.
 
 ## Step by step
 
-1. **Create a free developer account.** Go to storedeveloper.microsoft.com, choose **Get started for free**, then **Individual developer**. Sign in with a personal Microsoft account and verify with your ID and a selfie.
+1. **Create a free developer account.** Go to storedeveloper.microsoft.com, choose **Get started for free**, then **Individual developer**. Sign in with a personal Microsoft account, enter **BABIN.SPACE** as the publisher display name (this is what customers see), and verify with your ID and a selfie. Your legal name is used only for verification.
 2. **Reserve the name.** In Partner Center, open **Apps and games → New product → MSIX or PWA app**, and reserve **Shadow Board** (or a backup name).
 3. **Copy your package details.** In the new product, open **Product management → Product identity**. Copy **Package/Identity/Name**, **Package/Identity/Publisher** and **Package/Properties/PublisherDisplayName**.
 4. **Build the package.** Go to pwabuilder.com, enter `https://babinspace.github.io/Shadow-Board/` and click **Start**. Then click **Package for stores → Windows**, paste the three values from step 3, set the version to `1.0.0`, and download the zip.
