@@ -77,6 +77,15 @@ library/
   Paste it in the app under **GitHub sync** in the Library tab. It is stored only on that device.
 - The repository is public, so everything synced, photos included, is public.
 
+## Submissions from coworkers
+
+Anyone using the app can send their traced tools in for review:
+
+1. **Coworker:** Library → **Submit my tools**, enter a name, pick tools, tap **Send**. The phone's share menu
+   sends one file (text, email, Teams). If sharing isn't available, the file downloads instead.
+2. **Library owner:** Library → **Review a submission**, pick the file. Each tool shows its outline, photos and
+   details with **Approve** or **Reject**. Approved tools get a "Submitted by" line and sync to GitHub.
+
 ## Updating the app
 
 Replace `index.html` in the repository, then change `VERSION` in `sw.js` (for example `sb-v2`)

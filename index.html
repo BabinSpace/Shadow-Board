@@ -179,7 +179,11 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
     <input id="q" type="search" placeholder="Search name, brand, part no., board, specs" aria-label="Search tools">
   </div>
   <div class="libtop">
-    <button id="xZip" class="pri">Export cut files (ZIP)</button>
+    <button id="btnSubmit" class="pri">Submit my tools</button>
+    <label class="btn">Review a submission<input type="file" accept=".txt,.json,text/plain,application/json" id="fReview"></label>
+  </div>
+  <div class="libtop">
+    <button id="xZip">Export cut files (ZIP)</button>
     <button id="xAll">Back up library</button>
     <label class="btn">Import backup<input type="file" accept=".json,application/json" id="fImport"></label>
   </div>
@@ -214,6 +218,14 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .dims{font:700 28px/1 "Inter Tight",sans-serif}
 .dims small{font-size:15px;color:var(--mute)}
 textarea.code{font:13px/1.4 ui-monospace,monospace;min-height:160px}
+.rlist{display:grid;gap:12px}
+.rcard{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rcard .foam{border-radius:0;aspect-ratio:16/7;padding:12px}
+.rmeta{padding:10px 12px 12px;display:grid;gap:6px}
+.rmeta p{margin:0;font-size:14px;color:var(--mute)}
+.rmeta .rnote{color:var(--redink);font-weight:600}
+.rph{display:flex;gap:6px;overflow-x:auto}.rph img{width:76px;height:76px;object-fit:cover;border-radius:8px;flex:none}
+.chk{display:flex;gap:10px;align-items:center;font-size:16px;color:var(--ink);min-height:44px}.chk input{width:22px;height:22px;min-height:0;accent-color:var(--red)}
 .gal{display:flex;gap:10px;overflow-x:auto;min-height:max-content;scroll-snap-type:x mandatory;padding-bottom:6px}
 .gal figure{flex:none;width:150px;margin:0;scroll-snap-align:start}
 .gal .ph{padding:0;border:0;width:150px;height:150px;border-radius:10px;overflow:hidden;background:var(--foam);display:block}
@@ -235,6 +247,19 @@ details.panel summary{cursor:pointer;list-style:none}details.panel summary::-web
 details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[open] summary h2::after{content:" ▾"}
 </style>
 <div class="sheet" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="in" id="detailIn"></div></div>
+<div class="sheet" id="subSheet" role="dialog" aria-modal="true" aria-labelledby="subTitle"><div class="in">
+  <div class="dhead"><h2 id="subTitle">Submit tools to the library</h2><button id="subClose">Close</button></div>
+  <p class="note">Pick the tools you traced, then send the file to the library owner by text, email or Teams. They review it and approve what goes into the shared library.</p>
+  <div><label for="subName">Your name</label><input id="subName" autocomplete="name"></div>
+  <div id="subList" class="rlist"></div>
+  <div class="row"><button id="subGo" class="pri">Send</button></div><p class="msg" id="subMsg"></p>
+</div></div>
+<div class="sheet" id="revSheet" role="dialog" aria-modal="true" aria-labelledby="revTitle"><div class="in">
+  <div class="dhead"><h2 id="revTitle">Review submission</h2><button id="revClose">Close</button></div>
+  <p class="msg" id="revMsg"></p>
+  <div id="revList" class="rlist"></div>
+  <div class="row"><button id="revAll">Approve all remaining</button></div>
+</div></div>
 <div class="sheet" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vCap"><div class="in"><img id="vImg" alt=""><p id="vCap" style="margin:0;font-weight:600"></p><div class="row"><button id="vSave">Download photo</button><button id="vClose" class="pri">Close</button></div></div></div>
 <div class="sheet" id="gcSheet" role="dialog" aria-modal="true" aria-labelledby="gcTitle"><div class="in">
   <h2 id="gcTitle">Laser G-code</h2>
@@ -757,6 +782,47 @@ $('#ghSave').onclick=()=>{const rp=$('#ghRepo').value.trim(),t=$('#ghToken').val
   $('#ghMsg').textContent=gh.token?'Saved on this device. Syncing now…':'Saved. Add a token to sync.';if(gh.token)pushLibrary(true)};
 $('#ghClear').onclick=()=>{try{localStorage.removeItem('sb_ghToken')}catch(e){}$('#ghToken').value='';$('#ghMsg').textContent='Token removed from this device. Your library stays in the repo.'};
 $('#ghSync').onclick=async()=>{await pullLibrary(true);if(gh.token)await pushLibrary(true)};
+
+/* ---------- submissions ---------- */
+function subCard(t,i,mode){const ph=(t.photos||[]).filter(p=>p&&JPEG.test(p.src||'')).slice(0,4),nl=(t.links||[]).length,specs=String(t.specs||'').split('\n').filter(s=>s.trim()).length;
+  return`<div class="rcard" data-i="${i}"><div class="foam">${shapeSvg(t)}</div>
+  <div class="rmeta"><h3>${esc(t.name)}</h3><p>${esc([t.brand,t.model,t.category].filter(Boolean).join(' · '))}</p><p>${dimTxt(t)} · ${plural(ph.length,'photo')} · ${plural(nl,'link')}${specs?' · '+plural(specs,'spec line'):''}</p>
+  ${t.desc?`<p>${esc(t.desc)}</p>`:''}${ph.length?`<div class="rph">${ph.map(p=>`<img src="${p.src}" alt="${esc(p.role)}">`).join('')}</div>`:''}
+  ${mode==='review'?`<p class="rnote">${esc(t._note||'')}</p><div class="row"><button class="pri" data-ok="${i}">Approve</button><button data-no="${i}">Reject</button></div>`:`<label class="chk"><input type="checkbox" data-pick="${i}" ${t.submittedAt?'':'checked'}> Include${t.submittedAt?' (sent '+new Date(t.submittedAt).toLocaleDateString()+')':''}</label>`}</div></div>`}
+let mine=[];
+$('#btnSubmit').onclick=()=>{mine=tools.filter(t=>!t.fromRepo).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+  $('#subName').value=LS.get('subName','');$('#subList').innerHTML=mine.length?mine.map((t,i)=>subCard(t,i,'pick')).join(''):'<p class="note">You have no tools of your own yet. Trace a tool and save it, then come back here to send it in.</p>';
+  $('#subGo').disabled=!mine.length;$('#subMsg').textContent='';$('#subSheet').classList.add('on')};
+$('#subClose').onclick=()=>$('#subSheet').classList.remove('on');
+$('#subGo').onclick=async()=>{const pick=[...document.querySelectorAll('[data-pick]')].filter(c=>c.checked).map(c=>mine[+c.dataset.pick]);
+  const who=$('#subName').value.trim();if(!who){$('#subMsg').textContent='Add your name so the reviewer knows who sent it.';$('#subName').focus();return}
+  if(!pick.length){$('#subMsg').textContent='Pick at least one tool.';return}LS.set('subName',who);
+  const data=JSON.stringify({app:'shadow-board',kind:'submission',version:2,from:who,submitted:new Date().toISOString(),tools:pick.map(({fromRepo,submittedAt,...t})=>t)});
+  const fname=`shadow_board_submission_${slug(who)}_${stamp()}.txt`,file=new File([data],fname,{type:'text/plain'});
+  let shared=false;try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Shadow board tools from '+who,text:`${plural(pick.length,'tool')} for the shadow board library. Open the Shadow board app, go to Library, tap Review a submission and pick this file.`});shared=true}}
+  catch(e){if(e&&e.name==='AbortError'){$('#subMsg').textContent='Not sent.';return}}
+  if(!shared)saveFile(fname,file,'text/plain');
+  const now=Date.now();for(const t of pick)await store.put(Object.assign({},t,{submittedAt:now}));await reload();
+  $('#subMsg').textContent=shared?`Sent ${plural(pick.length,'tool')}. They'll show up in the library once approved.`:`Saved ${fname}. Send that file to the library owner by email, text or Teams.`};
+
+let pending=[],pendFrom='';
+$('#fReview').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let j;
+  try{j=JSON.parse(await f.text())}catch(err){$('#libStatus').textContent="That file isn't a Shadow board submission.";return}
+  const list=Array.isArray(j)?j:(j&&j.tools)||[];pendFrom=String(j&&j.from||'someone').slice(0,80);
+  pending=list.filter(r=>r&&typeof r==='object'&&r.name&&parse(r.pts).length).slice(0,200).map(r=>{const c=sanitize(r);
+    c.photos=Array.isArray(r.photos)?r.photos.filter(p=>p&&JPEG.test(p.src||'')).slice(0,60).map(p=>({id:okId(p.id)?p.id:pid(),role:ROLES.includes(p.role)?p.role:'Other',src:p.src,added:+p.added||0})):[];
+    c.thumb=JPEG.test(r.thumb||'')?r.thumb:'';const old=tools.find(x=>x.id===c.id);
+    c._note=old?(String(old.name)===c.name?'Updates the existing tool with this name.':`Replaces "${old.name}" (same ID).`):(tools.some(x=>String(x.name).toLowerCase()===c.name.toLowerCase())?'A tool with this name is already in the library. Approving adds a second one.':'New tool.');return c});
+  if(!pending.length){$('#libStatus').textContent='No tools found in that file.';return}
+  $('#revTitle').textContent=`Review ${plural(pending.length,'tool')} from ${pendFrom}`;renderReview();$('#revMsg').textContent='';$('#revSheet').classList.add('on')};
+function renderReview(){$('#revList').innerHTML=pending.map((t,i)=>t?subCard(t,i,'review'):'').join('')||'<p class="note">All done.</p>';$('#revAll').disabled=!pending.some(Boolean)}
+async function approve(i){const t=pending[i];if(!t)return;const{_note,...rec}=t;rec.updated=Date.now();rec.created=rec.created||rec.updated;delete rec.fromRepo;delete rec.submittedAt;
+  const by='Submitted by: '+pendFrom;if(!String(rec.specs||'').includes(by))rec.specs=(rec.specs?rec.specs+'\n':'')+by;await store.put(rec);pending[i]=null;return rec}
+$('#revList').onclick=async e=>{const ok=e.target.closest('[data-ok]'),no=e.target.closest('[data-no]');
+  if(ok){const r=await approve(+ok.dataset.ok);await reload();markDirty();renderReview();$('#revMsg').textContent=`Approved "${r.name}".`+(gh.token?' It will sync to GitHub shortly.':' Add your GitHub token to sync it to the shared library.')}
+  if(no){const t=pending[+no.dataset.no];pending[+no.dataset.no]=null;renderReview();$('#revMsg').textContent=`Rejected "${t.name}".`}};
+$('#revAll').onclick=async()=>{let n=0;for(let i=0;i<pending.length;i++)if(pending[i]){await approve(i);n++}await reload();if(n)markDirty();renderReview();$('#revMsg').textContent=`Approved ${plural(n,'tool')}.`+(gh.token?' Syncing to GitHub shortly.':'')};
+$('#revClose').onclick=()=>$('#revSheet').classList.remove('on');
 
 /* ---------- tabs ---------- */
 function show(v){const lib=v==='library';$('#viewTrace').style.display=lib?'none':'grid';$('#viewLib').style.display=lib?'grid':'none';
