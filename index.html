@@ -186,6 +186,14 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
   <div class="chips" id="chips"></div>
   <p class="note" id="libStatus"></p>
   <div class="grid" id="grid"></div>
+  <details class="panel" id="ghBox" open><summary><h2>GitHub sync</h2></summary>
+    <p class="note" id="syncStatus">Everyone who opens this app loads the shared library from GitHub automatically.</p>
+    <div class="row"><button id="ghSync" class="pri">Sync now</button></div>
+    <p class="note">To save your changes into the repo, this device needs a GitHub token that can write to it. Create one at github.com → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token. Under Repository access choose <b>Only select repositories</b> and pick your Shadow board repo. Under Permissions set <b>Contents</b> to <b>Read and write</b>. The token stays on this device only. The repo is public, so anything synced (photos, links, notes) is public too.</p>
+    <div class="row"><div><label for="ghRepo">Repository</label><input id="ghRepo" autocomplete="off" spellcheck="false" autocapitalize="off"></div><div><label for="ghBranch">Branch</label><input id="ghBranch" autocomplete="off" spellcheck="false" autocapitalize="off"></div></div>
+    <div><label for="ghToken">GitHub token</label><input id="ghToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..."></div>
+    <div class="row"><button id="ghSave">Save token</button><button id="ghClear">Remove token</button></div><p class="msg" id="ghMsg"></p>
+  </details>
   <details class="panel" id="setBox"><summary><h2>Web lookup settings</h2></summary>
     <p class="note">"Look up online" asks Claude to search the web and read a tool's product pages, then fills in its details. It uses your own Claude API key from console.anthropic.com. The key stays on this device only, and each lookup is billed to your API account, usually a few cents. Links you paste are always read for part numbers and brand for free, with or without a key.</p>
     <div><label for="apiKey">Claude API key</label><input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..."></div>
@@ -467,13 +475,14 @@ $('#btnSave').onclick=async()=>{if(!S.pts){$('#saveMsg').textContent='Trace a to
   const k=thumb(),now=Date.now(),rec={name,brand:$('#fBrand').value.trim(),model:$('#fModel').value.trim(),category:$('#fCat').value.trim(),board:$('#fBoard').value.trim(),desc:$('#fDesc').value.trim(),specs:'',
     pts:ser(S.pts),len:+S.len.toFixed(2),wid:+S.wid.toFixed(2),clearance:S.clr,notches:S.notches.length,paper:S.paper,thumb:k?k.toDataURL('image/jpeg',.72):'',
     photos:S.photoCanvas?[{id:pid(),role:'Trace sheet',src:canvasJpeg(S.photoCanvas,1400,.8),added:now}]:[],links:[],created:now,updated:now};
-  $('#btnSave').disabled=true;try{rec.id=newId();await store.put(rec);await reload();
+  $('#btnSave').disabled=true;try{rec.id=newId();await store.put(rec);await reload();markDirty();
     $('#saveMsg').textContent='Saved "'+name+'" to the library.';show('library');openDetail(rec.id,'Saved. Add product photos, links and details here.')}
   catch(e){$('#saveMsg').textContent=e&&e.name==='QuotaExceededError'?'This device is out of storage for the library.':'Not saved: '+((e&&e.message)||'try again.')}
   $('#btnSave').disabled=false};
 (async()=>{try{await store.open()}catch(e){$('#libStatus').textContent='This browser is keeping the library in basic storage; back it up often.'}
   try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}
-  try{await reload()}catch(e){$('#libStatus').textContent="The library couldn't load."}})();
+  try{await reload()}catch(e){$('#libStatus').textContent="The library couldn't load."}
+  await pullLibrary(false);if(gh.token&&LS.get('dirty',false))pushLibrary(false)})();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- links ---------- */
@@ -511,7 +520,7 @@ function renderLib(){$('#libCount').textContent=tools.length?'('+tools.length+')
   const q=$('#q').value.trim().toLowerCase();
   const hay=t=>[t.name,t.brand,t.model,t.board,t.category,t.desc,t.specs,...(t.links||[]).map(l=>l.label+' '+l.url)].join(' ').toLowerCase();
   const list=tools.filter(t=>(filt==='All'||t.category===filt)&&(!q||hay(t).includes(q))).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
-  if(!tools.length){$('#grid').innerHTML=`<div class="empty" style="grid-column:1/-1"><h2>No tools yet</h2><p>Trace a tool on 11 × 17 paper, name it, and tap Save tool. Then add product photos, links and details. The library lives on this device, so use Back up library now and then.</p></div>`;return}
+  if(!tools.length){$('#grid').innerHTML=`<div class="empty" style="grid-column:1/-1"><h2>No tools yet</h2><p>Trace a tool on 11 × 17 paper, name it, and tap Save tool. Then add product photos, links and details. Tools you save sync to the shared library on GitHub once a token is set up below.</p></div>`;return}
   $('#grid').innerHTML=list.length?list.map(t=>{const ph=photosOf(t),prod=ph.find(p=>p.role==='Product'),nl=(t.links||[]).length;
     return`<button class="card" data-id="${esc(t.id)}"><div class="foam">${shapeSvg(t)}</div>${prod?`<img class="pic" src="${prod.src}" alt="">`:''}<div class="meta"><h3>${esc(t.name)}</h3><p>${esc([t.brand,t.model].filter(Boolean).join(' · ')||t.category||'')}</p><p>${dimTxt(t)}${t.board?' · '+esc(t.board):''}</p><p>${plural(ph.length,'photo')} · ${plural(nl,'link')}</p></div></button>`}).join(''):'<p class="note">No tools match.</p>'}
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.c;renderLib()};
@@ -522,7 +531,7 @@ $('#grid').onclick=e=>{const c=e.target.closest('.card');if(c)openDetail(c.datas
 let W=null,saving=Promise.resolve();
 const DF=[['name','Tool name'],['brand','Brand'],['model','Model / part no.'],['category','Category'],['board','Board / location']];
 function persist(){const snap=JSON.parse(JSON.stringify(W));snap.updated=Date.now();W.updated=snap.updated;
-  saving=saving.then(()=>store.put(snap)).then(()=>reload()).then(()=>{const m=$('#dSaved');if(m)m.textContent='Saved'}).catch(e=>{const m=$('#dMsg');if(m)m.textContent=e&&e.name==='QuotaExceededError'?'This device is out of storage. Remove some photos or back up and clear old tools.':'Not saved: '+(e&&e.message||'try again.')});return saving}
+  saving=saving.then(()=>store.put(snap)).then(()=>{markDirty();return reload()}).then(()=>{const m=$('#dSaved');if(m)m.textContent='Saved'}).catch(e=>{const m=$('#dMsg');if(m)m.textContent=e&&e.name==='QuotaExceededError'?'This device is out of storage. Remove some photos or back up and clear old tools.':'Not saved: '+(e&&e.message||'try again.')});return saving}
 function openDetail(id,note){const t=tools.find(x=>x.id===id);if(!t)return;W=JSON.parse(JSON.stringify(t));
   if(!Array.isArray(W.photos))W.photos=JPEG.test(W.thumb||'')?[{id:pid(),role:'Trace sheet',src:W.thumb,added:W.created||Date.now()}]:[];
   if(!Array.isArray(W.links))W.links=[];if(W.specs==null)W.specs='';
@@ -557,7 +566,7 @@ function openDetail(id,note){const t=tools.find(x=>x.id===id);if(!t)return;W=JSO
   const rec=()=>Object.assign({},W,{len:+W.len,wid:+W.wid});
   $('#dSvg').onclick=()=>saveFile(slug(W.name)+'_shadow.svg',svgFile(rec()),'image/svg+xml');$('#dDxf').onclick=()=>saveFile(slug(W.name)+'_shadow.dxf',dxfFile(rec()),'application/dxf');$('#dGc').onclick=()=>openGc(rec());
   let arm=false;$('#dDel').onclick=async()=>{if(!arm){arm=true;$('#dDel').textContent='Tap again to delete for good';return}
-    try{await saving;await store.del(W.id);await reload();close()}catch(e){$('#dMsg').textContent='Not deleted: '+(e&&e.message||'try again.')}}}
+    try{await saving;tomb(W.id);await store.del(W.id);await reload();markDirty();close()}catch(e){$('#dMsg').textContent='Not deleted: '+(e&&e.message||'try again.')}}}
 function fillFields(){DF.forEach(([k])=>$('#d_'+k).value=W[k]||'');$('#d_desc').value=W.desc||'';$('#d_specs').value=W.specs||''}
 function renderPhotos(){const g=$('#gal');if(!W.photos.length){g.innerHTML='<p class="note">No photos yet. Add a product photo, the tool in use, its label or markings.</p>';return}
   g.innerHTML=W.photos.map((p,i)=>JPEG.test(p.src)?`<figure><button class="ph" data-v="${i}" aria-label="View ${esc(p.role)} photo"><img src="${p.src}" alt=""></button>
@@ -629,15 +638,12 @@ $('#xAll').onclick=()=>{if(!tools.length){$('#libStatus').textContent='Nothing t
 $('#fImport').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const j=JSON.parse(await f.text()),list=Array.isArray(j)?j:(j&&j.tools)||[];let add=0,upd=0,skip=0;
     for(const r of list){if(!r||typeof r!=='object'||!r.name||!parse(r.pts).length){skip++;continue}
-      const clean={id:/^[A-Za-z0-9_-]{1,60}$/.test(r.id||'')?r.id:newId()};
-      ['name','brand','model','category','board','desc','paper'].forEach(k=>clean[k]=String(r[k]??'').slice(0,2000));clean.specs=String(r.specs??'').slice(0,6000);
-      clean.pts=ser(parse(r.pts));['len','wid','clearance','notches','created','updated'].forEach(k=>clean[k]=+r[k]||0);
+      const clean=sanitize(r);
       clean.thumb=JPEG.test(r.thumb||'')?r.thumb:'';
       if(Array.isArray(r.photos))clean.photos=r.photos.filter(p=>p&&JPEG.test(p.src||'')).slice(0,60).map(p=>({id:/^[A-Za-z0-9_-]{1,40}$/.test(p.id||'')?p.id:pid(),role:ROLES.includes(p.role)?p.role:'Other',src:p.src,added:+p.added||0}));
-      clean.links=Array.isArray(r.links)?r.links.filter(l=>l&&/^https?:\/\//i.test(l.url||'')).slice(0,60).map(l=>({url:String(l.url).slice(0,2000),label:String(l.label||'').slice(0,120)})):[];
       const old=tools.find(x=>x.id===clean.id);if(old&&(old.updated||0)>clean.updated){skip++;continue}
       if(old&&!clean.thumb)clean.thumb=old.thumb||'';if(old&&!clean.photos&&old.photos)clean.photos=old.photos;await store.put(clean);old?upd++:add++}
-    await reload();$('#libStatus').textContent=`Imported ${add} new, updated ${upd}`+(skip?`, skipped ${skip}`:'')+'.'}
+    await reload();if(add||upd)markDirty();$('#libStatus').textContent=`Imported ${add} new, updated ${upd}`+(skip?`, skipped ${skip}`:'')+'.'}
   catch(err){$('#libStatus').textContent="That file isn't a Shadow board backup."}};
 
 /* zip (stored, no compression) */
@@ -670,6 +676,87 @@ $('#xZip').onclick=()=>{if(!tools.length){$('#libStatus').textContent='Save a to
   files.unshift({name:'README.md',data:['# Tool shadow board library','',`${plural(tools.length,'tool')}, exported ${stamp()}. Outlines are true scale in millimeters with clearance and finger notches included.`,'',
     '| Tool | Brand | Model | Category | Outline (mm) |','|---|---|---|---|---|',...rows,''].join(NL)});
   saveFile('shadow_board_library_'+stamp()+'.zip',makeZip(files),'application/zip');$('#libStatus').textContent='Exported cut files and photos for '+plural(tools.length,'tool')+'.'};
+
+/* ---------- GitHub sync ---------- */
+const guessRepo=()=>{const h=location.hostname.match(/^([A-Za-z0-9-]+)\.github\.io$/i),seg=location.pathname.split('/').filter(Boolean)[0];return h&&seg?h[1]+'/'+seg:'BabinSpace/Shadow-Board'};
+const gh={get repo(){return LS.get('ghRepo','')||guessRepo()},get branch(){return LS.get('ghBranch','main')||'main'},get token(){return LS.get('ghToken','')}};
+const PHOTO_PATH=/^library\/photos\/[A-Za-z0-9_-]{1,60}\/[A-Za-z0-9_-]{1,60}\.jpg$/;
+let syncTimer=null,syncing=false,syncAgain=false;
+function syncNote(t){const el=$('#syncStatus');if(el)el.textContent=t}
+function markDirty(){LS.set('dirty',true);if(gh.token){clearTimeout(syncTimer);syncTimer=setTimeout(()=>pushLibrary(false),20000);syncNote('Changes will sync to GitHub in a moment.')}else syncNote('Saved on this device. Add a GitHub token under GitHub sync to store it in the repo.')}
+function tomb(id){const t=LS.get('tombs',[]);if(!t.includes(id)){t.push(id);LS.set('tombs',t.slice(-2000))}LS.set('lastDel',Date.now())}
+function sanitize(r){const clean={id:/^[A-Za-z0-9_-]{1,60}$/.test(r.id||'')?r.id:newId()};
+  ['name','brand','model','category','board','desc','paper'].forEach(k=>clean[k]=String(r[k]??'').slice(0,2000));clean.specs=String(r.specs??'').slice(0,6000);
+  clean.pts=ser(parse(r.pts));['len','wid','clearance','notches','created','updated'].forEach(k=>clean[k]=+r[k]||0);
+  clean.links=Array.isArray(r.links)?r.links.filter(l=>l&&/^https?:\/\//i.test(l.url||'')).slice(0,60).map(l=>({url:String(l.url).slice(0,2000),label:String(l.label||'').slice(0,120)})):[];
+  return clean}
+const okId=s=>/^[A-Za-z0-9_-]{1,60}$/.test(s||'');
+function toolReadme(t,base,pics,picPrefix){const md=s=>String(s||'').replace(/[|\r\n]/g,' '),r={len:+t.len,wid:+t.wid},NL='\n';
+  const specs=String(t.specs||'').split('\n').map(s=>s.trim()).filter(Boolean),links=(t.links||[]).filter(l=>safeUrl(l.url));
+  return[`# ${md(t.name)}`,'',...(pics.length?[`![${md(pics[0].role)}](${picPrefix}${pics[0].fn})`,'']:[]),'| | |','|---|---|',`| Brand | ${md(t.brand)} |`,`| Model / part no. | ${md(t.model)} |`,
+    `| Category | ${md(t.category)} |`,`| Board / location | ${md(t.board)} |`,`| Outline | ${r.len.toFixed(1)} x ${r.wid.toFixed(1)} mm (${(r.len/25.4).toFixed(2)} x ${(r.wid/25.4).toFixed(2)} in) |`,
+    `| Clearance | ${t.clearance} mm |`,`| Finger notches | ${t.notches||0} |`,'',t.desc||'','',
+    ...(specs.length?['## Specs','',...specs.map(s=>'- '+md(s)),'']:[]),
+    ...(links.length?['## Where to buy / references','',...links.map(l=>`- [${md(l.label||vendorOf(l.url))}](${l.url.replace(/[()\s]/g,c=>encodeURIComponent(c))})`),'']:[]),
+    ...(pics.length?['## Photos','',...pics.map(p=>`- [${md(p.role)}](${picPrefix}${p.fn})`),'']:[]),
+    `Cut files: [SVG](${base}_shadow.svg) · [DXF](${base}_shadow.dxf)`,''].join(NL)}
+function repoFiles(){const files=new Map(),enc=new TextEncoder(),used={},rows=[],out=[];
+  const list=tools.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+  for(const t of list){if(!okId(t.id))continue;let base=slug(t.name);if(used[base])base+='_'+(++used[base]);else used[base]=1;
+    const photos=photosOf(t).map(p=>{const id=okId(p.id)&&p.id!=='thumb'?p.id:'p'+crc32(enc.encode(p.src.slice(-200))).toString(36);const path=`library/photos/${t.id}/${id}.jpg`;files.set(path,b64(p.src));return{id,role:p.role,added:p.added||0,path,fn:`${id}.jpg`}});
+    let thumbPath='';if(JPEG.test(t.thumb||'')){thumbPath=`library/photos/${t.id}/thumb.jpg`;files.set(thumbPath,b64(t.thumb))}
+    const r=Object.assign({},t,{len:+t.len,wid:+t.wid});
+    files.set(`library/tools/${base}/${base}_shadow.svg`,enc.encode(svgFile(r)));files.set(`library/tools/${base}/${base}_shadow.dxf`,enc.encode(dxfFile(r)));
+    files.set(`library/tools/${base}/README.md`,enc.encode(toolReadme(t,base,photos,`../../photos/${t.id}/`)));
+    const md=s=>String(s||'').replace(/[|\r\n]/g,' ');rows.push(`| [${md(t.name)}](tools/${base}/README.md) | ${md(t.brand)} | ${md(t.model)} | ${md(t.category)} | ${md(t.board)} | ${r.len.toFixed(1)} x ${r.wid.toFixed(1)} |`);
+    const rec=sanitize(t);rec.photos=photos.map(({id,role,added,path})=>({id,role,added,path}));rec.thumbPath=thumbPath;rec.folder=`library/tools/${base}`;out.push(rec)}
+  files.set('library/library.json',enc.encode(JSON.stringify({app:'shadow-board',version:2,updated:Math.max(LS.get('lastDel',0),...tools.map(t=>+t.updated||0)),tools:out},null,1)));
+  files.set('library/README.md',enc.encode(['# Tool shadow board library','',`${plural(out.length,'tool')}. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow board app.`,'',
+    '| Tool | Brand | Model | Category | Board | Outline (mm) |','|---|---|---|---|---|---|',...rows,''].join('\n')));
+  return files}
+async function gitSha(bytes){const head=new TextEncoder().encode('blob '+bytes.length+'\0'),all=new Uint8Array(head.length+bytes.length);all.set(head);all.set(bytes,head.length);
+  return[...new Uint8Array(await crypto.subtle.digest('SHA-1',all))].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function toB64(bytes){let s='';for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(s)}
+async function ghApi(path,opt={}){const r=await fetch('https://api.github.com/repos/'+gh.repo+path,{method:opt.method||'GET',cache:'no-store',
+    headers:{Authorization:'Bearer '+gh.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})},body:opt.body?JSON.stringify(opt.body):undefined});
+  let j=null;try{j=await r.json()}catch(e){}if(!r.ok){const e=new Error(j&&j.message||('HTTP '+r.status));e.status=r.status;throw e}return j}
+async function pushLibrary(manual){if(!gh.token){if(manual)syncNote('Add a GitHub token under GitHub sync first.');return}
+  if(syncing){syncAgain=true;return}syncing=true;clearTimeout(syncTimer);syncNote('Syncing to GitHub…');
+  try{await saving;const files=repoFiles(),br=gh.branch;
+    const ref=await ghApi('/git/ref/heads/'+encodeURIComponent(br)),head=ref.object.sha,commit=await ghApi('/git/commits/'+head);
+    const tree=await ghApi('/git/trees/'+commit.tree.sha+'?recursive=1'),remote=new Map();(tree.tree||[]).forEach(e=>{if(e.type==='blob'&&e.path.startsWith('library/'))remote.set(e.path,e.sha)});
+    const entries=[];let n=0,up=0;for(const[path,bytes]of files){n++;const sha=await gitSha(bytes);if(remote.get(path)===sha)continue;
+      syncNote(`Uploading ${++up}…`);const b=await ghApi('/git/blobs',{method:'POST',body:{content:toB64(bytes),encoding:'base64'}});entries.push({path,mode:'100644',type:'blob',sha:b.sha})}
+    if(!tree.truncated)for(const path of remote.keys())if(!files.has(path))entries.push({path,mode:'100644',type:'blob',sha:null});
+    if(entries.length){const nt=await ghApi('/git/trees',{method:'POST',body:{base_tree:commit.tree.sha,tree:entries}});
+      const nc=await ghApi('/git/commits',{method:'POST',body:{message:`Library update: ${plural(tools.length,'tool')}, ${plural(entries.length,'file')} changed`,tree:nt.sha,parents:[head]}});
+      await ghApi('/git/refs/heads/'+encodeURIComponent(br),{method:'PATCH',body:{sha:nc.sha}})}
+    for(const t of tools)if(!t.fromRepo){await store.put(Object.assign({},t,{fromRepo:true}))}
+    tools=await store.all();LS.set('dirty',false);LS.set('lastSync',Date.now());
+    syncNote(entries.length?`Synced to GitHub (${plural(entries.length,'file')} changed). Live for everyone in a minute or two.`:'GitHub is up to date.')}
+  catch(e){syncNote(e.status===401?'GitHub rejected the token. Check it under GitHub sync.':e.status===403||e.status===404?'The token can\'t write to '+gh.repo+'. It needs Contents: Read and write on that repository.':e.status===409||e.status===422?'GitHub changed while syncing. Tap Sync now to try again.':'Sync failed: '+(e.message||'try again.'))}
+  syncing=false;if(syncAgain){syncAgain=false;pushLibrary(false)}}
+async function blobUrl(path){const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw new Error('photo missing');const b=await r.blob();
+  return await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).replace(/^data:[^;,]+/,'data:image/jpeg'));fr.onerror=rej;fr.readAsDataURL(b)})}
+async function pullLibrary(manual){let j;try{const r=await fetch('library/library.json?t='+Date.now(),{cache:'no-store'});if(r.status===404){if(manual)syncNote('No library has been synced to GitHub yet.');return}
+    if(!r.ok)throw new Error('HTTP '+r.status);j=await r.json()}catch(e){if(manual)syncNote("Couldn't reach the shared library. Check your connection.");return}
+  if(!j||!Array.isArray(j.tools))return;const tombs=LS.get('tombs',[]),ids=new Set();let add=0,upd=0,del=0;
+  for(const rt of j.tools){if(!rt||!okId(rt.id)||!rt.name||!parse(rt.pts).length)continue;ids.add(rt.id);if(tombs.includes(rt.id))continue;
+    const local=tools.find(x=>x.id===rt.id);if(local&&(+local.updated||0)>=(+rt.updated||0))continue;
+    const rec=sanitize(rt);rec.fromRepo=true;rec.photos=[];
+    for(const p of(Array.isArray(rt.photos)?rt.photos:[]).slice(0,60)){if(!p||!PHOTO_PATH.test(p.path||''))continue;const lp=local&&Array.isArray(local.photos)&&local.photos.find(x=>x.id===p.id);
+      try{rec.photos.push({id:okId(p.id)?p.id:pid(),role:ROLES.includes(p.role)?p.role:'Other',added:+p.added||0,src:lp&&JPEG.test(lp.src)?lp.src:await blobUrl(p.path)})}catch(e){}}
+    rec.thumb=local&&JPEG.test(local.thumb||'')?local.thumb:'';if(!rec.thumb&&PHOTO_PATH.test(rt.thumbPath||''))try{rec.thumb=await blobUrl(rt.thumbPath)}catch(e){}
+    await store.put(rec);local?upd++:add++}
+  for(const t of tools)if(t.fromRepo&&!ids.has(t.id)&&(+t.updated||0)<=(+j.updated||0)){await store.del(t.id);del++}
+  await reload();if(add||upd||del)syncNote(`Loaded from the shared library: ${[add?add+' new':'',upd?upd+' updated':'',del?del+' removed':''].filter(Boolean).join(', ')}.`);else if(manual)syncNote('Up to date with the shared library.')}
+$('#ghRepo').value=gh.repo;$('#ghBranch').value=gh.branch;$('#ghToken').value=gh.token?'••••••••':'';
+$('#ghSave').onclick=()=>{const rp=$('#ghRepo').value.trim(),t=$('#ghToken').value.trim();
+  if(!/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(rp)){$('#ghMsg').textContent='Repository should look like owner/name, e.g. BabinSpace/Shadow-Board.';return}
+  LS.set('ghRepo',rp);LS.set('ghBranch',$('#ghBranch').value.trim()||'main');if(t&&!/^•+$/.test(t))LS.set('ghToken',t);$('#ghToken').value=gh.token?'••••••••':'';
+  $('#ghMsg').textContent=gh.token?'Saved on this device. Syncing now…':'Saved. Add a token to sync.';if(gh.token)pushLibrary(true)};
+$('#ghClear').onclick=()=>{try{localStorage.removeItem('sb_ghToken')}catch(e){}$('#ghToken').value='';$('#ghMsg').textContent='Token removed from this device. Your library stays in the repo.'};
+$('#ghSync').onclick=async()=>{await pullLibrary(true);if(gh.token)await pushLibrary(true)};
 
 /* ---------- tabs ---------- */
 function show(v){const lib=v==='library';$('#viewTrace').style.display=lib?'none':'grid';$('#viewLib').style.display=lib?'grid':'none';

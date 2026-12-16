@@ -1,5 +1,5 @@
 // Shadow board offline cache. Bump VERSION when you update index.html.
-const VERSION = 'sb-v2';
+const VERSION = 'sb-v3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -14,6 +14,12 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put('./index.html', copy)); return r; })
       .catch(() => caches.match('./index.html')));
+    return;
+  }
+  // Shared library files: always try the network first so new tools show up, keep a copy for offline.
+  if (new URL(req.url).pathname.includes('/library/')) {
+    e.respondWith(fetch(req).then(r => { if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req.url.split('?')[0], copy)); } return r; })
+      .catch(() => caches.match(req.url.split('?')[0])));
     return;
   }
   // Everything else (icons, fonts): cached copy first, refresh in the background.

@@ -46,7 +46,7 @@ Saving a trace opens the tool's page, where you can build up its record:
 
 ## Your library
 
-The library is stored in the browser on each device (IndexedDB). It is not uploaded anywhere.
+Each device keeps a working copy of the library in the browser (IndexedDB) so it works offline. With GitHub sync set up (below), the repo holds the master copy.
 
 - **Back up library** saves one JSON file with every tool, photos included.
 - **Import backup** loads that file on any device. Tools with the same ID are updated only if the backup copy is newer.
@@ -54,6 +54,28 @@ The library is stored in the browser on each device (IndexedDB). It is not uploa
   That folder structure can be committed straight into a GitHub repository.
 
 Clearing the browser's site data deletes the library, so back up now and then.
+
+## Shared library on GitHub
+
+The tool library is stored in this repository under `library/`, so it is backed up and
+anyone who opens the app gets it automatically.
+
+```
+library/
+  library.json            every tool record (details, specs, links, outline)
+  README.md               index table of all tools
+  photos/<tool-id>/       every photo for each tool
+  tools/<tool-name>/      SVG and DXF cut files plus a README per tool
+```
+
+- **Reading:** every visitor loads `library/library.json` when the app opens, along with any photos it
+  doesn't already have. No account needed. Tap **Sync now** to check again.
+- **Writing:** a device with a GitHub token saves changes into the repo automatically, about 20 seconds after
+  the last edit, as one commit. Deleting a tool removes its files too.
+- **Token setup:** github.com → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** →
+  Generate new token. Repository access: **Only select repositories** → this repo. Permissions → **Contents: Read and write**.
+  Paste it in the app under **GitHub sync** in the Library tab. It is stored only on that device.
+- The repository is public, so everything synced, photos included, is public.
 
 ## Updating the app
 
