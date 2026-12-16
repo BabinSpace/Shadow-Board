@@ -45,6 +45,7 @@ main{max-width:1240px;margin:0 auto;padding:12px 16px 60px}
 <header>
   <h1>Shadow <b>Board</b></h1>
   <button id="btnDemo" class="demo" aria-label="Watch the demo video"><span class="play" aria-hidden="true"></span><span class="dl">Demo</span></button>
+  <button class="demo" data-share aria-label="Share the app"><svg class="shico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3" fill="none" stroke-width="2"/></svg><span class="dl">Share</span></button>
   <div class="seg" role="tablist">
     <button id="tabTrace" aria-pressed="true">Trace</button>
     <button id="tabLib" aria-pressed="false">Library <span id="libCount"></span></button>
@@ -112,6 +113,10 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
       <div>
         <label for="paper">Paper under the tool</label>
         <select id="paper"></select>
+      </div>
+      <div id="customBox" hidden>
+        <p class="note">Measure your sheet and enter its size in <span id="cUnit">millimeters</span>.</p>
+        <div class="row"><div><label for="cW">Width</label><input id="cW" type="number" inputmode="decimal" min="1" step="any"></div><div><label for="cH">Height</label><input id="cH" type="number" inputmode="decimal" min="1" step="any"></div><button id="cApply" style="align-self:end">Use this size</button></div>
       </div>
       <ul class="tip">
         <li>Whole sheet in frame, tool fully on the paper.</li>
@@ -250,7 +255,7 @@ details[open]>summary .fold{transform:rotate(90deg)}
   </div><p class="msg" id="selMsg"></p></div>
 </section>
 <footer class="appfoot">
-  <p><b>Free web app</b> for Android, iPhone, iPad and computers. <a href="#" data-install>How to install</a></p>
+  <p><b>Free web app</b> for Android, iPhone, iPad and computers. <a href="#" data-install>How to install</a> · <a href="#" data-share>Share the app</a></p>
   <p>&copy; 2026 BABIN.SPACE. All rights reserved. Shadow Board&trade; is in beta. · <a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a></p>
 </footer>
 </main>
@@ -279,6 +284,8 @@ header h1{white-space:nowrap;flex:0 0 auto}header .seg{margin-left:auto}@media(m
 .plat{border:1px solid var(--line);border-radius:12px;padding:0 14px}.plat summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center}
 .plat.you{border-color:var(--red);border-width:2px}.plat.you summary::after{content:"Your device";margin-left:auto;font-size:13px;color:var(--redink)}
 .plat ol{margin:0 0 12px;padding-left:22px}.plat li{margin:4px 0}
+.shico{width:18px;height:18px;fill:var(--red);stroke:var(--red)}
+#share{z-index:46}.qrbox{background:#fff;border-radius:14px;padding:14px;width:min(100%,280px);margin:0 auto;aspect-ratio:1}.qrbox svg{width:100%;height:100%;display:block}
 .rlist{display:grid;gap:12px}
 .rcard{border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .rcard .foam{border-radius:0;aspect-ratio:16/7;padding:12px}
@@ -318,10 +325,19 @@ details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[o
   <p class="note small">&copy; 2026 BABIN.SPACE. All rights reserved. By using Shadow Board you agree to the <a href="terms.html">Terms of Use</a>. <a href="privacy.html">Privacy Policy</a>.</p>
   <div class="row"><button id="wStart" class="pri">Start using the app</button></div>
 </div></div>
+<div class="sheet" id="share" role="dialog" aria-modal="true" aria-labelledby="shTitle"><div class="in">
+  <div class="dhead"><h2 id="shTitle">Share Shadow Board</h2><button id="shClose">Close</button></div>
+  <p class="note">Send the link, or have someone scan the code with their phone camera. It's free and works on Android, iPhone and computers.</p>
+  <div class="qrbox" id="shQr"></div>
+  <div><label for="shUrl">App link</label><input id="shUrl" readonly></div>
+  <div class="row"><button id="shNative" class="pri">Share…</button><button id="shCopy">Copy link and message</button></div>
+  <p class="msg" id="shMsg"></p>
+  <p class="note">They'll see your shared tool library automatically.</p>
+</div></div>
 <div class="sheet" id="install" role="dialog" aria-modal="true" aria-labelledby="iTitle"><div class="in">
   <div class="dhead"><h2 id="iTitle">Install Shadow Board</h2><button id="iClose">Close</button></div>
   <p class="note">Shadow Board is a free web app. Install it once and it opens full screen from your home screen or apps list, works offline, and updates itself.</p>
-  <div class="row"><button id="iNow" class="pri" hidden>Install now</button></div><p class="msg" id="iMsg"></p>
+  <div class="row"><button id="iNow" class="pri" hidden>Install now</button><button data-share>Share with someone</button></div><p class="msg" id="iMsg"></p>
   <div id="iPlats">
     <details class="plat" data-p="android"><summary>Android phone or tablet</summary><ol><li>Open <b>babinspace.github.io/Shadow-Board</b> in <b>Chrome</b>.</li><li>Tap the <b>&#8942;</b> menu at the top right.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>), then <b>Install</b>.</li></ol></details>
     <details class="plat" data-p="ios"><summary>iPhone or iPad</summary><ol><li>Open <b>babinspace.github.io/Shadow-Board</b> in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (the square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol></details>
@@ -369,6 +385,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAPERS={tabloid:[279.4,431.8,'Tabloid 11 × 17 in'],letter:[215.9,279.4,'Letter 8.5 × 11 in'],legal:[215.9,355.6,'Legal 8.5 × 14 in'],a3:[297,420,'A3 297 × 420 mm'],a4:[210,297,'A4 210 × 297 mm']};
 const LS={get(k,d){try{const v=localStorage.getItem('sb_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sb_'+k,JSON.stringify(v))}catch(e){}}};
+{const c=LS.get('customPaper',[300,450]);PAPERS.custom=[+c[0]||300,+c[1]||450,'Custom size'];}
 
 const S={photo:null,pw:0,ph:0,corners:null,paper:LS.get('paper','tabloid'),rect:null,rw:0,rh:0,ppm:4,Wmm:0,Hmm:0,
   sens:0,clr:LS.get('clr',1.5),smooth:LS.get('smooth',2),notchD:LS.get('notchD',25),units:LS.get('units','mm'),align:LS.get('align',1),
@@ -596,7 +613,7 @@ const photosOf=t=>Array.isArray(t.photos)?t.photos.filter(p=>p&&JPEG.test(p.src|
 
 $('#btnSave').onclick=async()=>{if(!S.pts){$('#saveMsg').textContent='Trace a tool first.';return}const name=$('#fName').value.trim();if(!name){$('#saveMsg').textContent='Give the tool a name.';$('#fName').focus();return}
   const k=thumb(),now=Date.now(),rec={name,brand:$('#fBrand').value.trim(),model:$('#fModel').value.trim(),category:$('#fCat').value.trim(),board:$('#fBoard').value.trim(),desc:$('#fDesc').value.trim(),specs:'',
-    pts:ser(S.pts),len:+S.len.toFixed(2),wid:+S.wid.toFixed(2),clearance:S.clr,notches:S.notches.length,paper:S.paper,thumb:k?k.toDataURL('image/jpeg',.72):'',
+    pts:ser(S.pts),len:+S.len.toFixed(2),wid:+S.wid.toFixed(2),clearance:S.clr,notches:S.notches.length,paper:S.paper==='custom'?`custom ${PAPERS.custom[0].toFixed(1)}x${PAPERS.custom[1].toFixed(1)} mm`:S.paper,thumb:k?k.toDataURL('image/jpeg',.72):'',
     photos:S.photoCanvas?[{id:pid(),role:'Trace sheet',src:canvasJpeg(S.photoCanvas,1400,.8),added:now}]:[],links:[],created:now,updated:now};
   $('#btnSave').disabled=true;try{rec.id=newId();await store.put(rec);await reload();markDirty();
     $('#saveMsg').textContent='Saved "'+name+'" to the library.';show('library');openDetail(rec.id,'Saved. Add product photos, links and details here.')}
@@ -1082,6 +1099,30 @@ function openInstall(){const k=platformKey();document.querySelectorAll('#install
 $('#iNow').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{const r=await deferredInstall.userChoice;if(r&&r.outcome==='accepted')$('#iMsg').textContent='Installing…'}catch(e){}deferredInstall=null;$('#iNow').hidden=true};
 $('#iClose').onclick=()=>$('#install').classList.remove('on');$('#install').onclick=e=>{if(e.target.id==='install')$('#install').classList.remove('on')};
 document.querySelectorAll('[data-install]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openInstall()}));
+
+/* ---------- custom paper size ---------- */
+function setCustomPaper(wmm,hmm){wmm=Math.max(50,Math.min(3000,+wmm||279.4));hmm=Math.max(50,Math.min(3000,+hmm||431.8));LS.set('customPaper',[wmm,hmm]);
+  const u=S.units==='in',f=v=>u?(v/25.4).toFixed(2).replace(/\.?0+$/,''):v.toFixed(1).replace(/\.0$/,'');PAPERS.custom=[wmm,hmm,`Custom ${f(wmm)} × ${f(hmm)} ${u?'in':'mm'}`];
+  const o=$('#paper option[value="custom"]');if(o)o.textContent=PAPERS.custom[2]}
+function showCustom(){const on=S.paper==='custom';$('#customBox').hidden=!on;if(!on)return;const[w,h]=PAPERS.custom,u=S.units==='in';
+  $('#cW').value=u?+(w/25.4).toFixed(3):+w.toFixed(1);$('#cH').value=u?+(h/25.4).toFixed(3):+h.toFixed(1);$('#cUnit').textContent=u?'inches':'millimeters'}
+{const c=LS.get('customPaper',[300,450]);setCustomPaper(c[0],c[1]);const sel=$('#paper');if(!sel.querySelector('option[value="custom"]')){const o=document.createElement('option');o.value='custom';sel.appendChild(o)}sel.querySelector('option[value="custom"]').textContent=PAPERS.custom[2];sel.value=S.paper;showCustom()}
+$('#paper').addEventListener('change',showCustom);
+$('#cApply').onclick=()=>{const u=S.units==='in'?25.4:1,w=+$('#cW').value*u,h=+$('#cH').value*u;if(!(w>=50&&h>=50)){$('#msg').textContent='Enter a width and height of at least 50 mm (2 in).';return}
+  setCustomPaper(w,h);S.paper='custom';LS.set('paper','custom');S.notches=[];S.pick=null;if(S.photo)runRect();showCustom();$('#msg').textContent='Using '+PAPERS.custom[2]+'.'};
+$('#units').addEventListener('change',()=>{const c=LS.get('customPaper',[300,450]);setCustomPaper(c[0],c[1]);showCustom()});
+
+/* ---------- share the app ---------- */
+const APP_URL=/github\.io$/.test(location.hostname)?location.origin+location.pathname.replace(/[^/]*$/,''):'https://babinspace.github.io/Shadow-Board/';
+const SHARE_TEXT='Shadow Board: trace a tool from one photo on standard paper and get a true-to-scale shadow board outline. Free web app for Android, iPhone and computers.';
+let qrLoaded=null;
+function loadQr(){return qrLoaded||(qrLoaded=new Promise((res,rej)=>{if(window.qrcode)return res();const s=document.createElement('script');s.src='qrcode.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)}))}
+async function openShare(){$('#shUrl').value=APP_URL;$('#shMsg').textContent='';$('#shNative').hidden=!navigator.share;$('#share').classList.add('on');
+  try{await loadQr();const q=qrcode(0,'M');q.addData(APP_URL);q.make();$('#shQr').innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){$('#shQr').innerHTML='<p class="note">QR code unavailable offline.</p>'}}
+$('#shNative').onclick=async()=>{try{await navigator.share({title:'Shadow Board',text:SHARE_TEXT,url:APP_URL});$('#shMsg').textContent='Shared.'}catch(e){if(e&&e.name!=='AbortError')$('#shMsg').textContent="Couldn't open sharing. Copy the link instead."}};
+$('#shCopy').onclick=async()=>{const t=SHARE_TEXT+' '+APP_URL;try{await navigator.clipboard.writeText(t);$('#shMsg').textContent='Link and message copied. Paste it into a text, email or Teams.'}catch(e){$('#shUrl').select();$('#shMsg').textContent='Select the link and copy it.'}};
+$('#shClose').onclick=()=>$('#share').classList.remove('on');$('#share').onclick=e=>{if(e.target.id==='share')$('#share').classList.remove('on')};
+document.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openShare()}));
 
 /* ---------- tabs ---------- */
 function show(v){const lib=v==='library';$('#viewTrace').style.display=lib?'none':'grid';$('#viewLib').style.display=lib?'grid':'none';

@@ -109,6 +109,7 @@ once, then their "don't show again" choice applies to it.
 
 - `LICENSE`: proprietary. © 2026 BABIN.SPACE, all rights reserved. The hosted app is free to use; the code and assets may not be copied or reused without permission.
 - `terms.html` and `privacy.html`: Terms of Use and Privacy Policy, linked from the app footer and welcome screen.
+- `qrcode.js`: QR code generator by Kazuhiko Arase, MIT license (third-party; notice kept in the file), used by the Share screen.
 - `store/MICROSOFT-STORE.md`: Microsoft Store listing text, screenshots and step-by-step submission guide.
 - The app's **Install** screen (footer or welcome screen) explains installing it as a web app on Android, iPhone/iPad, Windows and Mac.
 

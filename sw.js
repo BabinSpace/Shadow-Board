@@ -1,6 +1,6 @@
 // Shadow board offline cache. Bump VERSION when you update index.html.
-const VERSION = 'sb-v18';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './terms.html', './privacy.html', './legal.css'];
+const VERSION = 'sb-v19';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './terms.html', './privacy.html', './legal.css', './qrcode.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
