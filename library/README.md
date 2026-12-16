@@ -1,9 +1,10 @@
 # Tool shadow board library
 
-10 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow board app.
+11 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow board app.
 
 | Tool | Brand | Model | Category | Board | Outline (mm) |
 |---|---|---|---|---|---|
+| [10" in adjustable wrench](tools/10_in_adjustable_wrench/README.md) | Craftsman | CMMT81623 | Hand tools / Wrenches |  | 269.6 x 78.2 |
 | [12 oz soft-face hammer](tools/12_oz_soft_face_hammer/README.md) | Gear wrench | 82260 | Hand tools / Hammers & mallets |  | 323.6 x 137.4 |
 | [16 Oz Ball Peen Hammer](tools/16_Oz_Ball_Peen_Hammer/README.md) | Gear wrench | 82251 | Hand tools / Hammers & mallets |  | 338.8 x 136.8 |
 | [3 lb mini sledge hammer](tools/3_lb_mini_sledge_hammer/README.md) | Gear wrench | 69-700G | Hand tools / Hammers & mallets |  | 279.1 x 136.8 |
