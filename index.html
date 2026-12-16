@@ -240,6 +240,7 @@ details[open]>summary .fold{transform:rotate(90deg)}
 .dims{font:700 28px/1 "Inter Tight",sans-serif}
 .dims small{font-size:15px;color:var(--mute)}
 textarea.code{font:13px/1.4 ui-monospace,monospace;min-height:160px}
+#camSheet{z-index:35}#camVid{width:100%;max-height:62vh;background:#000;border-radius:10px;display:block;object-fit:contain}
 .rlist{display:grid;gap:12px}
 .rcard{border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .rcard .foam{border-radius:0;aspect-ratio:16/7;padding:12px}
@@ -281,6 +282,13 @@ details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[o
   <p class="msg" id="revMsg"></p>
   <div id="revList" class="rlist"></div>
   <div class="row"><button id="revAll">Approve all remaining</button></div>
+</div></div>
+<div class="sheet" id="camSheet" role="dialog" aria-modal="true" aria-labelledby="camTitle"><div class="in">
+  <div class="dhead"><h2 id="camTitle">Camera</h2><button id="camClose">Cancel</button></div>
+  <video id="camVid" autoplay playsinline muted></video>
+  <p class="note">Hold the camera square over the paper with the whole sheet in view.</p>
+  <div class="row"><div id="camSelBox" hidden><label for="camSel">Camera</label><select id="camSel"></select></div><button id="camShot" class="pri" style="align-self:end">Capture</button></div>
+  <p class="msg" id="camMsg"></p>
 </div></div>
 <div class="sheet" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vCap"><div class="in"><img id="vImg" alt=""><p id="vCap" style="margin:0;font-weight:600"></p><div class="row"><button id="vSave">Download photo</button><button id="vClose" class="pri">Close</button></div></div></div>
 <div class="sheet" id="gcSheet" role="dialog" aria-modal="true" aria-labelledby="gcTitle"><div class="in">
@@ -457,9 +465,9 @@ $('#units').value=S.units;$('#units').onchange=e=>{S.units=e.target.value;LS.set
 $('#align').value=String(S.align);$('#align').onchange=e=>{S.align=+e.target.value;LS.set('align',S.align);runFinal()};
 sync();
 
+function useCanvas(c){S.sample=false;$('#fName').value='';$('#fBrand').value='';$('#fModel').value='';$('#fDesc').value='';$('#saveMsg').textContent='';editingId=null;setPhoto(c);setView('outline');show('trace')}
 function loadFile(f){if(!f)return;const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
-  c.getContext('2d').drawImage(img,0,0);URL.revokeObjectURL(url);S.sample=false;$('#fName').value='';$('#fBrand').value='';$('#fModel').value='';$('#fDesc').value='';$('#saveMsg').textContent='';editingId=null;
-  setPhoto(c);setView('outline')};img.onerror=()=>{$('#msg').textContent="That image couldn't be opened. Try a JPEG or PNG."};img.src=url}
+  c.getContext('2d').drawImage(img,0,0);URL.revokeObjectURL(url);useCanvas(c)};img.onerror=()=>{$('#msg').textContent="That image couldn't be opened. Try a JPEG or PNG."};img.src=url}
 $('#fCam').onchange=e=>{loadFile(e.target.files[0]);e.target.value=''};$('#fPick').onchange=e=>{loadFile(e.target.files[0]);e.target.value=''};
 
 /* sample photo: a combination wrench on an 11x17 sheet */
@@ -885,6 +893,28 @@ $('#revList').onclick=async e=>{const ok=e.target.closest('[data-ok]'),no=e.targ
   if(no){const t=pending[+no.dataset.no];pending[+no.dataset.no]=null;renderReview();$('#revMsg').textContent=`Rejected "${t.name}".`}};
 $('#revAll').onclick=async()=>{let n=0;for(let i=0;i<pending.length;i++)if(pending[i]){await approve(i);n++}await reload();if(n)markDirty();renderReview();$('#revMsg').textContent=`Approved ${plural(n,'tool')}.`+(gh.token?' Syncing to GitHub shortly.':'')};
 $('#revClose').onclick=()=>$('#revSheet').classList.remove('on');
+
+/* ---------- webcam (computers) ---------- */
+const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
+const canWebcam=!isMobile&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+let camStream=null,camCb=null;
+function stopCam(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}$('#camVid').srcObject=null}
+async function startCam(id){stopCam();$('#camShot').disabled=true;$('#camMsg').textContent='Starting camera…';
+  try{const size={width:{ideal:3840},height:{ideal:2160}};camStream=await navigator.mediaDevices.getUserMedia({audio:false,video:id?{deviceId:{exact:id},...size}:{facingMode:'environment',...size}});
+    $('#camVid').srcObject=camStream;const devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput'),cur=camStream.getVideoTracks()[0].getSettings().deviceId;
+    $('#camSel').innerHTML=devs.map((d,i)=>`<option value="${esc(d.deviceId)}"${d.deviceId===cur?' selected':''}>${esc(d.label||'Camera '+(i+1))}</option>`).join('');
+    $('#camSelBox').hidden=devs.length<2;$('#camShot').disabled=false;$('#camMsg').textContent=''}
+  catch(e){if(id){LS.set('camId','');return startCam('')}$('#camMsg').textContent=e.name==='NotAllowedError'?'Camera access is blocked. Allow the camera from the icon in the address bar, or use Choose photo.':e.name==='NotFoundError'?'No camera found on this computer. Use Choose photo instead.':'The camera could not start: '+(e.message||e.name)}}
+function openCam(title,cb){camCb=cb;$('#camTitle').textContent=title;$('#camSheet').classList.add('on');startCam(LS.get('camId',''))}
+function closeCam(){stopCam();$('#camSheet').classList.remove('on')}
+$('#camSel').onchange=e=>{LS.set('camId',e.target.value);startCam(e.target.value)};
+$('#camClose').onclick=closeCam;$('#camSheet').onclick=e=>{if(e.target.id==='camSheet')closeCam()};
+$('#camShot').onclick=()=>{const v=$('#camVid');if(!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
+  const cb=camCb;closeCam();if(cb)cb(c)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&camStream)closeCam()},true);
+$('#fCam').closest('label').addEventListener('click',e=>{if(!canWebcam)return;e.preventDefault();openCam('Photo to trace',useCanvas)});
+$('#detailIn').addEventListener('click',e=>{const l=e.target.closest('label');if(!canWebcam||!W||!l||!l.contains($('#dCam')))return;e.preventDefault();
+  openCam('Add a photo',async c=>{if(!W)return;const role=$('#dRole').value;W.photos.push({id:pid(),role,src:canvasJpeg(c,1400,.82),added:Date.now()});renderPhotos();await persist();$('#dMsg').textContent='Added a photo as '+role+'.'})},true);
 
 /* ---------- tabs ---------- */
 function show(v){const lib=v==='library';$('#viewTrace').style.display=lib?'none':'grid';$('#viewLib').style.display=lib?'grid':'none';
