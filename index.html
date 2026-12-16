@@ -775,10 +775,11 @@ function toolReadme(t,base,pics,picPrefix){const md=s=>String(s||'').replace(/[|
     ...(links.length?['## Where to buy / references','',...links.map(l=>`- [${md(l.label||vendorOf(l.url))}](${l.url.replace(/[()\s]/g,c=>encodeURIComponent(c))})`),'']:[]),
     ...(pics.length?['## Photos','',...pics.map(p=>`- [${md(p.role)}](${picPrefix}${p.fn})`),'']:[]),
     `Cut files: [SVG](${base}_shadow.svg) · [DXF](${base}_shadow.dxf)`,''].join(NL)}
-function repoFiles(){const files=new Map(),enc=new TextEncoder(),used={},rows=[],out=[];
+function repoFiles(keep=new Set()){const files=new Map(),enc=new TextEncoder(),used={},rows=[],out=[];
   const list=tools.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name)));
   for(const t of list){if(!okId(t.id))continue;let base=slug(t.name);if(used[base])base+='_'+(++used[base]);else used[base]=1;
-    const photos=photosOf(t).map(p=>{const id=okId(p.id)&&p.id!=='thumb'?p.id:'p'+crc32(enc.encode(p.src.slice(-200))).toString(36);const path=`library/photos/${t.id}/${id}.jpg`;files.set(path,b64(p.src));return{id,role:p.role,added:p.added||0,path,fn:`${id}.jpg`}});
+    const photos=[];for(const p of photosOf(t)){const id=okId(p.id)&&p.id!=='thumb'?p.id:'p'+crc32(enc.encode(p.src.slice(-200))).toString(36);const path=`library/photos/${t.id}/${id}.jpg`;files.set(path,b64(p.src));photos.push({id,role:p.role,added:p.added||0,path,fn:`${id}.jpg`})}
+    for(const p of(Array.isArray(t.photos)?t.photos:[]))if(p&&!JPEG.test(p.src||'')&&PHOTO_PATH.test(p.path||'')&&p.path.startsWith(`library/photos/${t.id}/`)){keep.add(p.path);photos.push({id:p.id,role:p.role,added:p.added||0,path:p.path,fn:p.path.split('/').pop()})}
     let thumbPath='';if(JPEG.test(t.thumb||'')){thumbPath=`library/photos/${t.id}/thumb.jpg`;files.set(thumbPath,b64(t.thumb))}
     const r=Object.assign({},t,{len:+t.len,wid:+t.wid});
     files.set(`library/tools/${base}/${base}_shadow.svg`,enc.encode(svgFile(r)));files.set(`library/tools/${base}/${base}_shadow.dxf`,enc.encode(dxfFile(r)));
@@ -797,12 +798,12 @@ async function ghApi(path,opt={}){const r=await fetch('https://api.github.com/re
   let j=null;try{j=await r.json()}catch(e){}if(!r.ok){const e=new Error(j&&j.message||('HTTP '+r.status));e.status=r.status;throw e}return j}
 async function pushLibrary(manual){if(!gh.token){if(manual)syncNote('Add a GitHub token under GitHub sync first.');return}
   if(syncing){syncAgain=true;return}syncing=true;clearTimeout(syncTimer);syncNote('Syncing to GitHub…');
-  try{await saving;const files=repoFiles(),br=gh.branch;
+  try{await saving;syncNote('Checking GitHub for changes from other devices…');const remoteJ=await fetchRemote();if(!remoteJ.empty)await applyRemote(remoteJ);renderLib();const keep=new Set(),files=repoFiles(keep),br=gh.branch;
     const ref=await ghApi('/git/ref/heads/'+encodeURIComponent(br)),head=ref.object.sha,commit=await ghApi('/git/commits/'+head);
     const tree=await ghApi('/git/trees/'+commit.tree.sha+'?recursive=1'),remote=new Map();(tree.tree||[]).forEach(e=>{if(e.type==='blob'&&e.path.startsWith('library/'))remote.set(e.path,e.sha)});
     const entries=[];let n=0,up=0;for(const[path,bytes]of files){n++;const sha=await gitSha(bytes);if(remote.get(path)===sha)continue;
       syncNote(`Uploading ${++up}…`);const b=await ghApi('/git/blobs',{method:'POST',body:{content:toB64(bytes),encoding:'base64'}});entries.push({path,mode:'100644',type:'blob',sha:b.sha})}
-    if(!tree.truncated)for(const path of remote.keys())if(!files.has(path))entries.push({path,mode:'100644',type:'blob',sha:null});
+    if(!tree.truncated)for(const path of remote.keys())if(!files.has(path)&&!keep.has(path))entries.push({path,mode:'100644',type:'blob',sha:null});
     if(entries.length){const nt=await ghApi('/git/trees',{method:'POST',body:{base_tree:commit.tree.sha,tree:entries}});
       const nc=await ghApi('/git/commits',{method:'POST',body:{message:`Library update: ${plural(tools.length,'tool')}, ${plural(entries.length,'file')} changed`,tree:nt.sha,parents:[head]}});
       await ghApi('/git/refs/heads/'+encodeURIComponent(br),{method:'PATCH',body:{sha:nc.sha}})}
@@ -811,19 +812,30 @@ async function pushLibrary(manual){if(!gh.token){if(manual)syncNote('Add a GitHu
     syncNote(entries.length?`Synced to GitHub (${plural(entries.length,'file')} changed). Live for everyone in a minute or two.`:'GitHub is up to date.')}
   catch(e){syncNote(e.status===401?'GitHub rejected the token. Check it under GitHub sync.':e.status===403||e.status===404?'The token can\'t write to '+gh.repo+'. It needs Contents: Read and write on that repository.':e.status===409||e.status===422?'GitHub changed while syncing. Tap Sync now to try again.':'Sync failed: '+(e.message||'try again.'))}
   syncing=false;if(syncAgain){syncAgain=false;pushLibrary(false)}}
-async function blobUrl(path){const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw new Error('photo missing');const b=await r.blob();
-  return await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).replace(/^data:[^;,]+/,'data:image/jpeg'));fr.onerror=rej;fr.readAsDataURL(b)})}
-async function pullLibrary(manual){let j;try{const r=await fetch('library/library.json?t='+Date.now(),{cache:'no-store'});if(r.status===404){if(manual)syncNote('No library has been synced to GitHub yet.');return}
-    if(!r.ok)throw new Error('HTTP '+r.status);j=await r.json()}catch(e){if(manual)syncNote("Couldn't reach the shared library. Check your connection.");return}
-  if(!j||!Array.isArray(j.tools))return;const tombs=LS.get('tombs',[]),ids=new Set();let add=0,upd=0,del=0;
+async function readUrl(b){return await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).replace(/^data:[^;,]+/,'data:image/jpeg'));fr.onerror=rej;fr.readAsDataURL(b)})}
+async function ghRaw(path){const r=await fetch('https://api.github.com/repos/'+gh.repo+'/contents/'+path.split('/').map(encodeURIComponent).join('/')+'?ref='+encodeURIComponent(gh.branch),
+  {cache:'no-store',headers:{Authorization:'Bearer '+gh.token,Accept:'application/vnd.github.raw+json','X-GitHub-Api-Version':'2022-11-28'}});if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e}return r}
+async function blobUrl(path){try{const r=await fetch(path+'?t='+Date.now(),{cache:'no-store'});if(r.ok)return await readUrl(await r.blob())}catch(e){}
+  if(gh.token)return await readUrl(await(await ghRaw(path)).blob());throw new Error('photo missing')}
+async function fetchRemote(){if(gh.token){try{return await(await ghRaw('library/library.json')).json()}catch(e){if(e.status===404)return{tools:[],updated:0,empty:true}}}
+  const r=await fetch('library/library.json?t='+Date.now(),{cache:'no-store'});if(r.status===404)return{tools:[],updated:0,empty:true};if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}
+async function applyRemote(j){if(!j||!Array.isArray(j.tools))return{add:0,upd:0,del:0};const tombs=LS.get('tombs',[]),ids=new Set();let add=0,upd=0,del=0;
   for(const rt of j.tools){if(!rt||!okId(rt.id)||!rt.name||!parse(rt.pts).length)continue;ids.add(rt.id);if(tombs.includes(rt.id))continue;
-    const local=tools.find(x=>x.id===rt.id);if(local&&(+local.updated||0)>=(+rt.updated||0))continue;
+    const local=tools.find(x=>x.id===rt.id),pendingPics=local&&Array.isArray(local.photos)&&local.photos.some(p=>!JPEG.test(p.src||''));
+    if(local&&(+local.updated||0)>=(+rt.updated||0)&&!pendingPics)continue;
+    if(local&&(+local.updated||0)>(+rt.updated||0)){const ph=[];for(const p of local.photos){if(JPEG.test(p.src||''))ph.push(p);else try{ph.push(Object.assign({},p,{src:await blobUrl(p.path)}))}catch(e){ph.push(p)}}
+      await store.put(Object.assign({},local,{photos:ph}));continue}
     const rec=sanitize(rt);rec.fromRepo=true;rec.photos=[];
     for(const p of(Array.isArray(rt.photos)?rt.photos:[]).slice(0,60)){if(!p||!PHOTO_PATH.test(p.path||''))continue;const lp=local&&Array.isArray(local.photos)&&local.photos.find(x=>x.id===p.id);
-      try{rec.photos.push({id:okId(p.id)?p.id:pid(),role:ROLES.includes(p.role)?p.role:'Other',added:+p.added||0,src:lp&&JPEG.test(lp.src)?lp.src:await blobUrl(p.path)})}catch(e){}}
+      const base={id:okId(p.id)?p.id:pid(),role:ROLES.includes(p.role)?p.role:'Other',added:+p.added||0,path:p.path};
+      if(lp&&JPEG.test(lp.src||''))rec.photos.push(Object.assign(base,{src:lp.src}));else try{rec.photos.push(Object.assign(base,{src:await blobUrl(p.path)}))}catch(e){rec.photos.push(Object.assign(base,{src:''}))}}
     rec.thumb=local&&JPEG.test(local.thumb||'')?local.thumb:'';if(!rec.thumb&&PHOTO_PATH.test(rt.thumbPath||''))try{rec.thumb=await blobUrl(rt.thumbPath)}catch(e){}
     await store.put(rec);local?upd++:add++}
   for(const t of tools)if(t.fromRepo&&!ids.has(t.id)&&(+t.updated||0)<=(+j.updated||0)){await store.del(t.id);del++}
+  tools=await store.all();return{add,upd,del}}
+async function pullLibrary(manual){let j;try{j=await fetchRemote()}catch(e){if(manual)syncNote("Couldn't reach the shared library. Check your connection.");return}
+  if(j.empty){if(manual)syncNote('No library has been synced to GitHub yet.');return}
+  const{add,upd,del}=await applyRemote(j);
   await reload();if(add||upd||del)syncNote(`Loaded from the shared library: ${[add?add+' new':'',upd?upd+' updated':'',del?del+' removed':''].filter(Boolean).join(', ')}.`);else if(manual)syncNote('Up to date with the shared library.')}
 $('#ghRepo').value=gh.repo;$('#ghBranch').value=gh.branch;$('#ghToken').value=gh.token?'••••••••':'';
 $('#ghSave').onclick=()=>{const rp=$('#ghRepo').value.trim(),t=$('#ghToken').value.trim();
