@@ -181,7 +181,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .selin{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.selin b{flex:1 1 100%;font-size:17px}
 #selBar button,#selBar select,#selBar input{color:var(--ink)}#selBar button.pri{color:#fff}#selBar select{width:auto;flex:1 1 160px}#selBar label{color:#d5dbe0;display:flex;gap:6px;align-items:center;flex:1 1 200px}#selBar label input{width:110px}
 #selBar .msg{color:#ffb4ae;max-width:1240px;margin:6px auto 0}
-body.selecting main{padding-bottom:260px}
+body.selecting main{padding-bottom:260px}body.selecting .libact{display:none}
 .selbox{width:22px;height:22px;min-height:0;accent-color:var(--red);flex:none;margin:0;cursor:pointer}
 label.trow{cursor:pointer}label.card{cursor:pointer;display:block}.card .selbox{position:absolute;top:10px;left:10px;z-index:2;width:26px;height:26px}
 .card.on,.trow.on{outline:3px solid var(--red);outline-offset:-3px}
@@ -208,11 +208,11 @@ details[open]>summary .fold{transform:rotate(90deg)}
   <div class="libtop">
     <input id="q" type="search" placeholder="Search name, brand, part no., board, specs" aria-label="Search tools">
   </div>
-  <div class="libtop">
+  <div class="libtop libact">
     <button id="btnSubmit" class="pri">Submit my tools</button>
     <label class="btn">Review a submission<input type="file" accept=".txt,.json,text/plain,application/json" id="fReview"></label>
   </div>
-  <div class="libtop">
+  <div class="libtop libact">
     <button id="xZip">Export cut files (ZIP)</button>
     <button id="xAll">Back up library</button>
     <label class="btn">Import backup<input type="file" accept=".json,application/json" id="fImport"></label>
@@ -998,7 +998,7 @@ function autoTick(){const v=$('#camVid');if(!autoMode||camTick||!v.videoWidth)re
 $('#camAuto').checked=LS.get('camAuto',true);$('#camAuto').onchange=e=>{LS.set('camAuto',e.target.checked);if(!e.target.checked)$('#camMsg').textContent=''};
 
 /* ---------- multi-select export ---------- */
-function updateSel(){const n=selSet.size;$('#selCount').textContent=plural(n,'tool')+' selected';$('#selGo').disabled=!n;
+function updateSel(){const n=selSet.size;$('#selCount').textContent=plural(n,'tool')+' selected';$('#selGo').disabled=!n;$('#selGo').textContent=n?`Export ${n} selected`:'Export';
   const pkg=$('#selFmt').value==='pkg',sheet=$('#selLay').value==='sheet';$('#selLay').hidden=pkg;$('#selWBox').hidden=pkg||!sheet;
   document.querySelectorAll('#grid details[data-p]').forEach(d=>{const bs=[...d.querySelectorAll('[data-sel]')],cb=d.querySelector(':scope>summary [data-fsel]');if(!cb)return;
     const on=bs.filter(b=>b.checked).length;cb.checked=!!bs.length&&on===bs.length;cb.indeterminate=on>0&&on<bs.length});
