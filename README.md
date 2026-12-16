@@ -77,6 +77,14 @@ library/
   Paste it in the app under **GitHub sync** in the Library tab. It is stored only on that device.
 - The repository is public, so everything synced, photos included, is public.
 
+## Tools bigger than a standard sheet
+
+Choose **Larger sheet + Letter reference** (or A4) in step 1. Lay the tool on any larger white sheet,
+and put a Letter or A4 page with all four edges darkened (thick marker or dark tape, about 1 cm wide)
+anywhere on it, not touching the tool. The app finds the dark-edged page, uses its known size for scale
+and perspective, measures the larger sheet automatically, and leaves the reference out of the trace.
+No measuring or typing. Webcam auto-capture is off in this mode; use Capture.
+
 ## Organizing the library
 
 The Library opens in **Folders** view. A tool's category becomes its folder path: use `/` for subfolders,
