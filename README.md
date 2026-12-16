@@ -1,0 +1,54 @@
+# Shadow board
+
+A phone-first web app for building tool shadow boards. Photograph a tool lying on a
+sheet of standard paper (11 x 17 by default). The app finds the sheet, corrects the
+camera angle, traces the tool to true scale, adds clearance and finger notches, and
+exports SVG, DXF or laser G-code. Traced tools are kept in a library on the device.
+
+No server, no login, no build step. It is plain HTML, CSS and JavaScript.
+
+## Files
+
+| File | What it is |
+|---|---|
+| index.html | The whole app |
+| manifest.webmanifest | Lets phones install it to the home screen |
+| sw.js | Offline support (works with no signal on the shop floor) |
+| icon-192.png, icon-512.png | App icons |
+
+## Put it online with GitHub Pages (free)
+
+1. Create a GitHub account and a new **public** repository, for example `shadow-board`.
+2. On the repository page choose **Add file > Upload files** and drag in all five files above. Commit.
+3. Go to **Settings > Pages**. Under *Build and deployment*, set Source to **Deploy from a branch**, branch **main**, folder **/ (root)**. Save.
+4. After a minute the site is live at `https://YOUR-USERNAME.github.io/shadow-board/`.
+
+The camera and offline mode need HTTPS, which GitHub Pages provides.
+
+## Install it on a phone
+
+- **iPhone:** open the link in Safari, tap Share, then **Add to Home Screen**.
+- **Android:** open the link in Chrome, tap the menu, then **Install app** (or Add to Home screen).
+
+## Your library
+
+The library is stored in the browser on each device (IndexedDB). It is not uploaded anywhere.
+
+- **Back up library** saves one JSON file with every tool, photos included.
+- **Import backup** loads that file on any device. Tools with the same ID are updated only if the backup copy is newer.
+- **Export cut files (ZIP)** saves a folder per tool with an SVG, a DXF, the photo and a README, plus an index README.
+  That folder structure can be committed straight into a GitHub repository.
+
+Clearing the browser's site data deletes the library, so back up now and then.
+
+## Updating the app
+
+Replace `index.html` in the repository, then change `VERSION` in `sw.js` (for example `sb-v2`)
+so installed copies pick up the new version.
+
+## Tips for accurate outlines
+
+- Whole sheet in frame, tool fully on the paper, darker surface around the sheet.
+- Shoot straight down from a bit higher and zoom in, to reduce lens distortion.
+- Soft, even light. Hard shadows get traced as part of the tool.
+- Check a known dimension with a ruler, and do a test cut before cutting a full board.
