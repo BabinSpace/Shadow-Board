@@ -150,9 +150,12 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
       </div>
       <p class="msg" id="saveMsg"></p>
       <div class="row">
+        <button data-app="lightburn">LightBurn</button><button data-app="millmage">MillMage</button><button data-app="ecs">Easy Cut Studio 6</button>
+      </div>
+      <div class="row">
         <button id="xSvg">SVG</button><button id="xDxf">DXF</button><button id="xGc">G-code</button>
       </div>
-      <p class="note">Exports are in true scale with clearance and notches included, ready for LightBurn.</p>
+      <p class="note">Each program button saves an SVG in true millimeters, with clearance and notches included and the file named for that program.</p>
     </div>
   </div>
   <datalist id="cats"></datalist><datalist id="boards"></datalist>
@@ -489,7 +492,13 @@ setPhoto(samplePhoto());
 const parse=s=>String(s||'').trim().split(/\s+/).map(v=>v.split(',').map(Number)).filter(p=>p.length===2&&p.every(isFinite));
 const ser=p=>p.map(([x,y])=>x.toFixed(2)+','+y.toFixed(2)).join(' ');
 const slug=s=>(String(s||'tool').trim().replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')||'tool');
-function svgFile(t){const p=parse(t.pts),m=5,W=t.len+2*m,H=t.wid+2*m;return`<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${W.toFixed(2)}mm" height="${H.toFixed(2)}mm" viewBox="0 0 ${W.toFixed(2)} ${H.toFixed(2)}">\n<title>${esc(t.name||'Tool')}</title>\n<polygon fill="none" stroke="#ff0000" stroke-width="0.1" points="${p.map(([x,y])=>(x+m).toFixed(3)+','+(y+m).toFixed(3)).join(' ')}"/>\n</svg>\n`}
+function svgFile(t,stroke='#ff0000',app=''){const p=parse(t.pts),m=5,W=t.len+2*m,H=t.wid+2*m,f=n=>(+n).toFixed(3);
+  const d='M'+p.map(([x,y])=>f(x+m)+' '+f(y+m)).join(' L')+' Z';
+  return`<?xml version="1.0" encoding="UTF-8"?>\n<!-- ${esc(t.name||'Tool')} shadow outline${app?' for '+app:''}: ${f(t.len)} x ${f(t.wid)} mm, true scale, units in millimeters -->\n<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="${W.toFixed(3)}mm" height="${H.toFixed(3)}mm" viewBox="0 0 ${W.toFixed(3)} ${H.toFixed(3)}">\n<title>${esc(t.name||'Tool')}</title>\n<path fill="none" stroke="${stroke}" stroke-width="0.1" d="${d}"/>\n</svg>\n`}
+const APPS={lightburn:{name:'LightBurn',suffix:'LightBurn',stroke:'#ff0000',tip:'In LightBurn use File → Import (Ctrl+I). The red outline lands on a cut layer at true size.'},
+  millmage:{name:'MillMage',suffix:'MillMage',stroke:'#000000',tip:'In MillMage use File → Import (Ctrl+I), then pick the outline and add a pocket or profile cut.'},
+  ecs:{name:'Easy Cut Studio 6',suffix:'EasyCutStudio',stroke:'#000000',tip:'In Easy Cut Studio use File → Import and choose the SVG. It comes in at true size.'}};
+function exportApp(k,t){const a=APPS[k];if(!t)return;saveFile(`${slug(t.name)}_${a.suffix}.svg`,svgFile(t,a.stroke,a.name),'image/svg+xml');return a.tip}
 function dxfFile(t){const p=parse(t.pts),L=['0','SECTION','2','HEADER','9','$INSUNITS','70','4','0','ENDSEC','0','SECTION','2','ENTITIES','0','POLYLINE','8','SHADOW','66','1','70','1','10','0','20','0','30','0'];
   p.forEach(([x,y])=>L.push('0','VERTEX','8','SHADOW','10',x.toFixed(3),'20',(t.wid-y).toFixed(3),'30','0'));L.push('0','SEQEND','8','SHADOW','0','ENDSEC','0','EOF');return L.join('\n')+'\n'}
 function gcFile(t,pow,spd,passes){const p=parse(t.pts),S1=Math.round(Math.max(1,Math.min(100,pow))*10),L=[`; ${t.name||'Tool'} shadow outline`,`; ${t.len.toFixed(1)} x ${t.wid.toFixed(1)} mm, origin bottom-left`,'G21','G90','M5'];
@@ -498,6 +507,7 @@ function gcFile(t,pow,spd,passes){const p=parse(t.pts),S1=Math.round(Math.max(1,
 function saveFile(name,data,mime){const blob=data instanceof Blob?data:new Blob([data],{type:mime});const u=URL.createObjectURL(blob);
   const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
 const cur=()=>S.pts?{name:$('#fName').value||'Tool',pts:ser(S.pts),len:S.len,wid:S.wid}:null;
+document.querySelectorAll('#viewTrace [data-app]').forEach(b=>b.onclick=()=>{const tip=exportApp(b.dataset.app,cur());$('#saveMsg').textContent=tip||'Trace a tool first.'});
 $('#xSvg').onclick=()=>{const t=cur();if(t)saveFile(slug(t.name)+'_shadow.svg',svgFile(t),'image/svg+xml')};
 $('#xDxf').onclick=()=>{const t=cur();if(t)saveFile(slug(t.name)+'_shadow.dxf',dxfFile(t),'application/dxf')};
 let gcTarget=null;const openGc=t=>{if(!t)return;gcTarget=t;$('#gPow').value=LS.get('gPow',80);$('#gSpd').value=LS.get('gSpd',600);$('#gPass').value=LS.get('gPass',2);$('#gcSheet').classList.add('on')};
@@ -635,7 +645,8 @@ function openDetail(id,note){const t=tools.find(x=>x.id===id);if(!t)return;W=JSO
   <div><label for="d_desc">Description</label><textarea id="d_desc" data-k="desc" rows="3"></textarea></div>
   <div><label for="d_specs">Specs and part numbers (one per line)</label><textarea id="d_specs" data-k="specs" rows="4" placeholder="Length: 10 in&#10;Drive: 3/8 in&#10;Grainger: 55WR56"></textarea></div>
   <p class="note" id="dSaved">Changes save automatically.</p>
-  <h3>Cut files</h3><div class="row"><button id="dSvg">SVG</button><button id="dDxf">DXF</button><button id="dGc">G-code</button></div>
+  <h3>Cut files</h3><div class="row"><button data-app="lightburn">LightBurn</button><button data-app="millmage">MillMage</button><button data-app="ecs">Easy Cut Studio 6</button></div>
+  <div class="row"><button id="dSvg">SVG</button><button id="dDxf">DXF</button><button id="dGc">G-code</button></div>
   <div class="row"><button id="dDel" style="color:var(--redink)">Delete tool</button></div>`;
   fillFields();renderPhotos();renderLinks();
   $('#dLookNote').textContent=LS.get('apiKey','')?'Searches the web and the links above, then fills in empty details. Uses your Claude API key.':'To fill details from the web, add your Claude API key under Web lookup settings at the bottom of the Library.';
@@ -649,6 +660,7 @@ function openDetail(id,note){const t=tools.find(x=>x.id===id);if(!t)return;W=JSO
   $('#dAddUrl').onclick=addLink;$('#dUrl').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addLink()}});
   $('#dLook').onclick=lookup;
   const rec=()=>Object.assign({},W,{len:+W.len,wid:+W.wid});
+  $('#detailIn').querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>{$('#dMsg').textContent=exportApp(b.dataset.app,rec())});
   $('#dSvg').onclick=()=>saveFile(slug(W.name)+'_shadow.svg',svgFile(rec()),'image/svg+xml');$('#dDxf').onclick=()=>saveFile(slug(W.name)+'_shadow.dxf',dxfFile(rec()),'application/dxf');$('#dGc').onclick=()=>openGc(rec());
   let arm=false;$('#dDel').onclick=async()=>{if(!arm){arm=true;$('#dDel').textContent='Tap again to delete for good';return}
     try{await saving;tomb(W.id);await store.del(W.id);await reload();markDirty();close()}catch(e){$('#dMsg').textContent='Not deleted: '+(e&&e.message||'try again.')}}}
