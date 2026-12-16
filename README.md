@@ -30,13 +30,27 @@ The camera and offline mode need HTTPS, which GitHub Pages provides.
 - **iPhone:** open the link in Safari, tap Share, then **Add to Home Screen**.
 - **Android:** open the link in Chrome, tap the menu, then **Install app** (or Add to Home screen).
 
+## Tool records: photos, links and details
+
+Saving a trace opens the tool's page, where you can build up its record:
+
+- **Photos:** add as many as you like from the camera or the gallery, each tagged as Product, Trace sheet,
+  In use, Label / markings, Packaging or Other. The original trace photo is kept automatically. Tap a photo to view or download it.
+- **Links:** paste Amazon, McMaster-Carr, Grainger, Home Depot, Lowe's or other product links. The app reads the
+  address itself (free, offline) for part numbers, brand, model and product title, and fills in anything that's empty.
+- **Look up online (optional):** with your own Claude API key (from console.anthropic.com, entered under
+  *Web lookup settings* at the bottom of the Library), Claude searches the web, opens your saved links, and fills in
+  the description, specs, part numbers and more vendor links. The key is stored only on that device. Each lookup is
+  billed to your API account, usually a few cents.
+- **Details:** name, brand, model, category, board/location, description, and specs (one per line). Everything saves as you type.
+
 ## Your library
 
 The library is stored in the browser on each device (IndexedDB). It is not uploaded anywhere.
 
 - **Back up library** saves one JSON file with every tool, photos included.
 - **Import backup** loads that file on any device. Tools with the same ID are updated only if the backup copy is newer.
-- **Export cut files (ZIP)** saves a folder per tool with an SVG, a DXF, the photo and a README, plus an index README.
+- **Export cut files (ZIP)** saves a folder per tool with an SVG, a DXF, every photo and a README (specs, links, photos), plus an index README.
   That folder structure can be committed straight into a GitHub repository.
 
 Clearing the browser's site data deletes the library, so back up now and then.
