@@ -175,6 +175,14 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .card .meta{padding:10px 12px 12px}
 .card h3{font-size:18px;margin-bottom:2px}
 .card p{margin:0;font-size:14px;color:var(--mute)}
+#selBar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--foam);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+.selin{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.selin b{flex:1 1 100%;font-size:17px}
+#selBar button,#selBar select,#selBar input{color:var(--ink)}#selBar button.pri{color:#fff}#selBar select{width:auto;flex:1 1 160px}#selBar label{color:#d5dbe0;display:flex;gap:6px;align-items:center;flex:1 1 200px}#selBar label input{width:110px}
+#selBar .msg{color:#ffb4ae;max-width:1240px;margin:6px auto 0}
+body.selecting main{padding-bottom:260px}
+.selbox{width:22px;height:22px;min-height:0;accent-color:var(--red);flex:none;margin:0;cursor:pointer}
+label.trow{cursor:pointer}label.card{cursor:pointer;display:block}.card .selbox{position:absolute;top:10px;left:10px;z-index:2;width:26px;height:26px}
+.card.on,.trow.on{outline:3px solid var(--red);outline-offset:-3px}
 .vrow{align-items:center}.vrow select{flex:1 1 180px;width:auto}
 .seg2{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;background:var(--panel)}
 .seg2 button{border:0;min-height:40px;background:transparent}.seg2 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -211,6 +219,7 @@ details[open]>summary .fold{transform:rotate(90deg)}
     <div class="seg2" role="group" aria-label="Library view"><button id="vTree" aria-pressed="true">Folders</button><button id="vCards" aria-pressed="false">Cards</button></div>
     <select id="groupBy" aria-label="Group folders by"><option value="category">By category</option><option value="board">By board / location</option><option value="brand">By brand</option></select>
     <button id="expAll">Expand all</button>
+    <button id="selMode">Select</button>
   </div>
   <div class="chips" id="chips"></div>
   <p class="note" id="libStatus"></p>
@@ -229,6 +238,14 @@ details[open]>summary .fold{transform:rotate(90deg)}
     <div><label for="apiModel">Model</label><input id="apiModel" autocomplete="off" spellcheck="false"></div>
     <div class="row"><button id="apiSave" class="pri">Save</button><button id="apiClear">Remove key</button></div><p class="msg" id="apiMsg"></p>
   </details>
+  <div id="selBar" hidden><div class="selin">
+    <b id="selCount">0 tools selected</b>
+    <button id="selAll">Select all shown</button><button id="selNone">Clear</button>
+    <select id="selFmt" aria-label="Export format"><option value="lightburn">LightBurn</option><option value="millmage">MillMage</option><option value="ecs">Easy Cut Studio 6</option><option value="svg">SVG</option><option value="dxf">DXF</option><option value="pkg">Full package (photos, READMEs)</option></select>
+    <select id="selLay" aria-label="Layout"><option value="zip">Separate files (ZIP)</option><option value="sheet">All on one sheet</option></select>
+    <label id="selWBox">Sheet width (mm)<input id="selW" type="number" min="100" max="3000" step="1"></label>
+    <button id="selGo" class="pri">Export</button><button id="selDone">Done</button>
+  </div><p class="msg" id="selMsg"></p></div>
 </section>
 </main>
 
@@ -585,17 +602,17 @@ const DEFAULT_CATS=['Hand tools / Wrenches','Hand tools / Pliers','Hand tools / 
   'Electrical / Testers','Electrical / Crimpers & strippers','Fastening / Rivet tools','Clamps','Safety'];
 const splitPath=s=>String(s||'').split(/\s*[\/>›]\s*/).map(x=>x.trim()).filter(Boolean);
 const joinPath=a=>a.join(' / ');
-let libView=LS.get('libView','tree'),groupBy=LS.get('groupBy','category'),openSet=new Set(LS.get('openFolders',[]));
+let selMode=false,lastList=[];const selSet=new Set();let libView=LS.get('libView','tree'),groupBy=LS.get('groupBy','category'),openSet=new Set(LS.get('openFolders',[]));
 const nat=(a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true,sensitivity:'base'}),byName=(a,b)=>nat(a.name,b.name);
 const groupVal=t=>groupBy==='board'?t.board:groupBy==='brand'?t.brand:t.category;
 function buildTree(list){const root={kids:new Map(),tools:[],n:0};
   for(const t of list){let segs=splitPath(groupVal(t));if(!segs.length)segs=['Unsorted'];let node=root;root.n++;
     for(const s of segs){const key=[...node.kids.keys()].find(k=>k.toLowerCase()===s.toLowerCase())||s;if(!node.kids.has(key))node.kids.set(key,{kids:new Map(),tools:[],n:0});node=node.kids.get(key);node.n++}
     node.tools.push(t)}return root}
-const toolRow=t=>`<button class="trow" data-id="${esc(t.id)}"><span class="mini">${shapeSvg(t)}</span><span class="tinfo"><b>${esc(t.name)}</b><small>${esc([t.brand,t.model].filter(Boolean).join(' · '))}${t.brand||t.model?' · ':''}${dimTxt(t)}${groupBy!=='board'&&t.board?' · '+esc(t.board):''}</small></span></button>`;
+const toolRow=t=>(selMode?`<label class="trow"><input type="checkbox" class="selbox" data-sel="${esc(t.id)}"${selSet.has(t.id)?' checked':''} aria-label="Select ${esc(t.name)}">`:`<button class="trow" data-id="${esc(t.id)}">`)+`<span class="mini">${shapeSvg(t)}</span><span class="tinfo"><b>${esc(t.name)}</b><small>${esc([t.brand,t.model].filter(Boolean).join(' · '))}${t.brand||t.model?' · ':''}${dimTxt(t)}${groupBy!=='board'&&t.board?' · '+esc(t.board):''}</small></span>`+(selMode?'</label>':'</button>');
 function treeHtml(node,prefix,force){return[...node.kids.entries()].sort((a,b)=>a[0]==='Unsorted'?1:b[0]==='Unsorted'?-1:nat(a[0],b[0])).map(([name,k])=>{
   const p=prefix?prefix+' / '+name:name,key=groupBy+':'+p,open=force||openSet.has(key);
-  return`<details data-p="${esc(key)}"${open?' open':''}><summary><span class="fold" aria-hidden="true"></span><span class="fname">${esc(name)}</span><span class="cnt">${k.n}</span></summary><div class="sub">${treeHtml(k,p,force)}${k.tools.sort(byName).map(toolRow).join('')}</div></details>`}).join('')}
+  return`<details data-p="${esc(key)}"${open?' open':''}><summary>${selMode?`<input type="checkbox" class="selbox" data-fsel aria-label="Select everything in ${esc(name)}">`:''}<span class="fold" aria-hidden="true"></span><span class="fname">${esc(name)}</span><span class="cnt">${k.n}</span></summary><div class="sub">${treeHtml(k,p,force)}${k.tools.sort(byName).map(toolRow).join('')}</div></details>`}).join('')}
 function renderLib(){$('#libCount').textContent=tools.length?'('+tools.length+')':'';
   const cats=[...new Set(tools.map(t=>joinPath(splitPath(t.category))).filter(Boolean))].sort(),boards=[...new Set(tools.map(t=>t.board).filter(Boolean))].sort();
   const sugg=[...new Set([...cats,...cats.flatMap(c=>{const s=splitPath(c);return s.slice(1).map((_,i)=>joinPath(s.slice(0,i+1)))}),...DEFAULT_CATS])].sort();
@@ -610,12 +627,12 @@ function renderLib(){$('#libCount').textContent=tools.length?'('+tools.length+')
   const g=$('#grid');g.className=libView==='tree'&&tools.length&&list.length?'tree':'grid';
   if(!tools.length){g.innerHTML=`<div class="empty" style="grid-column:1/-1"><h2>No tools yet</h2><p>Trace a tool on 11 × 17 paper, name it, and tap Save tool. Then add product photos, links and details. Tools you save sync to the shared library on GitHub once a token is set up below.</p></div>`;return}
   if(!list.length){g.innerHTML='<p class="note">No tools match.</p>';return}
-  if(libView==='tree'){g.innerHTML=treeHtml(buildTree(list),'',!!q);return}
+  lastList=list;if(libView==='tree'){g.innerHTML=treeHtml(buildTree(list),'',!!q);updateSel();return}
   g.innerHTML=list.map(t=>{const ph=photosOf(t),prod=ph.find(p=>p.role==='Product'),nl=(t.links||[]).length;
-    return`<button class="card" data-id="${esc(t.id)}"><div class="foam">${shapeSvg(t)}</div>${prod?`<img class="pic" src="${prod.src}" alt="">`:''}<div class="meta"><h3>${esc(t.name)}</h3><p>${esc([t.brand,t.model].filter(Boolean).join(' · ')||joinPath(splitPath(t.category)))}</p><p>${dimTxt(t)}${t.board?' · '+esc(t.board):''}</p><p>${plural(ph.length,'photo')} · ${plural(nl,'link')}</p></div></button>`}).join('')}
+    return(selMode?`<label class="card"><input type="checkbox" class="selbox" data-sel="${esc(t.id)}"${selSet.has(t.id)?' checked':''} aria-label="Select ${esc(t.name)}">`:`<button class="card" data-id="${esc(t.id)}">`)+`<div class="foam">${shapeSvg(t)}</div>${prod?`<img class="pic" src="${prod.src}" alt="">`:''}<div class="meta"><h3>${esc(t.name)}</h3><p>${esc([t.brand,t.model].filter(Boolean).join(' · ')||joinPath(splitPath(t.category)))}</p><p>${dimTxt(t)}${t.board?' · '+esc(t.board):''}</p><p>${plural(ph.length,'photo')} · ${plural(nl,'link')}</p></div>`+(selMode?'</label>':'</button>')}).join('');updateSel()}
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.c;renderLib()};
 $('#q').oninput=renderLib;
-$('#grid').onclick=e=>{const c=e.target.closest('.card,.trow');if(c)openDetail(c.dataset.id)};
+$('#grid').onclick=e=>{if(selMode)return;const c=e.target.closest('.card,.trow');if(c&&c.dataset.id)openDetail(c.dataset.id)};
 $('#grid').addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details[data-p]')||$('#q').value.trim())return;
   d.open?openSet.add(d.dataset.p):openSet.delete(d.dataset.p);LS.set('openFolders',[...openSet].slice(-500))},true);
 $('#vTree').onclick=()=>{libView='tree';LS.set('libView',libView);renderLib()};$('#vCards').onclick=()=>{libView='cards';LS.set('libView',libView);renderLib()};
@@ -757,9 +774,9 @@ function makeZip(files){const enc=new TextEncoder(),d=new Date(),dt=((d.getHours
   const cs=cen.reduce((a,b)=>a+(b.byteLength),0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
   return new Blob([...parts,...cen,e.buffer],{type:'application/zip'})}
 const b64=u=>{const s=atob(u.split(',')[1]),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a};
-$('#xZip').onclick=()=>{if(!tools.length){$('#libStatus').textContent='Save a tool first.';return}const files=[],used={},NL='\n';
+function exportPackage(list){const files=[],used={},NL='\n';
   const md=s=>String(s||'').replace(/[|\r\n]/g,' ');
-  const rows=tools.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name))).map(t=>{let base=slug(t.name);if(used[base])base+='_'+(++used[base]);else used[base]=1;
+  const rows=list.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name))).map(t=>{let base=slug(t.name);if(used[base])base+='_'+(++used[base]);else used[base]=1;
     const r=Object.assign({},t,{len:+t.len,wid:+t.wid});files.push({name:`tools/${base}/${base}_shadow.svg`,data:svgFile(r)},{name:`tools/${base}/${base}_shadow.dxf`,data:dxfFile(r)});
     const pics=photosOf(t).map((p,i)=>{const fn=`${base}_${String(i+1).padStart(2,'0')}_${slug(p.role).toLowerCase()}.jpg`;files.push({name:`tools/${base}/${fn}`,data:b64(p.src)});return{fn,role:p.role}});
     const specs=String(t.specs||'').split('\n').map(s=>s.trim()).filter(Boolean),links=(t.links||[]).filter(l=>safeUrl(l.url));
@@ -771,9 +788,10 @@ $('#xZip').onclick=()=>{if(!tools.length){$('#libStatus').textContent='Save a to
       ...(pics.length?['## Photos','',...pics.map(p=>`- [${md(p.role)}](${p.fn})`),'']:[]),
       `Cut files: [SVG](${base}_shadow.svg) · [DXF](${base}_shadow.dxf)`,''].join(NL)});
     return`| [${md(t.name)}](tools/${base}/README.md) | ${md(t.brand)} | ${md(t.model)} | ${md(t.category)} | ${r.len.toFixed(1)} x ${r.wid.toFixed(1)} |`});
-  files.unshift({name:'README.md',data:['# Tool shadow board library','',`${plural(tools.length,'tool')}, exported ${stamp()}. Outlines are true scale in millimeters with clearance and finger notches included.`,'',
+  files.unshift({name:'README.md',data:['# Tool shadow board library','',`${plural(list.length,'tool')}, exported ${stamp()}. Outlines are true scale in millimeters with clearance and finger notches included.`,'',
     '| Tool | Brand | Model | Category | Outline (mm) |','|---|---|---|---|---|',...rows,''].join(NL)});
-  saveFile('shadow_board_library_'+stamp()+'.zip',makeZip(files),'application/zip');$('#libStatus').textContent='Exported cut files and photos for '+plural(tools.length,'tool')+'.'};
+  saveFile('shadow_board_library_'+stamp()+'.zip',makeZip(files),'application/zip');$('#libStatus').textContent='Exported cut files and photos for '+plural(list.length,'tool')+'.'};
+$('#xZip').onclick=()=>{if(!tools.length){$('#libStatus').textContent='Save a tool first.';return}exportPackage(tools)};
 
 /* ---------- GitHub sync ---------- */
 const guessRepo=()=>{const h=location.hostname.match(/^([A-Za-z0-9-]+)\.github\.io$/i),seg=location.pathname.split('/').filter(Boolean)[0];return h&&seg?h[1]+'/'+seg:'BabinSpace/Shadow-Board'};
@@ -963,6 +981,40 @@ function autoTick(){const v=$('#camVid');if(!autoMode||camTick||!v.videoWidth)re
   $('#camMsg').textContent=state==='hold'?'Hold still…':state==='seen'?'Line the paper up with the frame.':'Fit the whole sheet inside the frame.';
   drawOverlay(state,prog);if(state==='hold'&&prog>=1){holdStart=0;lastQ=null;snap()}}
 $('#camAuto').checked=LS.get('camAuto',true);$('#camAuto').onchange=e=>{LS.set('camAuto',e.target.checked);if(!e.target.checked)$('#camMsg').textContent=''};
+
+/* ---------- multi-select export ---------- */
+function updateSel(){const n=selSet.size;$('#selCount').textContent=plural(n,'tool')+' selected';$('#selGo').disabled=!n;
+  const pkg=$('#selFmt').value==='pkg',sheet=$('#selLay').value==='sheet';$('#selLay').hidden=pkg;$('#selWBox').hidden=pkg||!sheet;
+  document.querySelectorAll('#grid details[data-p]').forEach(d=>{const bs=[...d.querySelectorAll('[data-sel]')],cb=d.querySelector(':scope>summary [data-fsel]');if(!cb)return;
+    const on=bs.filter(b=>b.checked).length;cb.checked=!!bs.length&&on===bs.length;cb.indeterminate=on>0&&on<bs.length});
+  document.querySelectorAll('#grid [data-sel]').forEach(b=>b.closest('.trow,.card').classList.toggle('on',b.checked))}
+function setSelMode(on){selMode=on;document.body.classList.toggle('selecting',on);$('#selBar').hidden=!on;$('#selMode').textContent=on?'Done selecting':'Select';$('#selMsg').textContent='';if(!on)selSet.clear();renderLib();updateSel()}
+$('#selMode').onclick=()=>setSelMode(!selMode);$('#selDone').onclick=()=>setSelMode(false);
+$('#grid').addEventListener('change',e=>{const b=e.target.closest('[data-sel]');if(!b)return;b.checked?selSet.add(b.dataset.sel):selSet.delete(b.dataset.sel);updateSel()});
+$('#grid').addEventListener('click',e=>{const f=e.target.closest('[data-fsel]');if(!f)return;e.preventDefault();const d=f.closest('details'),bs=[...d.querySelectorAll('[data-sel]')],all=bs.length&&bs.every(b=>b.checked);
+  bs.forEach(b=>{b.checked=!all;!all?selSet.add(b.dataset.sel):selSet.delete(b.dataset.sel)});setTimeout(updateSel)},true);
+$('#selAll').onclick=()=>{lastList.forEach(t=>selSet.add(t.id));renderLib();updateSel()};$('#selNone').onclick=()=>{selSet.clear();renderLib();updateSel()};
+$('#selFmt').value=LS.get('selFmt','lightburn');$('#selLay').value=LS.get('selLay','zip');$('#selW').value=LS.get('selW',610);
+['selFmt','selLay','selW'].forEach(id=>$('#'+id).addEventListener('change',()=>{LS.set(id,$('#'+id).value);updateSel()}));
+function sheetPack(list,W,gap){const it=list.map(t=>({t,w:+t.len,h:+t.wid})).sort((a,b)=>b.h-a.h||b.w-a.w);let x=gap,y=gap,rh=0,mw=0;
+  for(const i of it){if(x>gap&&x+i.w+gap>W){x=gap;y+=rh+gap;rh=0}i.x=x;i.y=y;x+=i.w+gap;rh=Math.max(rh,i.h);mw=Math.max(mw,x)}return{it,W:mw,H:y+rh+gap}}
+function sheetSvg(list,W,stroke,app){const L=sheetPack(list,W,10),f=n=>(+n).toFixed(3);
+  return`<?xml version="1.0" encoding="UTF-8"?>\n<!-- ${plural(list.length,'tool')} on one sheet${app?' for '+app:''}, ${f(L.W)} x ${f(L.H)} mm, true scale, units in millimeters -->\n<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="${f(L.W)}mm" height="${f(L.H)}mm" viewBox="0 0 ${f(L.W)} ${f(L.H)}">\n`+
+    L.it.map(i=>`<g><title>${esc(i.t.name)}</title><path fill="none" stroke="${stroke}" stroke-width="0.1" d="M${parse(i.t.pts).map(([x,y])=>f(x+i.x)+' '+f(y+i.y)).join(' L')} Z"/></g>`).join('\n')+'\n</svg>\n'}
+function sheetDxf(list,W){const L=sheetPack(list,W,10),o=['0','SECTION','2','HEADER','9','$INSUNITS','70','4','0','ENDSEC','0','SECTION','2','ENTITIES'];
+  for(const i of L.it){const lay=(slug(i.t.name).slice(0,60)||'TOOL');o.push('0','POLYLINE','8',lay,'66','1','70','1','10','0','20','0','30','0');
+    parse(i.t.pts).forEach(([x,y])=>o.push('0','VERTEX','8',lay,'10',(x+i.x).toFixed(3),'20',(L.H-(y+i.y)).toFixed(3),'30','0'));o.push('0','SEQEND','8',lay)}
+  o.push('0','ENDSEC','0','EOF');return o.join('\n')+'\n'}
+$('#selGo').onclick=()=>{const sel=tools.filter(t=>selSet.has(t.id)).sort(byName).map(t=>Object.assign({},t,{len:+t.len,wid:+t.wid}));if(!sel.length)return;
+  const fmt=$('#selFmt').value,lay=$('#selLay').value,W=Math.max(100,+$('#selW').value||610),n=sel.length,tag=`shadow_board_${n}_tool${n>1?'s':''}_${stamp()}`;
+  if(fmt==='pkg'){exportPackage(sel);$('#selMsg').textContent=`Saved the full package for ${plural(n,'tool')}.`;return}
+  const app=APPS[fmt],suffix=app?app.suffix:fmt.toUpperCase();
+  if(lay==='sheet'){const wide=sel.filter(t=>t.len+20>W).map(t=>t.name);
+    if(fmt==='dxf')saveFile(`${tag}_sheet.dxf`,sheetDxf(sel,W),'application/dxf');else saveFile(`${tag}_sheet_${suffix}.svg`,sheetSvg(sel,W,app?app.stroke:'#ff0000',app&&app.name),'image/svg+xml');
+    const L=sheetPack(sel,W,10);$('#selMsg').textContent=`Saved one sheet, ${fmt==='dxf'?'DXF':'SVG'}: ${plural(n,'tool')} in ${L.W.toFixed(0)} × ${L.H.toFixed(0)} mm, 10 mm apart.`+(wide.length?` Wider than the sheet, on their own rows: ${wide.join(', ')}.`:'')+(app?' '+app.tip:'');return}
+  const files=[],used={};for(const t of sel){let base=slug(t.name);if(used[base])base+='_'+(++used[base]);else used[base]=1;
+    if(fmt==='dxf')files.push({name:`${base}_shadow.dxf`,data:dxfFile(t)});else files.push({name:app?`${base}_${app.suffix}.svg`:`${base}_shadow.svg`,data:app?svgFile(t,app.stroke,app.name):svgFile(t)})}
+  saveFile(`${tag}_${suffix}.zip`,makeZip(files),'application/zip');$('#selMsg').textContent=`Saved a ZIP with ${plural(n,'file')}.`+(app?' '+app.tip:'')};
 
 /* ---------- tabs ---------- */
 function show(v){const lib=v==='library';$('#viewTrace').style.display=lib?'none':'grid';$('#viewLib').style.display=lib?'grid':'none';
