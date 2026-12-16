@@ -240,7 +240,8 @@ details[open]>summary .fold{transform:rotate(90deg)}
 .dims{font:700 28px/1 "Inter Tight",sans-serif}
 .dims small{font-size:15px;color:var(--mute)}
 textarea.code{font:13px/1.4 ui-monospace,monospace;min-height:160px}
-#camSheet{z-index:35}#camVid{width:100%;max-height:62vh;background:#000;border-radius:10px;display:block;object-fit:contain}
+#camSheet{z-index:35}#camVid{width:100%;max-height:58vh;background:#000;border-radius:10px;display:block;object-fit:contain}
+.camwrap{position:relative}#camCount{position:absolute;inset:0;display:grid;place-items:center;font:700 min(30vw,180px)/1 "Inter Tight",sans-serif;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6);pointer-events:none}
 .rlist{display:grid;gap:12px}
 .rcard{border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .rcard .foam{border-radius:0;aspect-ratio:16/7;padding:12px}
@@ -285,7 +286,8 @@ details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[o
 </div></div>
 <div class="sheet" id="camSheet" role="dialog" aria-modal="true" aria-labelledby="camTitle"><div class="in">
   <div class="dhead"><h2 id="camTitle">Camera</h2><button id="camClose">Cancel</button></div>
-  <video id="camVid" autoplay playsinline muted></video>
+  <div class="camwrap"><video id="camVid" autoplay playsinline muted></video><div id="camCount" aria-live="assertive"></div></div>
+  <div class="sl"><label for="camTimer">Timer</label><output id="oTimer"></output><input type="range" id="camTimer" min="0" max="10" step="1" value="0"></div>
   <p class="note">Hold the camera square over the paper with the whole sheet in view.</p>
   <div class="row"><div id="camSelBox" hidden><label for="camSel">Camera</label><select id="camSel"></select></div><button id="camShot" class="pri" style="align-self:end">Capture</button></div>
   <p class="msg" id="camMsg"></p>
@@ -906,11 +908,16 @@ async function startCam(id){stopCam();$('#camShot').disabled=true;$('#camMsg').t
     $('#camSelBox').hidden=devs.length<2;$('#camShot').disabled=false;$('#camMsg').textContent=''}
   catch(e){if(id){LS.set('camId','');return startCam('')}$('#camMsg').textContent=e.name==='NotAllowedError'?'Camera access is blocked. Allow the camera from the icon in the address bar, or use Choose photo.':e.name==='NotFoundError'?'No camera found on this computer. Use Choose photo instead.':'The camera could not start: '+(e.message||e.name)}}
 function openCam(title,cb){camCb=cb;$('#camTitle').textContent=title;$('#camSheet').classList.add('on');startCam(LS.get('camId',''))}
-function closeCam(){stopCam();$('#camSheet').classList.remove('on')}
+function closeCam(){cancelCount();stopCam();$('#camSheet').classList.remove('on')}
 $('#camSel').onchange=e=>{LS.set('camId',e.target.value);startCam(e.target.value)};
 $('#camClose').onclick=closeCam;$('#camSheet').onclick=e=>{if(e.target.id==='camSheet')closeCam()};
-$('#camShot').onclick=()=>{const v=$('#camVid');if(!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
-  const cb=camCb;closeCam();if(cb)cb(c)};
+let camTick=null;const tset=()=>{const v=+$('#camTimer').value;$('#oTimer').textContent=v?v+' s':'Off'};
+$('#camTimer').value=LS.get('camTimer',0);tset();$('#camTimer').oninput=()=>{LS.set('camTimer',+$('#camTimer').value);tset()};
+function cancelCount(){if(camTick){clearInterval(camTick);camTick=null}$('#camCount').textContent='';$('#camShot').textContent='Capture'}
+function snap(){const v=$('#camVid');if(!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
+  const cb=camCb;closeCam();if(cb)cb(c)}
+$('#camShot').onclick=()=>{if(camTick){cancelCount();return}let n=+$('#camTimer').value;if(!n){snap();return}
+  $('#camCount').textContent=n;$('#camShot').textContent='Cancel timer';camTick=setInterval(()=>{n--;if(n>0){$('#camCount').textContent=n;return}cancelCount();snap()},1000)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&camStream)closeCam()},true);
 $('#fCam').closest('label').addEventListener('click',e=>{if(!canWebcam)return;e.preventDefault();openCam('Photo to trace',useCanvas)});
 $('#detailIn').addEventListener('click',e=>{const l=e.target.closest('label');if(!canWebcam||!W||!l||!l.contains($('#dCam')))return;e.preventDefault();
