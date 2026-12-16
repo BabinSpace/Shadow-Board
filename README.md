@@ -105,6 +105,13 @@ To change the video, edit `welcome.json` in this repository (on GitHub: open the
 paste the new YouTube link into `videoUrl`, Commit changes). Anyone who hid the old video sees the new one
 once, then their "don't show again" choice applies to it.
 
+## Legal and store
+
+- `LICENSE`: proprietary. © 2026 James Babin, all rights reserved. The hosted app is free to use; the code and assets may not be copied or reused without permission.
+- `terms.html` and `privacy.html`: Terms of Use and Privacy Policy, linked from the app footer and welcome screen.
+- `store/MICROSOFT-STORE.md`: Microsoft Store listing text, screenshots and step-by-step submission guide.
+- The app's **Install** screen (footer or welcome screen) explains installing it as a web app on Android, iPhone/iPad, Windows and Mac.
+
 ## Updating the app
 
 Replace `index.html` in the repository, then change `VERSION` in `sw.js` (for example `sb-v2`)

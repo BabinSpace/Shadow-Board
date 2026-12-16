@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Shadow board</title>
+<title>Shadow Board</title>
 <meta name="description" content="Trace tools from a photo on standard paper and build a shadow board cut-file library.">
 <meta name="theme-color" content="#141516">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -43,7 +43,7 @@ header h1 b{color:var(--red)}
 main{max-width:1240px;margin:0 auto;padding:12px 16px 60px}
 </style>
 <header>
-  <h1>Shadow <b>board</b></h1>
+  <h1>Shadow <b>Board</b></h1>
   <button id="btnDemo" class="demo" aria-label="Watch the demo video"><span class="play" aria-hidden="true"></span><span class="dl">Demo</span></button>
   <div class="seg" role="tablist">
     <button id="tabTrace" aria-pressed="true">Trace</button>
@@ -249,6 +249,10 @@ details[open]>summary .fold{transform:rotate(90deg)}
     <button id="selGo" class="pri">Export</button><button id="selDone">Done</button>
   </div><p class="msg" id="selMsg"></p></div>
 </section>
+<footer class="appfoot">
+  <p><b>Free web app</b> for Android, iPhone, iPad and computers. <a href="#" data-install>How to install</a></p>
+  <p>&copy; 2026 James Babin. All rights reserved. Shadow Board&trade; is in beta. · <a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a></p>
+</footer>
 </main>
 
 <style>
@@ -269,6 +273,12 @@ textarea.code{font:13px/1.4 ui-monospace,monospace;min-height:160px}
 header h1{white-space:nowrap;flex:0 0 auto}header .seg{margin-left:auto}@media(max-width:460px){header .seg{flex:1 1 100%}header .seg button{flex:1}}@media(max-width:460px){.dl{display:none}.demo{padding:0 12px}header h1{font-size:20px}header{gap:8px}}
 #welcome{z-index:40}#welcome .in{max-width:860px}
 .vid{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.appfoot{margin:30px 0 0;padding:16px 0 4px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}.appfoot p{margin:4px 0}.appfoot a,.small a{color:var(--redink)}
+.small{font-size:13px}
+#install{z-index:45}.row:has(> [hidden]:only-child){display:none}#iPlats{display:grid;gap:8px}
+.plat{border:1px solid var(--line);border-radius:12px;padding:0 14px}.plat summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center}
+.plat.you{border-color:var(--red);border-width:2px}.plat.you summary::after{content:"Your device";margin-left:auto;font-size:13px;color:var(--redink)}
+.plat ol{margin:0 0 12px;padding-left:22px}.plat li{margin:4px 0}
 .rlist{display:grid;gap:12px}
 .rcard{border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .rcard .foam{border-radius:0;aspect-ratio:16/7;padding:12px}
@@ -303,8 +313,21 @@ details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[o
   <p class="note" id="wNote"></p>
   <div class="vid" id="wVideo"></div>
   <p class="note">Video not playing? <a id="wLink" href="#" target="_blank" rel="noopener noreferrer">Watch it on YouTube</a>. You can open this again any time with the Demo button at the top.</p>
+  <p class="note"><b>Free web app</b> for Android, iPhone and computers, with no app store needed. <a href="#" data-install>How to install it</a></p>
   <label class="chk"><input type="checkbox" id="wSkip"> Don't show this again</label>
+  <p class="note small">&copy; 2026 James Babin. All rights reserved. By using Shadow Board you agree to the <a href="terms.html">Terms of Use</a>. <a href="privacy.html">Privacy Policy</a>.</p>
   <div class="row"><button id="wStart" class="pri">Start using the app</button></div>
+</div></div>
+<div class="sheet" id="install" role="dialog" aria-modal="true" aria-labelledby="iTitle"><div class="in">
+  <div class="dhead"><h2 id="iTitle">Install Shadow Board</h2><button id="iClose">Close</button></div>
+  <p class="note">Shadow Board is a free web app. Install it once and it opens full screen from your home screen or apps list, works offline, and updates itself.</p>
+  <div class="row"><button id="iNow" class="pri" hidden>Install now</button></div><p class="msg" id="iMsg"></p>
+  <div id="iPlats">
+    <details class="plat" data-p="android"><summary>Android phone or tablet</summary><ol><li>Open <b>babinspace.github.io/Shadow-Board</b> in <b>Chrome</b>.</li><li>Tap the <b>&#8942;</b> menu at the top right.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>), then <b>Install</b>.</li></ol></details>
+    <details class="plat" data-p="ios"><summary>iPhone or iPad</summary><ol><li>Open <b>babinspace.github.io/Shadow-Board</b> in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (the square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol></details>
+    <details class="plat" data-p="windows"><summary>Windows computer</summary><ol><li>Open <b>babinspace.github.io/Shadow-Board</b> in <b>Edge</b> or <b>Chrome</b>.</li><li>Click the <b>Install</b> icon at the right end of the address bar.</li><li>Click <b>Install</b>.</li></ol><p class="note" id="iMs"></p></details>
+    <details class="plat" data-p="mac"><summary>Mac</summary><ol><li>In <b>Chrome</b>, open the site and click the <b>Install</b> icon in the address bar, or</li><li>in <b>Safari</b>, choose <b>File &rarr; Add to Dock</b>.</li></ol></details>
+  </div>
 </div></div>
 <div class="sheet" id="subSheet" role="dialog" aria-modal="true" aria-labelledby="subTitle"><div class="in">
   <div class="dhead"><h2 id="subTitle">Submit tools to the library</h2><button id="subClose">Close</button></div>
@@ -1032,7 +1055,7 @@ $('#selGo').onclick=()=>{const sel=tools.filter(t=>selSet.has(t.id)).sort(byName
   saveFile(`${tag}_${suffix}.zip`,makeZip(files),'application/zip');$('#selMsg').textContent=`Saved a ZIP with ${plural(n,'file')}.`+(app?' '+app.tip:'')};
 
 /* ---------- welcome video ---------- */
-const WELCOME_DEFAULT={videoUrl:'https://youtu.be/cLCeIunj8bQ',title:'How Shadow board works',note:'Shadow board is in beta. Watch this quick demo, then trace your first tool.'};
+const WELCOME_DEFAULT={videoUrl:'https://youtu.be/cLCeIunj8bQ',title:'How Shadow Board works',note:'Shadow Board is in beta. Watch this quick demo, then trace your first tool.'};
 let welcome=WELCOME_DEFAULT;
 const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/)||String(u||'').match(/^([A-Za-z0-9_-]{11})$/);return m?m[1]:''};
 function openWelcome(){const id=ytId(welcome.videoUrl);$('#wTitle').textContent=String(welcome.title||WELCOME_DEFAULT.title).slice(0,120);$('#wNote').textContent=String(welcome.note||'').slice(0,400);
@@ -1044,6 +1067,21 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#welcome').class
 $('#btnDemo').onclick=openWelcome;
 (async()=>{try{const r=await fetch('welcome.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&typeof j==='object'&&ytId(j.videoUrl))welcome=Object.assign({},WELCOME_DEFAULT,j)}}catch(e){}
   if(LS.get('welcomeSeen','')!==ytId(welcome.videoUrl))openWelcome()})();
+
+/* ---------- install help ---------- */
+let deferredInstall=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const b=$('#iNow');if(b)b.hidden=false});
+addEventListener('appinstalled',()=>{deferredInstall=null;const b=$('#iNow');if(b)b.hidden=true;$('#iMsg').textContent='Installed. You can open Shadow Board from your home screen or apps list.'});
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function platformKey(){const u=navigator.userAgent;if(/Android/i.test(u))return'android';if(/iPhone|iPad|iPod/i.test(u)||(navigator.maxTouchPoints>1&&/Macintosh/.test(u)))return'ios';if(/Windows/i.test(u))return'windows';if(/Macintosh/i.test(u))return'mac';return'other'}
+function openInstall(){const k=platformKey();document.querySelectorAll('#install .plat').forEach(el=>{el.classList.toggle('you',el.dataset.p===k);el.open=el.dataset.p===k});
+  const order=[...document.querySelectorAll('#install .plat')].sort((a,b)=>(b.dataset.p===k)-(a.dataset.p===k));order.forEach(el=>$('#iPlats').appendChild(el));
+  $('#iNow').hidden=!deferredInstall;$('#iMsg').textContent=isStandalone()?"You're already using the installed app.":'';
+  const ms=welcome&&/^https:\/\/(apps|www)\.microsoft\.com\//.test(welcome.msStoreUrl||'')?welcome.msStoreUrl:'';$('#iMs').innerHTML=ms?`Or get it from the <a href="${esc(ms)}" target="_blank" rel="noopener noreferrer">Microsoft Store</a>.`:'A Microsoft Store listing is coming soon.';
+  $('#install').classList.add('on')}
+$('#iNow').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{const r=await deferredInstall.userChoice;if(r&&r.outcome==='accepted')$('#iMsg').textContent='Installing…'}catch(e){}deferredInstall=null;$('#iNow').hidden=true};
+$('#iClose').onclick=()=>$('#install').classList.remove('on');$('#install').onclick=e=>{if(e.target.id==='install')$('#install').classList.remove('on')};
+document.querySelectorAll('[data-install]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openInstall()}));
 
 /* ---------- tabs ---------- */
 function show(v){const lib=v==='library';$('#viewTrace').style.display=lib?'none':'grid';$('#viewLib').style.display=lib?'grid':'none';

@@ -1,0 +1,14 @@
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#202428);--ink:light-dark(#0d0f11,#f1f3f4);--mute:light-dark(#4d5660,#a4adb5);--line:light-dark(#b9c1c8,#343a40);--red:#e8251a;--redink:light-dark(#c41b12,#ff6a5f)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+header{background:#141516;color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
+header a{color:#fff;text-decoration:none;font:700 22px/1 "Inter Tight",Inter,system-ui,sans-serif}
+header a b{color:var(--red)}
+main{max-width:760px;margin:16px auto 40px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+h1{font:700 34px/1.1 "Inter Tight",Inter,system-ui,sans-serif;margin:0 0 6px}
+h2{font:700 21px/1.2 "Inter Tight",Inter,system-ui,sans-serif;margin:26px 0 6px}
+p,li{max-width:68ch}
+a{color:var(--redink)}
+.meta{color:var(--mute);font-size:14px;margin:0 0 18px}
+.box{border-left:4px solid var(--red);padding:8px 14px;background:var(--bg);border-radius:0 10px 10px 0}
+footer{max-width:760px;margin:0 auto 40px;padding:0 20px;color:var(--mute);font-size:14px}
