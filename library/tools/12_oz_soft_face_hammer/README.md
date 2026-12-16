@@ -41,5 +41,7 @@ A 12 oz soft-face hammer with threaded, replaceable urethane tips and an alloy s
 ## Photos
 
 - [Trace sheet](../../photos/tmxqhyydtwh8f/pmxqhyycz7c5w.jpg)
+- [Product](../../photos/tmxqhyydtwh8f/pmxqi3qv4bpdi.jpg)
+- [Product](../../photos/tmxqhyydtwh8f/pmxqi3ydo3rkh.jpg)
 
 Cut files: [SVG](12_oz_soft_face_hammer_shadow.svg) · [DXF](12_oz_soft_face_hammer_shadow.dxf)

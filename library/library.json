@@ -1,7 +1,7 @@
 {
  "app": "shadow-board",
  "version": 2,
- "updated": 1797447742189,
+ "updated": 1797447965521,
  "tools": [
   {
    "id": "tmxqhyydtwh8f",
@@ -19,7 +19,7 @@
    "clearance": 0.75,
    "notches": 0,
    "created": 1797447732076,
-   "updated": 1797447742189,
+   "updated": 1797447965521,
    "links": [
     {
      "url": "https://www.lowes.com/pd/GearWrench-Hammer-Soft-Face-12-oz/1003010154",
@@ -44,6 +44,18 @@
      "role": "Trace sheet",
      "added": 1797447732076,
      "path": "library/photos/tmxqhyydtwh8f/pmxqhyycz7c5w.jpg"
+    },
+    {
+     "id": "pmxqi3qv4bpdi",
+     "role": "Product",
+     "added": 1797447955807,
+     "path": "library/photos/tmxqhyydtwh8f/pmxqi3qv4bpdi.jpg"
+    },
+    {
+     "id": "pmxqi3ydo3rkh",
+     "role": "Product",
+     "added": 1797447965510,
+     "path": "library/photos/tmxqhyydtwh8f/pmxqi3ydo3rkh.jpg"
     }
    ],
    "thumbPath": "library/photos/tmxqhyydtwh8f/thumb.jpg",
