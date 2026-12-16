@@ -1,9 +1,10 @@
 # Tool shadow board library
 
-5 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow board app.
+6 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow board app.
 
 | Tool | Brand | Model | Category | Board | Outline (mm) |
 |---|---|---|---|---|---|
+| [Small dead blow hammer](tools/Small_dead_blow_hammer/README.md) | Unkown |  | Hand tools / Hammers & mallets |  | 306.3 x 123.1 |
 | [Square](tools/Square/README.md) |  |  |  |  | 350.7 x 251.2 |
 | [Thing](tools/Thing/README.md) |  |  |  |  | 236.5 x 152.8 |
 | [Thing](tools/Thing_2/README.md) |  |  |  |  | 271.3 x 50.5 |
