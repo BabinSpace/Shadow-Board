@@ -77,6 +77,16 @@ library/
   Paste it in the app under **GitHub sync** in the Library tab. It is stored only on that device.
 - The repository is public, so everything synced, photos included, is public.
 
+## Organizing the library
+
+The Library opens in **Folders** view. A tool's category becomes its folder path: use `/` for subfolders,
+for example `Hand tools / Pliers`. Folders show tool counts and remember which ones you left open.
+
+- **Group by** category, board / location (e.g. `Station 3 / Drawer 2`), or brand.
+- **Search** opens every folder that has a match.
+- **Cards** view shows the photo cards, filtered by top-level category.
+- Tools with no category go in **Unsorted**. The category box suggests common folders and the ones you've used.
+
 ## Submissions from coworkers
 
 Anyone using the app can send their traced tools in for review:

@@ -27,6 +27,7 @@ button.pri{background:var(--red);border-color:var(--red);color:#fff}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label.btn:focus-within{outline:3px solid var(--red);outline-offset:2px}
 input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:8px 10px}
 label{font-size:14px;color:var(--mute);font-weight:500}
+[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -140,7 +141,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
         <div><label for="fModel">Model / part no.</label><input id="fModel"></div>
       </div>
       <div class="row">
-        <div><label for="fCat">Category</label><input id="fCat" list="cats" placeholder="Wrenches"></div>
+        <div><label for="fCat">Category (use / for subfolders)</label><input id="fCat" list="cats" placeholder="Hand tools / Pliers"></div>
         <div><label for="fBoard">Board / location</label><input id="fBoard" list="boards" placeholder="Station 3"></div>
       </div>
       <div><label for="fDesc">Description</label><textarea id="fDesc" rows="3"></textarea></div>
@@ -171,6 +172,22 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .card .meta{padding:10px 12px 12px}
 .card h3{font-size:18px;margin-bottom:2px}
 .card p{margin:0;font-size:14px;color:var(--mute)}
+.vrow{align-items:center}.vrow select{flex:1 1 180px;width:auto}
+.seg2{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;background:var(--panel)}
+.seg2 button{border:0;min-height:40px;background:transparent}.seg2 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tree{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tree>details:first-child>summary{border-top:0}
+.tree summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:50px;padding:6px 14px;cursor:pointer;font-weight:600;border-top:1px solid var(--line)}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.fold{width:0;height:0;border-left:7px solid var(--mute);border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s;flex:none}
+details[open]>summary .fold{transform:rotate(90deg)}
+.fname{flex:1}.cnt{color:var(--mute);font-weight:500;font-size:14px;background:var(--bg);border-radius:999px;padding:1px 9px}
+.tree .sub{padding-left:16px;border-left:3px solid var(--line);margin-left:16px}
+.trow{display:flex;gap:12px;align-items:center;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;text-align:left;padding:8px 14px 8px 4px;min-height:62px;font-weight:400}
+.trow .mini{width:72px;height:44px;background:var(--foam);border-radius:6px;padding:4px;flex:none;display:grid}
+.trow .mini svg{width:100%;height:100%}
+.tinfo{display:grid;gap:1px}.tinfo b{font-size:16px}.tinfo small{font-size:13px;color:var(--mute)}
 .empty{background:var(--foam);color:#dfe3e6;border-radius:14px;padding:34px 20px;text-align:center}
 .empty h2{font-size:28px;color:#fff;margin-bottom:6px}
 </style>
@@ -186,6 +203,11 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
     <button id="xZip">Export cut files (ZIP)</button>
     <button id="xAll">Back up library</button>
     <label class="btn">Import backup<input type="file" accept=".json,application/json" id="fImport"></label>
+  </div>
+  <div class="libtop vrow">
+    <div class="seg2" role="group" aria-label="Library view"><button id="vTree" aria-pressed="true">Folders</button><button id="vCards" aria-pressed="false">Cards</button></div>
+    <select id="groupBy" aria-label="Group folders by"><option value="category">By category</option><option value="board">By board / location</option><option value="brand">By brand</option></select>
+    <button id="expAll">Expand all</button>
   </div>
   <div class="chips" id="chips"></div>
   <p class="note" id="libStatus"></p>
@@ -537,24 +559,51 @@ function shapeSvg(t){const p=parse(t.pts);if(!p.length)return'';const m=Math.max
   return`<svg viewBox="${(-m).toFixed(1)} ${(-m).toFixed(1)} ${(t.len+2*m).toFixed(1)} ${(t.wid+2*m).toFixed(1)}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><polygon points="${ser(p)}" fill="#e8251a"/></svg>`}
 const dimTxt=t=>`${fmt(+t.len||0)} × ${fmt(+t.wid||0)} ${S.units==='in'?'in':'mm'}`;
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const DEFAULT_CATS=['Hand tools / Wrenches','Hand tools / Pliers','Hand tools / Screwdrivers','Hand tools / Sockets & ratchets','Hand tools / Hex keys','Hand tools / Hammers & mallets',
+  'Cutting / Snips & cutters','Cutting / Knives & blades','Measuring / Tapes & rules','Measuring / Gauges','Power tools / Cordless','Power tools / Corded',
+  'Electrical / Testers','Electrical / Crimpers & strippers','Fastening / Rivet tools','Clamps','Safety'];
+const splitPath=s=>String(s||'').split(/\s*[\/>›]\s*/).map(x=>x.trim()).filter(Boolean);
+const joinPath=a=>a.join(' / ');
+let libView=LS.get('libView','tree'),groupBy=LS.get('groupBy','category'),openSet=new Set(LS.get('openFolders',[]));
+const nat=(a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true,sensitivity:'base'}),byName=(a,b)=>nat(a.name,b.name);
+const groupVal=t=>groupBy==='board'?t.board:groupBy==='brand'?t.brand:t.category;
+function buildTree(list){const root={kids:new Map(),tools:[],n:0};
+  for(const t of list){let segs=splitPath(groupVal(t));if(!segs.length)segs=['Unsorted'];let node=root;root.n++;
+    for(const s of segs){const key=[...node.kids.keys()].find(k=>k.toLowerCase()===s.toLowerCase())||s;if(!node.kids.has(key))node.kids.set(key,{kids:new Map(),tools:[],n:0});node=node.kids.get(key);node.n++}
+    node.tools.push(t)}return root}
+const toolRow=t=>`<button class="trow" data-id="${esc(t.id)}"><span class="mini">${shapeSvg(t)}</span><span class="tinfo"><b>${esc(t.name)}</b><small>${esc([t.brand,t.model].filter(Boolean).join(' · '))}${t.brand||t.model?' · ':''}${dimTxt(t)}${groupBy!=='board'&&t.board?' · '+esc(t.board):''}</small></span></button>`;
+function treeHtml(node,prefix,force){return[...node.kids.entries()].sort((a,b)=>a[0]==='Unsorted'?1:b[0]==='Unsorted'?-1:nat(a[0],b[0])).map(([name,k])=>{
+  const p=prefix?prefix+' / '+name:name,key=groupBy+':'+p,open=force||openSet.has(key);
+  return`<details data-p="${esc(key)}"${open?' open':''}><summary><span class="fold" aria-hidden="true"></span><span class="fname">${esc(name)}</span><span class="cnt">${k.n}</span></summary><div class="sub">${treeHtml(k,p,force)}${k.tools.sort(byName).map(toolRow).join('')}</div></details>`}).join('')}
 function renderLib(){$('#libCount').textContent=tools.length?'('+tools.length+')':'';
-  const cats=[...new Set(tools.map(t=>t.category).filter(Boolean))].sort(),boards=[...new Set(tools.map(t=>t.board).filter(Boolean))].sort();
-  $('#cats').innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join('');$('#boards').innerHTML=boards.map(c=>`<option value="${esc(c)}">`).join('');
-  if(filt!=='All'&&!cats.includes(filt))filt='All';
-  $('#chips').innerHTML=['All',...cats].map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===filt}">${esc(c)}</button>`).join('');
+  const cats=[...new Set(tools.map(t=>joinPath(splitPath(t.category))).filter(Boolean))].sort(),boards=[...new Set(tools.map(t=>t.board).filter(Boolean))].sort();
+  const sugg=[...new Set([...cats,...cats.flatMap(c=>{const s=splitPath(c);return s.slice(1).map((_,i)=>joinPath(s.slice(0,i+1)))}),...DEFAULT_CATS])].sort();
+  $('#cats').innerHTML=sugg.map(c=>`<option value="${esc(c)}">`).join('');$('#boards').innerHTML=boards.map(c=>`<option value="${esc(c)}">`).join('');
+  const tops=[...new Set(tools.map(t=>splitPath(t.category)[0]).filter(Boolean))].sort();if(filt!=='All'&&!tops.includes(filt))filt='All';
+  $('#chips').innerHTML=['All',...tops].map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===filt}">${esc(c)}</button>`).join('');
+  $('#chips').hidden=libView==='tree';$('#groupBy').hidden=$('#expAll').hidden=libView!=='tree';
+  $('#vTree').setAttribute('aria-pressed',libView==='tree');$('#vCards').setAttribute('aria-pressed',libView!=='tree');$('#groupBy').value=groupBy;
   const q=$('#q').value.trim().toLowerCase();
   const hay=t=>[t.name,t.brand,t.model,t.board,t.category,t.desc,t.specs,...(t.links||[]).map(l=>l.label+' '+l.url)].join(' ').toLowerCase();
-  const list=tools.filter(t=>(filt==='All'||t.category===filt)&&(!q||hay(t).includes(q))).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
-  if(!tools.length){$('#grid').innerHTML=`<div class="empty" style="grid-column:1/-1"><h2>No tools yet</h2><p>Trace a tool on 11 × 17 paper, name it, and tap Save tool. Then add product photos, links and details. Tools you save sync to the shared library on GitHub once a token is set up below.</p></div>`;return}
-  $('#grid').innerHTML=list.length?list.map(t=>{const ph=photosOf(t),prod=ph.find(p=>p.role==='Product'),nl=(t.links||[]).length;
-    return`<button class="card" data-id="${esc(t.id)}"><div class="foam">${shapeSvg(t)}</div>${prod?`<img class="pic" src="${prod.src}" alt="">`:''}<div class="meta"><h3>${esc(t.name)}</h3><p>${esc([t.brand,t.model].filter(Boolean).join(' · ')||t.category||'')}</p><p>${dimTxt(t)}${t.board?' · '+esc(t.board):''}</p><p>${plural(ph.length,'photo')} · ${plural(nl,'link')}</p></div></button>`}).join(''):'<p class="note">No tools match.</p>'}
+  const list=tools.filter(t=>(libView==='tree'||filt==='All'||splitPath(t.category)[0]===filt)&&(!q||hay(t).includes(q))).sort(byName);
+  const g=$('#grid');g.className=libView==='tree'&&tools.length&&list.length?'tree':'grid';
+  if(!tools.length){g.innerHTML=`<div class="empty" style="grid-column:1/-1"><h2>No tools yet</h2><p>Trace a tool on 11 × 17 paper, name it, and tap Save tool. Then add product photos, links and details. Tools you save sync to the shared library on GitHub once a token is set up below.</p></div>`;return}
+  if(!list.length){g.innerHTML='<p class="note">No tools match.</p>';return}
+  if(libView==='tree'){g.innerHTML=treeHtml(buildTree(list),'',!!q);return}
+  g.innerHTML=list.map(t=>{const ph=photosOf(t),prod=ph.find(p=>p.role==='Product'),nl=(t.links||[]).length;
+    return`<button class="card" data-id="${esc(t.id)}"><div class="foam">${shapeSvg(t)}</div>${prod?`<img class="pic" src="${prod.src}" alt="">`:''}<div class="meta"><h3>${esc(t.name)}</h3><p>${esc([t.brand,t.model].filter(Boolean).join(' · ')||joinPath(splitPath(t.category)))}</p><p>${dimTxt(t)}${t.board?' · '+esc(t.board):''}</p><p>${plural(ph.length,'photo')} · ${plural(nl,'link')}</p></div></button>`}).join('')}
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.c;renderLib()};
 $('#q').oninput=renderLib;
-$('#grid').onclick=e=>{const c=e.target.closest('.card');if(c)openDetail(c.dataset.id)};
+$('#grid').onclick=e=>{const c=e.target.closest('.card,.trow');if(c)openDetail(c.dataset.id)};
+$('#grid').addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details[data-p]')||$('#q').value.trim())return;
+  d.open?openSet.add(d.dataset.p):openSet.delete(d.dataset.p);LS.set('openFolders',[...openSet].slice(-500))},true);
+$('#vTree').onclick=()=>{libView='tree';LS.set('libView',libView);renderLib()};$('#vCards').onclick=()=>{libView='cards';LS.set('libView',libView);renderLib()};
+$('#groupBy').onchange=e=>{groupBy=e.target.value;LS.set('groupBy',groupBy);renderLib()};
+$('#expAll').onclick=()=>{const ds=[...$('#grid').querySelectorAll('details[data-p]')],openAll=ds.some(d=>!d.open);ds.forEach(d=>{d.open=openAll;openAll?openSet.add(d.dataset.p):openSet.delete(d.dataset.p)});LS.set('openFolders',[...openSet].slice(-500));$('#expAll').textContent=openAll?'Collapse all':'Expand all'};
 
 /* ---------- tool detail ---------- */
 let W=null,saving=Promise.resolve();
-const DF=[['name','Tool name'],['brand','Brand'],['model','Model / part no.'],['category','Category'],['board','Board / location']];
+const DF=[['name','Tool name'],['brand','Brand'],['model','Model / part no.'],['category','Category (use / for subfolders)'],['board','Board / location']];
 function persist(){const snap=JSON.parse(JSON.stringify(W));snap.updated=Date.now();W.updated=snap.updated;
   saving=saving.then(()=>store.put(snap)).then(()=>{markDirty();return reload()}).then(()=>{const m=$('#dSaved');if(m)m.textContent='Saved'}).catch(e=>{const m=$('#dMsg');if(m)m.textContent=e&&e.name==='QuotaExceededError'?'This device is out of storage. Remove some photos or back up and clear old tools.':'Not saved: '+(e&&e.message||'try again.')});return saving}
 function openDetail(id,note){const t=tools.find(x=>x.id===id);if(!t)return;W=JSON.parse(JSON.stringify(t));
@@ -633,10 +682,11 @@ async function lookup(){if(!W)return;if(!LS.get('apiKey','')){$('#dMsg').textCon
   try{const known={name:W.name,brand:W.brand,model:W.model,category:W.category,description:W.desc,specs:W.specs,outline_mm:`${(+W.len).toFixed(0)} x ${(+W.wid).toFixed(0)} (traced footprint incl. clearance)`};
     const prompt=`You are filling in a catalog entry for a hand or power tool kept on a manufacturing shadow board.
 Known so far: ${JSON.stringify(known)}
+Existing library folders (reuse one if it fits): ${JSON.stringify([...new Set(tools.map(t=>joinPath(splitPath(t.category))).filter(Boolean)),...DEFAULT_CATS].slice(0,60))}
 Product links the user saved: ${JSON.stringify(W.links.map(l=>l.url))}
 ${W.photos.some(p=>p.role==='Product'||p.role==='Label / markings')?'Attached photos show the tool and any markings.':''}
 Identify the exact product. Open the saved links if you can, otherwise search by brand, model and name. Then reply with ONLY a JSON object, no other text:
-{"name":"short tool name with size","brand":"","model":"model or catalog number","category":"one or two words, e.g. Wrenches","description":"2-3 plain sentences: what it is and what it is used for","specs":["Label: value", "..."],"part_numbers":["Vendor: number"],"links":[{"label":"Vendor or site","url":"https://..."}]}
+{"name":"short tool name with size","brand":"","model":"model or catalog number","category":"folder path joined with ' / ', e.g. Hand tools / Pliers","description":"2-3 plain sentences: what it is and what it is used for","specs":["Label: value", "..."],"part_numbers":["Vendor: number"],"links":[{"label":"Vendor or site","url":"https://..."}]}
 Specs should cover things useful for storage and identification: overall length, weight, drive or jaw size, material/finish, voltage or battery platform. Use "" or [] for anything you can't confirm. Never invent part numbers or URLs; only include URLs you actually found.`;
     const content=[];W.photos.filter(p=>p.role==='Product'||p.role==='Label / markings').slice(0,2).forEach(p=>content.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:p.src.split(',')[1]}}));
     content.push({type:'text',text:prompt});const messages=[{role:'user',content}];let j,withFetch=true;
