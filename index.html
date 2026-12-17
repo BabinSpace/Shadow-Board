@@ -344,9 +344,9 @@ details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[o
   <p class="note">Shadow5S is a free web app. Install it once and it opens full screen from your home screen or apps list, works offline, and updates itself.</p>
   <div class="row"><button id="iNow" class="pri" hidden>Install now</button><button data-share>Share with someone</button></div><p class="msg" id="iMsg"></p>
   <div id="iPlats">
-    <details class="plat" data-p="android"><summary>Android phone or tablet</summary><ol><li>Open <b>babinspace.github.io/Shadow-Board</b> in <b>Chrome</b>.</li><li>Tap the <b>&#8942;</b> menu at the top right.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>), then <b>Install</b>.</li></ol></details>
-    <details class="plat" data-p="ios"><summary>iPhone or iPad</summary><ol><li>Open <b>babinspace.github.io/Shadow-Board</b> in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (the square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol></details>
-    <details class="plat" data-p="windows"><summary>Windows computer</summary><ol><li>Open <b>babinspace.github.io/Shadow-Board</b> in <b>Edge</b> or <b>Chrome</b>.</li><li>Click the <b>Install</b> icon at the right end of the address bar.</li><li>Click <b>Install</b>.</li></ol><p class="note" id="iMs"></p></details>
+    <details class="plat" data-p="android"><summary>Android phone or tablet</summary><ol><li>Open <b>shadow5s.babin.space</b> in <b>Chrome</b>.</li><li>Tap the <b>&#8942;</b> menu at the top right.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>), then <b>Install</b>.</li></ol></details>
+    <details class="plat" data-p="ios"><summary>iPhone or iPad</summary><ol><li>Open <b>shadow5s.babin.space</b> in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (the square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol></details>
+    <details class="plat" data-p="windows"><summary>Windows computer</summary><ol><li>Open <b>shadow5s.babin.space</b> in <b>Edge</b> or <b>Chrome</b>.</li><li>Click the <b>Install</b> icon at the right end of the address bar.</li><li>Click <b>Install</b>.</li></ol><p class="note" id="iMs"></p></details>
     <details class="plat" data-p="mac"><summary>Mac</summary><ol><li>In <b>Chrome</b>, open the site and click the <b>Install</b> icon in the address bar, or</li><li>in <b>Safari</b>, choose <b>File &rarr; Add to Dock</b>.</li></ol></details>
   </div>
 </div></div>
@@ -1138,7 +1138,7 @@ $('#iClose').onclick=()=>$('#install').classList.remove('on');$('#install').oncl
 document.querySelectorAll('[data-install]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openInstall()}));
 
 /* ---------- share the app ---------- */
-const APP_URL=/github\.io$/.test(location.hostname)?location.origin+location.pathname.replace(/[^/]*$/,''):'https://babinspace.github.io/Shadow-Board/';
+const APP_URL=/(github\.io|babin\.space)$/.test(location.hostname)?location.origin+location.pathname.replace(/[^/]*$/,''):'https://shadow5s.babin.space/';
 const SHARE_TEXT='Shadow5S: trace a tool from one photo on standard paper and get a true-to-scale shadow board outline. Free web app for Android, iPhone and computers.';
 let qrLoaded=null;
 function loadQr(){return qrLoaded||(qrLoaded=new Promise((res,rej)=>{if(window.qrcode)return res();const s=document.createElement('script');s.src='qrcode.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)}))}

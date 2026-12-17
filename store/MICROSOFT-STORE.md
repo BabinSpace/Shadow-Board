@@ -35,7 +35,7 @@ pushed to this repository reaches Store users automatically.
 >
 > Eliminate the waste in eliminating waste. Trace once, reuse everywhere.
 >
-> Also available free as a web app on Android, iPhone, iPad and Mac at babinspace.github.io/Shadow-Board
+> Also available free as a web app on Android, iPhone, iPad and Mac at shadow5s.babin.space
 >
 > Shadow5S is in beta. Always check measurements and do a test cut before cutting material.
 
@@ -53,9 +53,9 @@ pushed to this repository reaches Store users automatically.
 
 **Price:** Free
 
-**Privacy policy URL:** https://babinspace.github.io/Shadow-Board/privacy.html
+**Privacy policy URL:** https://shadow5s.babin.space/privacy.html
 
-**Website / support URL:** https://babinspace.github.io/Shadow-Board/ and https://github.com/BabinSpace/Shadow-Board/issues
+**Website / support URL:** https://shadow5s.babin.space/ and https://github.com/BabinSpace/Shadow-Board/issues
 
 **Copyright and trademark info:** © 2026 BABIN.SPACE. All rights reserved. Shadow5S is a trademark of BABIN.SPACE.
 
@@ -68,7 +68,7 @@ pushed to this repository reaches Store users automatically.
 1. **Create a free developer account.** Go to storedeveloper.microsoft.com, choose **Get started for free**, then **Individual developer**. Sign in with a personal Microsoft account, enter **BABIN.SPACE** as the publisher display name (this is what customers see), and verify with your ID and a selfie. Your legal name is used only for verification.
 2. **Reserve the name.** In Partner Center, open **Apps and games → New product → MSIX or PWA app**, and reserve **Shadow5S** (or a backup name).
 3. **Copy your package details.** In the new product, open **Product management → Product identity**. Copy **Package/Identity/Name**, **Package/Identity/Publisher** and **Package/Properties/PublisherDisplayName**.
-4. **Build the package.** Go to pwabuilder.com, enter `https://babinspace.github.io/Shadow-Board/` and click **Start**. Then click **Package for stores → Windows**, paste the three values from step 3, set the version to `1.0.0`, and download the zip.
+4. **Build the package.** Go to pwabuilder.com, enter `https://shadow5s.babin.space/` and click **Start**. Then click **Package for stores → Windows**, paste the three values from step 3, set the version to `1.0.0`, and download the zip.
 5. **Submit.** Back in Partner Center, start a submission:
    - **Pricing and availability:** Free, all markets.
    - **Properties:** category Productivity, privacy policy URL from above.
