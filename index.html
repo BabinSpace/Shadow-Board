@@ -161,7 +161,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
         <button data-app="lightburn">LightBurn</button><button data-app="millmage">MillMage</button><button data-app="ecs">Easy Cut Studio 6</button>
       </div>
       <div class="row">
-        <button id="xSvg">SVG</button><button id="xDxf">DXF</button><button id="xGc">G-code</button>
+        <button id="xSvg">SVG</button><button id="xDxf">DXF</button><button id="xGc">G-code</button><button id="xPdf">PDF</button>
       </div>
       <p class="note">Each program button saves an SVG in true millimeters, with clearance and notches included and the file named for that program.</p>
     </div>
@@ -249,7 +249,7 @@ details[open]>summary .fold{transform:rotate(90deg)}
   <div id="selBar" hidden><div class="selin">
     <b id="selCount">0 tools selected</b>
     <button id="selAll">Select all shown</button><button id="selNone">Clear</button>
-    <select id="selFmt" aria-label="Export format"><option value="lightburn">LightBurn</option><option value="millmage">MillMage</option><option value="ecs">Easy Cut Studio 6</option><option value="svg">SVG</option><option value="dxf">DXF</option><option value="pkg">Full package (photos, READMEs)</option></select>
+    <select id="selFmt" aria-label="Export format"><option value="lightburn">LightBurn</option><option value="millmage">MillMage</option><option value="ecs">Easy Cut Studio 6</option><option value="svg">SVG</option><option value="dxf">DXF</option><option value="pdf">PDF (print templates or catalog)</option><option value="pkg">Full package (photos, READMEs)</option></select>
     <select id="selLay" aria-label="Layout"><option value="zip">Separate files (ZIP)</option><option value="sheet">All on one sheet</option></select>
     <label id="selWBox">Sheet width (mm)<input id="selW" type="number" min="100" max="3000" step="1"></label>
     <button id="selGo" class="pri">Export</button><button id="selDone">Done</button>
@@ -272,7 +272,7 @@ details[open]>summary .fold{transform:rotate(90deg)}
 .dims{font:700 28px/1 "Inter Tight",sans-serif}
 .dims small{font-size:15px;color:var(--mute)}
 textarea.code{font:13px/1.4 ui-monospace,monospace;min-height:160px}
-#camSheet{z-index:35}#camVid{width:100%;max-height:58vh;background:#000;border-radius:10px;display:block;object-fit:contain}
+#camSheet{z-index:35}#pdfSheet{z-index:40}.pdfchk{display:flex;flex-wrap:wrap;gap:8px 18px}.pdfchk label{display:inline-flex;gap:8px;align-items:center;color:var(--ink);font-size:15px}.pdfchk input{width:20px;height:20px;accent-color:var(--red)}.pdfsum{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:10px 12px;font-weight:600;font-size:15px}#camVid{width:100%;max-height:58vh;background:#000;border-radius:10px;display:block;object-fit:contain}
 .camwrap{position:relative}#camOv{position:absolute;left:0;top:0;pointer-events:none}#camCount{position:absolute;inset:0;display:grid;place-items:center;font:700 min(30vw,180px)/1 "Inter Tight",sans-serif;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6);pointer-events:none}
 .demo{flex:none;background:transparent;color:#fff;border-color:#444;display:inline-flex;align-items:center;gap:8px;min-height:40px}
 .play{width:0;height:0;border-left:9px solid var(--red);border-top:6px solid transparent;border-bottom:6px solid transparent}
@@ -382,6 +382,20 @@ details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[o
     <div><label for="gPass">Passes</label><input id="gPass" type="number" min="1" max="20" value="2"></div>
   </div>
   <div class="row"><button id="gGo" class="pri">Make G-code</button><button id="gClose">Close</button></div>
+</div></div>
+<div class="sheet" id="pdfSheet" role="dialog" aria-modal="true" aria-labelledby="pdfTitle"><div class="in">
+  <h2 id="pdfTitle" style="margin:0">Export PDF</h2>
+  <p class="note" id="pdfFor"></p>
+  <div><label for="pdfMode">What's it for?</label><select id="pdfMode"><option value="tpl">Cutting templates, true scale</option><option value="cat">Catalog pages: photo and details, not to scale</option></select></div>
+  <div><label for="pdfPage">Page size</label><select id="pdfPage"><option value="letter">Letter (8.5 × 11 in)</option><option value="legal">Legal (8.5 × 14 in)</option><option value="tabloid">Tabloid (11 × 17 in)</option><option value="a4">A4</option><option value="a3">A3</option><option value="fit">Fit the largest tool (plotter or print shop)</option></select></div>
+  <div id="pdfBigBox"><label for="pdfBig">When a tool is bigger than the page</label><select id="pdfBig"><option value="tile">Tile it across pages (10 mm overlap with alignment marks)</option><option value="enlarge">Make the page bigger (one tool per page)</option></select></div>
+  <div><label for="pdfStyle">Outline style</label><select id="pdfStyle"><option value="line">Outline only (saves ink)</option><option value="fill">Filled shadow (paper shadow board)</option></select></div>
+  <div class="pdfchk"><label id="pdfLabelsL"><input type="checkbox" id="pdfLabels"> Names and sizes</label><label id="pdfScaleL"><input type="checkbox" id="pdfScale"> 100 mm scale bar</label><label id="pdfPhotosL"><input type="checkbox" id="pdfPhotos"> Photos</label></div>
+  <p class="note" id="pdfFits"></p>
+  <div class="pdfsum" id="pdfSum" aria-live="polite"></div>
+  <p class="note" id="pdfWarn"><b>Print at "Actual size" or 100%</b>, not "Fit to page", then check the scale bar with a ruler.</p>
+  <div class="row"><button id="pdfGo" class="pri">Create PDF</button><button id="pdfCancel">Cancel</button></div>
+  <p class="msg" id="pdfMsg"></p>
 </div></div>
 
 <script>
@@ -618,6 +632,7 @@ function saveFile(name,data,mime){const blob=data instanceof Blob?data:new Blob(
 const cur=()=>S.pts?{name:$('#fName').value||'Tool',pts:ser(S.pts),len:S.len,wid:S.wid}:null;
 document.querySelectorAll('#viewTrace [data-app]').forEach(b=>b.onclick=()=>{const tip=exportApp(b.dataset.app,cur());$('#saveMsg').textContent=tip||'Trace a tool first.'});
 $('#xSvg').onclick=()=>{const t=cur();if(t)saveFile(slug(t.name)+'_shadow.svg',svgFile(t),'image/svg+xml')};
+$('#xPdf').onclick=()=>{const t=cur();if(t)openPdf([t]);else $('#saveMsg').textContent='Trace a tool first.'};
 $('#xDxf').onclick=()=>{const t=cur();if(t)saveFile(slug(t.name)+'_shadow.dxf',dxfFile(t),'application/dxf')};
 let gcTarget=null;const openGc=t=>{if(!t)return;gcTarget=t;$('#gPow').value=LS.get('gPow',80);$('#gSpd').value=LS.get('gSpd',600);$('#gPass').value=LS.get('gPass',2);$('#gcSheet').classList.add('on')};
 $('#xGc').onclick=()=>openGc(cur());$('#gClose').onclick=()=>$('#gcSheet').classList.remove('on');
@@ -755,7 +770,7 @@ function openDetail(id,note){const t=tools.find(x=>x.id===id);if(!t)return;W=JSO
   <div><label for="d_specs">Specs and part numbers (one per line)</label><textarea id="d_specs" data-k="specs" rows="4" placeholder="Length: 10 in&#10;Drive: 3/8 in&#10;Grainger: 55WR56"></textarea></div>
   <p class="note" id="dSaved">Changes save automatically.</p>
   <h3>Cut files</h3><div class="row"><button data-app="lightburn">LightBurn</button><button data-app="millmage">MillMage</button><button data-app="ecs">Easy Cut Studio 6</button></div>
-  <div class="row"><button id="dSvg">SVG</button><button id="dDxf">DXF</button><button id="dGc">G-code</button></div>
+  <div class="row"><button id="dSvg">SVG</button><button id="dDxf">DXF</button><button id="dGc">G-code</button><button id="dPdf">PDF</button></div>
   <div class="row"><button id="dDel" style="color:var(--redink)">Delete tool</button></div>`;
   fillFields();renderPhotos();renderLinks();
   $('#dLookNote').textContent=LS.get('apiKey','')?'Searches the web and the links above, then fills in empty details. Uses your Claude API key.':'To fill details from the web, add your Claude API key under Web lookup settings at the bottom of the Library.';
@@ -770,7 +785,7 @@ function openDetail(id,note){const t=tools.find(x=>x.id===id);if(!t)return;W=JSO
   $('#dLook').onclick=lookup;
   const rec=()=>Object.assign({},W,{len:+W.len,wid:+W.wid});
   $('#detailIn').querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>{$('#dMsg').textContent=exportApp(b.dataset.app,rec())});
-  $('#dSvg').onclick=()=>saveFile(slug(W.name)+'_shadow.svg',svgFile(rec()),'image/svg+xml');$('#dDxf').onclick=()=>saveFile(slug(W.name)+'_shadow.dxf',dxfFile(rec()),'application/dxf');$('#dGc').onclick=()=>openGc(rec());
+  $('#dSvg').onclick=()=>saveFile(slug(W.name)+'_shadow.svg',svgFile(rec()),'image/svg+xml');$('#dDxf').onclick=()=>saveFile(slug(W.name)+'_shadow.dxf',dxfFile(rec()),'application/dxf');$('#dGc').onclick=()=>openGc(rec());$('#dPdf').onclick=()=>openPdf([rec()]);
   let arm=false;$('#dDel').onclick=async()=>{if(!arm){arm=true;$('#dDel').textContent='Tap again to delete for good';return}
     try{await saving;tomb(W.id);await store.del(W.id);await reload();markDirty();close()}catch(e){$('#dMsg').textContent='Not deleted: '+(e&&e.message||'try again.')}}}
 function fillFields(){DF.forEach(([k])=>$('#d_'+k).value=W[k]||'');$('#d_desc').value=W.desc||'';$('#d_specs').value=W.specs||''}
@@ -1076,7 +1091,7 @@ $('#camAuto').checked=LS.get('camAuto',true);$('#camAuto').onchange=e=>{LS.set('
 
 /* ---------- multi-select export ---------- */
 function updateSel(){const n=selSet.size;$('#selCount').textContent=plural(n,'tool')+' selected';$('#selGo').disabled=!n;$('#selGo').textContent=n?`Export ${n} selected`:'Export';
-  const pkg=$('#selFmt').value==='pkg',sheet=$('#selLay').value==='sheet';$('#selLay').hidden=pkg;$('#selWBox').hidden=pkg||!sheet;
+  const pkg=['pkg','pdf'].includes($('#selFmt').value),sheet=$('#selLay').value==='sheet';$('#selLay').hidden=pkg;$('#selWBox').hidden=pkg||!sheet;
   document.querySelectorAll('#grid details[data-p]').forEach(d=>{const bs=[...d.querySelectorAll('[data-sel]')],cb=d.querySelector(':scope>summary [data-fsel]');if(!cb)return;
     const on=bs.filter(b=>b.checked).length;cb.checked=!!bs.length&&on===bs.length;cb.indeterminate=on>0&&on<bs.length});
   document.querySelectorAll('#grid [data-sel]').forEach(b=>b.closest('.trow,.card').classList.toggle('on',b.checked))}
@@ -1097,8 +1112,123 @@ function sheetDxf(list,W){const L=sheetPack(list,W,10),o=['0','SECTION','2','HEA
   for(const i of L.it){const lay=(slug(i.t.name).slice(0,60)||'TOOL');o.push('0','POLYLINE','8',lay,'66','1','70','1','10','0','20','0','30','0');
     parse(i.t.pts).forEach(([x,y])=>o.push('0','VERTEX','8',lay,'10',(x+i.x).toFixed(3),'20',(L.H-(y+i.y)).toFixed(3),'30','0'));o.push('0','SEQEND','8',lay)}
   o.push('0','ENDSEC','0','EOF');return o.join('\n')+'\n'}
+/* ---------- PDF export (templates at true scale, or catalog pages) ---------- */
+const PDF_PAGES={letter:['Letter',215.9,279.4],legal:['Legal',215.9,355.6],tabloid:['Tabloid 11 × 17 in',279.4,431.8],a4:['A4',210,297],a3:['A3',297,420]};
+const PM=10,PHEAD=12,PFOOT=18,PGAP=8,PLAB=8,POVER=10,PT=72/25.4;
+const fmtMm=(a,b)=>`${(+a).toFixed(1)} × ${(+b).toFixed(1)} mm (${(a/25.4).toFixed(2)} × ${(b/25.4).toFixed(2)} in)`;
+function txtW(s,size){let w=0;for(const c of String(s)){w+=' il.,:;|!\'`'.includes(c)?.28:'fjtrI()[]-'.includes(c)?.36:'mwMW@'.includes(c)?.86:/[A-Z]/.test(c)?.68:/[0-9]/.test(c)?.56:.52}return w*size/PT}
+function fitTxt(s,size,maxMm){s=String(s||'');if(txtW(s,size)<=maxMm)return s;while(s.length>1&&txtW(s+'…',size)>maxMm)s=s.slice(0,-1);return s+'…'}
+function wrapTxt(s,size,maxMm){const out=[];for(const para of String(s||'').split('\n')){let line='';for(const w of para.split(/\s+/).filter(Boolean)){const t=line?line+' '+w:w;if(txtW(t,size)<=maxMm)line=t;else{if(line)out.push(line);line=txtW(w,size)<=maxMm?w:fitTxt(w,size,maxMm)}}out.push(line)}return out}
+const rotPts=(p,len)=>p.map(([x,y])=>[y,len-x]);
+function contentBox(W,H){return{x:PM,y:PM+PHEAD,w:W-2*PM,h:H-2*PM-PHEAD-PFOOT}}
+function pageFor(dw,dh){return{W:Math.max(150,dw+2*PM),H:Math.max(2*PM+PHEAD+PFOOT+30,dh+2*PM+PHEAD+PFOOT)}}
+function pdfPlan(list,o){const lab=o.labels?PLAB:0,pages=[],stats={packed:0,packPages:0,tiled:[],big:[]};
+  if(o.mode==='cat'){const sz=PDF_PAGES[o.page]||PDF_PAGES.letter;list.forEach(t=>pages.push({kind:'cat',W:sz[1],H:sz[2],t}));
+    return{pages,stats,summary:`${plural(pages.length,'page')}: one catalog page per tool, ${sz[0]}. Drawings on catalog pages are not to scale.`,over:[]}}
+  // box size of a tool on a page; labels need some width too
+  const box=(t,r)=>{const dw=r?t.wid:t.len,dh=r?t.len:t.wid;return{dw,dh,bw:Math.max(dw,o.labels?Math.min(70,txtW(t.name,8)+2):0),bh:dh+lab}};
+  let W,H;
+  if(o.page==='fit'){const pw=Math.max(...list.map(t=>box(t,0).bw)),ph=Math.max(...list.map(t=>box(t,0).bh));({W,H}=pageFor(pw,ph))}
+  else{const s=PDF_PAGES[o.page]||PDF_PAGES.letter;W=s[1];H=s[2]}
+  const C=contentBox(W,H),fits=(b)=>b.bw<=C.w+1e-6&&b.bh<=C.h+1e-6,pack=[],over=[];
+  for(const t of list){const a=box(t,0),b=box(t,1);if(fits(a))pack.push({t,r:0,...a});else if(fits(b))pack.push({t,r:1,...b});else over.push(t)}
+  // shelf packing, tallest first
+  pack.sort((p,q)=>q.bh-p.bh||q.bw-p.bw);let cur=null,x=0,y=0,rh=0;
+  for(const p of pack){if(cur&&x>0&&x+p.bw>C.w+1e-6){x=0;y+=rh+PGAP;rh=0}
+    if(!cur||y+p.bh>C.h+1e-6){cur={kind:'pack',W,H,items:[]};pages.push(cur);x=0;y=0;rh=0}
+    cur.items.push({...p,x,y});x+=p.bw+PGAP;rh=Math.max(rh,p.bh)}
+  stats.packed=pack.length;stats.packPages=pages.length;
+  for(const t of over){
+    if(o.big==='enlarge'){const pg=pageFor(t.len,t.wid+lab),c=contentBox(pg.W,pg.H);pages.push({kind:'pack',W:pg.W,H:pg.H,items:[{t,r:0,dw:t.len,dh:t.wid,bw:t.len,bh:t.wid+lab,x:0,y:0}],big:true});stats.big.push(t.name);continue}
+    let best=null;for(const r of[0,1]){const A=r?t.wid:t.len,B=r?t.len:t.wid,nx=A<=C.w?1:Math.ceil((A-POVER)/(C.w-POVER)),ny=B<=C.h?1:Math.ceil((B-POVER)/(C.h-POVER));if(!best||nx*ny<best.nx*best.ny)best={r,A,B,nx,ny}}
+    const T={...best,t,sx:C.w-POVER,sy:C.h-POVER};pages.push({kind:'map',W,H,T});
+    for(let iy=0;iy<T.ny;iy++)for(let ix=0;ix<T.nx;ix++)pages.push({kind:'tile',W,H,T,ix,iy});
+    stats.tiled.push(`${t.name} tiled across ${plural(T.nx*T.ny,'page')} (${T.nx} × ${T.ny})`)}
+  const name=o.page==='fit'?`${W.toFixed(0)} × ${H.toFixed(0)} mm pages`:(PDF_PAGES[o.page]||PDF_PAGES.letter)[0];
+  const bits=[];if(stats.packed)bits.push(`${plural(stats.packed,'tool')} on ${plural(stats.packPages,'page')}`);
+  stats.tiled.forEach(s=>bits.push(s+' plus an assembly map'));if(stats.big.length)bits.push(`${plural(stats.big.length,'oversize tool')} on ${stats.big.length>1?'their own larger pages':'its own larger page'}`);
+  return{pages,stats,over:over.map(t=>t.name),summary:`${plural(pages.length,'page')}, ${name}: ${bits.join('; ')}.`}}
+// --- tiny PDF writer: vector paths, standard fonts, JPEG images ---
+const CP={'€':128,'‚':130,'„':132,'…':133,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'™':153};
+const hexTxt=s=>'<'+[...String(s)].map(c=>{const n=c.charCodeAt(0);const b=CP[c]||(n>=32&&n<127||n>=160&&n<256?n:n===9?32:63);return b.toString(16).padStart(2,'0')}).join('')+'>';
+function jpegInfo(b){for(let i=2;i<b.length-9;){if(b[i]!==255){i++;continue}const m=b[i+1];if(m>=0xC0&&m<=0xCF&&![0xC4,0xC8,0xCC].includes(m))return{h:b[i+5]<<8|b[i+6],w:b[i+7]<<8|b[i+8],c:b[i+9]};i+=2+(b[i+2]<<8|b[i+3])}return null}
+function Canvas(W,H){const o=[],imgs=[];const n=v=>(+v).toFixed(2),X=x=>n(x*PT),Y=y=>n((H-y)*PT);
+  return{W,H,imgs,ops:o,
+    path(p,dx,dy,fill){if(!p.length)return;o.push(`${X(p[0][0]+dx)} ${Y(p[0][1]+dy)} m`);for(let i=1;i<p.length;i++)o.push(`${X(p[i][0]+dx)} ${Y(p[i][1]+dy)} l`);o.push(fill?'h B':'h S')},
+    style(fill){o.push(fill?'0.16 g 0.05 G 0.85 w':'0 G 1.13 w 1 j')},
+    line(x1,y1,x2,y2,w=.6,g=0){o.push(`${g} G ${w} w ${X(x1)} ${Y(y1)} m ${X(x2)} ${Y(y2)} l S`)},
+    rect(x,y,w,h,{fill=null,stroke=null,lw=.5,dash=false}={}){o.push(`${dash?'[3 2] 0 d ':''}${fill!=null?fill+' g ':''}${stroke!=null?stroke+' G '+lw+' w ':''}${X(x)} ${Y(y+h)} ${n(w*PT)} ${n(h*PT)} re ${fill!=null&&stroke!=null?'B':fill!=null?'f':'S'}${dash?' [] 0 d':''}`)},
+    circle(x,y,r,w=.5){const k=.5523*r;o.push(`0 G ${w} w ${X(x+r)} ${Y(y)} m ${X(x+r)} ${Y(y-k)} ${X(x+k)} ${Y(y-r)} ${X(x)} ${Y(y-r)} c ${X(x-k)} ${Y(y-r)} ${X(x-r)} ${Y(y-k)} ${X(x-r)} ${Y(y)} c ${X(x-r)} ${Y(y+k)} ${X(x-k)} ${Y(y+r)} ${X(x)} ${Y(y+r)} c ${X(x+k)} ${Y(y+r)} ${X(x+r)} ${Y(y+k)} ${X(x+r)} ${Y(y)} c S`)},
+    text(x,y,size,s,{bold=false,gray=0,right=false}={}){const tx=right?x-txtW(s,size):x;o.push(`BT ${gray} g /${bold?'F2':'F1'} ${size} Tf ${X(tx)} ${Y(y)} Td ${hexTxt(s)} Tj ET`)},
+    clip(x,y,w,h){o.push(`q ${X(x)} ${Y(y+h)} ${n(w*PT)} ${n(h*PT)} re W n`)},unclip(){o.push('Q')},
+    image(bytes,x,y,w,h){const info=jpegInfo(bytes);if(!info)return false;const name='Im'+(imgs.length+1);imgs.push({name,bytes,...info});o.push(`q ${n(w*PT)} 0 0 ${n(h*PT)} ${X(x)} ${Y(y+h)} cm /${name} Do Q`);return true}}}
+function pdfBytes(pages,title){const enc=new TextEncoder(),parts=[],offs=[];let pos=0;const put=d=>{const b=typeof d==='string'?enc.encode(d):d;parts.push(b);pos+=b.length};
+  const obj=(id,body,stream)=>{offs[id]=pos;put(`${id} 0 obj\n${body}\n`);if(stream){put('stream\n');put(stream);put('\nendstream\n')}put('endobj\n')};
+  put(new Uint8Array([37,80,68,70,45,49,46,52,10,37,226,227,207,211,10]));
+  let id=5;const plan=pages.map(c=>{const imgs=c.imgs.map(im=>({...im,id:id++}));const cid=id++,pid=id++;return{c,imgs,cid,pid}});
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,`<< /Type /Pages /Count ${plan.length} /Kids [${plan.map(p=>p.pid+' 0 R').join(' ')}] >>`);
+  obj(3,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');obj(4,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  for(const p of plan){for(const im of p.imgs)obj(im.id,`<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /${im.c===1?'DeviceGray':im.c===4?'DeviceCMYK':'DeviceRGB'} /BitsPerComponent 8 /Filter /DCTDecode${im.c===4?' /Decode [1 0 1 0 1 0 1 0]':''} /Length ${im.bytes.length} >>`,im.bytes);
+    const s=enc.encode(p.c.ops.join('\n'));obj(p.cid,`<< /Length ${s.length} >>`,s);
+    obj(p.pid,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${(p.c.W*PT).toFixed(2)} ${(p.c.H*PT).toFixed(2)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>${p.imgs.length?' /XObject << '+p.imgs.map(im=>`/${im.name} ${im.id} 0 R`).join(' ')+' >>':''} >> /Contents ${p.cid} 0 R >>`)}
+  const info=id++;obj(info,`<< /Title ${hexTxt(title)} /Producer ${hexTxt('Shadow5S, a BABIN.SPACE product')} /Creator ${hexTxt('Shadow5S')} >>`);
+  const x=pos;put(`xref\n0 ${id}\n0000000000 65535 f \n`+Array.from({length:id-1},(_,i)=>String(offs[i+1]||0).padStart(10,'0')+' 00000 n \n').join(''));
+  put(`trailer\n<< /Size ${id} /Root 1 0 R /Info ${info} 0 R >>\nstartxref\n${x}\n%%EOF\n`);
+  const out=new Uint8Array(pos);let o=0;for(const b of parts){out.set(b,o);o+=b.length}return out}
+function pdfRender(plan,o,title){const N=plan.pages.length,canv=[];
+  plan.pages.forEach((pg,i)=>{const c=Canvas(pg.W,pg.H),C=contentBox(pg.W,pg.H),fill=o.style==='fill';
+    c.text(PM,PM+5,10,'Shadow5S',{bold:true});c.text(PM+txtW('Shadow5S ',10),PM+5,9,fitTxt(pg.kind==='tile'?`${pg.T.t.name} · tile ${String.fromCharCode(65+pg.iy)}${pg.ix+1} (row ${pg.iy+1} of ${pg.T.ny}, column ${pg.ix+1} of ${pg.T.nx})`:pg.kind==='map'?`${pg.T.t.name} · assembly map`:title,9,pg.W-2*PM-60),{gray:.25});
+    c.text(pg.W-PM,PM+5,9,`page ${i+1} of ${N}`,{gray:.35,right:true});c.line(PM,PM+8,pg.W-PM,PM+8,.4,.7);
+    const foot=()=>{const y=pg.H-PM-9;if(o.scale&&pg.kind!=='cat'&&pg.kind!=='map'){c.line(PM,y,PM+100,y,.8);for(let k=0;k<=10;k++)c.line(PM+k*10,y,PM+k*10,y-(k%5?2.5:4.5),.6);c.text(PM+102,y,7,'100 mm',{gray:.2});
+        const ix=PM+122;if(ix+26<pg.W-PM){c.line(ix,y,ix+25.4,y,.8);c.line(ix,y,ix,y-4.5,.6);c.line(ix+25.4,y,ix+25.4,y-4.5,.6);c.text(ix+27,y,7,'1 in',{gray:.2})}}
+      c.text(PM,pg.H-PM-1.5,7,fitTxt(pg.kind==='cat'||pg.kind==='map'?'Not to scale.':'True scale. Print at "Actual size" or 100%, not "Fit to page", and check the scale bar with a ruler.',7,pg.W-2*PM),{gray:.35})};
+    if(pg.kind==='pack'){for(const it of pg.items){const p=parse(it.t.pts),pts=it.r?rotPts(p,it.t.len):p,dx=C.x+it.x+(it.bw-it.dw)/2,dy=C.y+it.y;c.style(fill);c.path(pts,dx,dy,fill);
+        if(o.labels){c.text(C.x+it.x,dy+it.dh+3.6,8,fitTxt(it.t.name,8,it.bw),{bold:true});c.text(C.x+it.x,dy+it.dh+7,6.5,fitTxt(fmtMm(it.t.len,it.t.wid),6.5,it.bw),{gray:.3})}}foot()}
+    else if(pg.kind==='tile'||pg.kind==='map'){const T=pg.T,p=parse(T.t.pts),pts=T.r?rotPts(p,T.t.len):p;
+      if(pg.kind==='map'){const s=Math.min(C.w/T.A,(C.h-14)/T.B,1),ox=C.x+(C.w-T.A*s)/2,oy=C.y+10;c.text(C.x,C.y+4,9,`Tape the ${plural(T.nx*T.ny,'page')} together in this grid, matching the alignment marks in the 10 mm overlaps.`,{gray:.2});
+        c.style(fill);c.path(pts.map(([x,y])=>[x*s,y*s]),ox,oy,fill);
+        for(let iy=0;iy<T.ny;iy++)for(let ix=0;ix<T.nx;ix++){const x0=ix*T.sx,y0=iy*T.sy,w=Math.min(C.w,T.A-x0),h=Math.min(C.h,T.B-y0);c.rect(ox+x0*s,oy+y0*s,w*s,h*s,{stroke:.45,lw:.7,dash:true});c.text(ox+x0*s+2,oy+y0*s+5,9,String.fromCharCode(65+iy)+(ix+1),{bold:true,gray:.3})}
+        foot()}
+      else{const ox=pg.ix*T.sx,oy=pg.iy*T.sy;c.clip(C.x,C.y,C.w,C.h);
+        if(pg.ix<T.nx-1)c.rect(C.x+C.w-POVER,C.y,POVER,C.h,{fill:.92});if(pg.ix>0)c.rect(C.x,C.y,POVER,C.h,{fill:.92});
+        if(pg.iy<T.ny-1)c.rect(C.x,C.y+C.h-POVER,C.w,POVER,{fill:.92});if(pg.iy>0)c.rect(C.x,C.y,C.w,POVER,{fill:.92});
+        c.style(fill);c.path(pts,C.x-ox,C.y-oy,fill);
+        const mark=(gx,gy)=>{const x=C.x+gx-ox,y=C.y+gy-oy;if(x<C.x-1||x>C.x+C.w+1||y<C.y-1||y>C.y+C.h+1)return;c.circle(x,y,2.6,.6);c.line(x-4.5,y,x+4.5,y,.5);c.line(x,y-4.5,x,y+4.5,.5)};
+        for(let k=1;k<T.nx;k++){const gx=k*T.sx+POVER/2;for(let r=0;r<T.ny;r++)for(const f of[.2,.5,.8])mark(gx,r*T.sy+POVER+(C.h-2*POVER)*f)}
+        for(let k=1;k<T.ny;k++){const gy=k*T.sy+POVER/2;for(let q=0;q<T.nx;q++)for(const f of[.2,.5,.8])mark(q*T.sx+POVER+(C.w-2*POVER)*f,gy)}
+        c.unclip();c.rect(C.x,C.y,C.w,C.h,{stroke:.75,lw:.4,dash:true});foot()}}
+    else if(pg.kind==='cat'){const t=pg.t;let y=C.y+7;c.text(C.x,y,16,fitTxt(t.name,16,C.w),{bold:true});y+=6;
+      const meta=[t.category,[t.brand,t.model].filter(Boolean).join(' · '),fmtMm(t.len,t.wid)+(+t.clearance?` · clearance ${t.clearance} mm`:''),t.board?'Board: '+t.board:''].filter(Boolean);
+      for(const m of meta){c.text(C.x,y,9.5,fitTxt(m,9.5,C.w),{gray:.3});y+=4.6}y+=2;
+      const ph=o.photos?(photosOf(t).find(p=>p.role==='Product')||photosOf(t)[0]):null,bh=55;
+      if(ph){const bytes=b64(ph.src),inf=jpegInfo(bytes);if(inf){const s=Math.min(C.w/inf.w,70/inf.h),w=inf.w*s,h=inf.h*s;c.image(bytes,C.x,y,w,h);y+=h+6}}
+      const p=parse(t.pts),s=Math.min(C.w/t.len,bh/t.wid,1);c.rect(C.x,y,C.w,bh+8,{fill:.96});c.style(fill);c.path(p.map(([a,b])=>[a*s,b*s]),C.x+(C.w-t.len*s)/2,y+4+(bh-t.wid*s)/2,fill);
+      c.text(C.x+C.w-1.5,y+bh+6,6.5,s<1?`drawing at ${(s*100).toFixed(0)}% — not to scale`:'drawing at full size',{gray:.4,right:true});y+=bh+14;
+      const block=(head,lines,size=9)=>{if(!lines.length||y>C.y+C.h-10)return;c.text(C.x,y,10,head,{bold:true});y+=5;for(const l of lines){if(y>C.y+C.h-2){c.text(C.x,y,size,'…');break}c.text(C.x,y,size,l,{gray:.15});y+=size*.42}y+=3};
+      block('Description',wrapTxt(t.desc,9,C.w));block('Specs',String(t.specs||'').split('\n').map(s=>s.trim()).filter(Boolean).flatMap(s=>wrapTxt('• '+s,9,C.w)));
+      block('Where to buy',(t.links||[]).filter(l=>safeUrl(l.url)).flatMap(l=>wrapTxt(`${l.label||vendorOf(l.url)}: ${l.url}`,8,C.w)),8);foot()}
+    canv.push(c)});
+  return pdfBytes(canv,title)}
+let pdfList=[];
+const pdfOpts=()=>({mode:$('#pdfMode').value,page:$('#pdfPage').value,big:$('#pdfBig').value,style:$('#pdfStyle').value,labels:$('#pdfLabels').checked,scale:$('#pdfScale').checked,photos:$('#pdfPhotos').checked});
+function pdfUpdate(){const o=pdfOpts(),cat=o.mode==='cat';$('#pdfPage').querySelector('[value=fit]').hidden=cat;if(cat&&o.page==='fit'){$('#pdfPage').value='letter';o.page='letter'}
+  const plan=pdfPlan(pdfList,o);$('#pdfBigBox').hidden=cat||!plan.over.length;$('#pdfScaleL').hidden=cat;$('#pdfPhotosL').hidden=!cat;$('#pdfLabelsL').hidden=cat;$('#pdfWarn').hidden=cat;
+  $('#pdfFits').textContent=cat?'':plan.over.length?`Bigger than the page: ${plan.over.join(', ')}.`:o.page==='fit'?'Pages are sized to fit the largest tool.':'All tools fit on the page.';
+  $('#pdfSum').textContent=plan.summary;return{plan,o}}
+function openPdf(list){list=list.filter(t=>t&&parse(t.pts).length>2);if(!list.length)return;pdfList=list.map(t=>Object.assign({},t,{len:+t.len,wid:+t.wid}));
+  const d={pdfMode:'tpl',pdfPage:'letter',pdfBig:'tile',pdfStyle:'line'};for(const k in d)$('#'+k).value=LS.get(k,d[k]);
+  ['pdfLabels','pdfScale','pdfPhotos'].forEach(k=>$('#'+k).checked=LS.get(k,true));
+  $('#pdfFor').textContent=pdfList.length===1?pdfList[0].name:plural(pdfList.length,'tool')+' selected';$('#pdfMsg').textContent='';pdfUpdate();$('#pdfSheet').classList.add('on')}
+['pdfMode','pdfPage','pdfBig','pdfStyle','pdfLabels','pdfScale','pdfPhotos'].forEach(k=>$('#'+k).addEventListener('change',()=>{const e=$('#'+k);LS.set(k,e.type==='checkbox'?e.checked:e.value);pdfUpdate()}));
+$('#pdfCancel').onclick=()=>$('#pdfSheet').classList.remove('on');
+$('#pdfGo').onclick=()=>{const{plan,o}=pdfUpdate();try{const n=pdfList.length,title=n===1?pdfList[0].name:`${plural(n,'tool')}`;
+    const bytes=pdfRender(plan,o,o.mode==='cat'?title+' · catalog':title+' · cutting templates');
+    saveFile(`${n===1?slug(pdfList[0].name):'shadow_board_'+n+'_tools'}_${o.mode==='cat'?'catalog':'templates'}_${stamp()}.pdf`,new Blob([bytes],{type:'application/pdf'}),'application/pdf');
+    $('#pdfSheet').classList.remove('on');const m=`Saved a PDF: ${plan.summary}`+(o.mode==='cat'?'':' Print at Actual size (100%).');if($('#selMsg'))$('#selMsg').textContent=m;if($('#dMsg'))$('#dMsg').textContent=m;$('#saveMsg').textContent=m}
+  catch(e){$('#pdfMsg').textContent='Could not make the PDF: '+((e&&e.message)||'try again.')}};
 $('#selGo').onclick=()=>{const sel=tools.filter(t=>selSet.has(t.id)).sort(byName).map(t=>Object.assign({},t,{len:+t.len,wid:+t.wid}));if(!sel.length)return;
   const fmt=$('#selFmt').value,lay=$('#selLay').value,W=Math.max(100,+$('#selW').value||610),n=sel.length,tag=`shadow_board_${n}_tool${n>1?'s':''}_${stamp()}`;
+  if(fmt==='pdf'){openPdf(sel);return}
   if(fmt==='pkg'){exportPackage(sel);$('#selMsg').textContent=`Saved the full package for ${plural(n,'tool')}.`;return}
   const app=APPS[fmt],suffix=app?app.suffix:fmt.toUpperCase();
   if(lay==='sheet'){const wide=sel.filter(t=>t.len+20>W).map(t=>t.name);
