@@ -79,3 +79,5 @@ pushed to this repository reaches Store users automatically.
 6. **After it's live,** copy the Store link (it starts with `https://apps.microsoft.com/`), and paste it into `msStoreUrl` in `welcome.json` on GitHub. The app's Install screen then shows a Microsoft Store link for Windows users.
 
 Later updates to the app don't need a new Store submission. They come from this repository automatically. Only resubmit when the app's name, icons or manifest change.
+
+**Support / contact email:** shadow5s@babin.space
