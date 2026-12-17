@@ -256,7 +256,7 @@ details[open]>summary .fold{transform:rotate(90deg)}
 </section>
 <footer class="appfoot">
   <p><b>Free web app</b> for Android, iPhone, iPad and computers. <a href="#" data-install>How to install</a> · <a href="#" data-share>Share the app</a></p>
-  <p>&copy; 2026 BABIN.SPACE. All rights reserved. Shadow5S&trade;, a place for every tool. A BABIN.SPACE product, in beta. · <a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a></p>
+  <p>&copy; 2026 BABIN.SPACE. All rights reserved. Shadow5S&trade;, a place for every tool. A BABIN.SPACE product, in beta. As an Amazon Associate I earn from qualifying purchases. · <a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a></p>
 </footer>
 </main>
 
@@ -755,7 +755,7 @@ function openDetail(id,note){const t=tools.find(x=>x.id===id);if(!t)return;W=JSO
   <h3>Photos</h3><div class="gal" id="gal"></div>
   <div class="row"><div><label for="dRole">Add as</label><select id="dRole">${ROLES.map(r=>`<option>${esc(r)}</option>`).join('')}</select></div>
     <label class="btn">Choose photos<input type="file" accept="image/*" multiple id="dPhotos"></label><label class="btn">Camera<input type="file" accept="image/*" capture="environment" id="dCam"></label></div>
-  <h3>Links</h3><ul class="links" id="lk"></ul>
+  <h3>Links</h3><ul class="links" id="lk"></ul><p class="note" id="amzNote" hidden>As an Amazon Associate I earn from qualifying purchases.</p>
   <div class="row"><div style="flex:3 1 220px"><label for="dUrl">Product link</label><input id="dUrl" type="url" inputmode="url" placeholder="Paste an Amazon, McMaster-Carr or Grainger link"></div><button id="dAddUrl" style="align-self:end">Add link</button></div>
   <div class="row"><button id="dLook" class="pri">Look up online</button></div><p class="note" id="dLookNote"></p>
   <h3>Details</h3>
@@ -792,7 +792,10 @@ $('#detailIn').addEventListener('click',e=>{if(!W)return;const v=e.target.closes
   if(x){const i=+x.dataset.x;if(x.dataset.arm){W.photos.splice(i,1);renderPhotos();persist()}else{x.dataset.arm='1';x.textContent='Remove?';setTimeout(()=>{if(x.isConnected){delete x.dataset.arm;x.textContent='×'}},2500)}}
   if(lx){W.links.splice(+lx.dataset.lx,1);renderLinks();persist()}});
 $('#detailIn').addEventListener('change',e=>{const r=e.target.closest('[data-r]');if(r&&W){W.photos[+r.dataset.r].role=r.value;persist()}});
-function renderLinks(){const l=$('#lk');l.innerHTML=W.links.length?W.links.map((k,i)=>{const u=safeUrl(k.url);return`<li><span class="vend">${esc(vendorOf(k.url)||'Link')}</span>${u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(k.label&&k.label!==vendorOf(k.url)?k.label:shortUrl(u))}</a>`:`<span>${esc(k.url)}</span>`}<button data-lx="${i}" aria-label="Remove link">×</button></li>`}).join(''):'<li class="note" style="border:0;padding:0">No links yet.</li>'}
+const AMZ_HOST=/^(www\.|smile\.)?amazon\.com$/i,AMZ_TAG='babinspace02-20';
+const isAmz=u=>{try{return AMZ_HOST.test(new URL(u).hostname)}catch(e){return false}};
+function affUrl(u){try{const x=new URL(u);if(!AMZ_HOST.test(x.hostname))return u;x.hostname='www.amazon.com';x.searchParams.set('tag',(typeof CFG!=='undefined'&&CFG.amazonTag)||AMZ_TAG);return x.toString()}catch(e){return u}}
+function renderLinks(){const l=$('#lk');$('#amzNote').hidden=!W.links.some(k=>isAmz(k.url));l.innerHTML=W.links.length?W.links.map((k,i)=>{const u=safeUrl(k.url),a=u&&isAmz(u);return`<li><span class="vend">${esc(vendorOf(k.url)||'Link')}</span>${u?`<a href="${esc(a?affUrl(u):u)}" target="_blank" rel="${a?'sponsored noopener':'noopener noreferrer'}">${esc(k.label&&k.label!==vendorOf(k.url)?k.label:shortUrl(u))}</a>`:`<span>${esc(k.url)}</span>`}<button data-lx="${i}" aria-label="Remove link">×</button></li>`}).join(''):'<li class="note" style="border:0;padding:0">No links yet.</li>'}
 function addSpecLine(line){const lines=(W.specs||'').split('\n').map(s=>s.trim()).filter(Boolean);if(!lines.some(s=>s.toLowerCase()===line.toLowerCase()))lines.push(line);W.specs=lines.join('\n')}
 function addLink(){let u=$('#dUrl').value.trim();if(!u)return;if(!/^https?:\/\//i.test(u))u='https://'+u;let ok=true;try{new URL(u)}catch(e){ok=false}
   if(!ok){$('#dMsg').textContent="That doesn't look like a web link.";return}
@@ -995,7 +998,7 @@ function subCard(t,i,mode,pre){const ph=(t.photos||[]).filter(p=>p&&JPEG.test(p.
   ${t.desc?`<p>${esc(t.desc)}</p>`:''}${ph.length?`<div class="rph">${ph.map(p=>`<img src="${p.src}" alt="${esc(p.role)}">`).join('')}</div>`:''}
   ${mode==='review'?`<p class="rnote">${esc(t._note||'')}</p><div class="row"><button class="pri" data-ok="${i}">Approve</button><button data-no="${i}">Reject</button></div>`:`<label class="chk"><input type="checkbox" data-pick="${i}" ${pre?'checked':''}> Include</label><p class="shst${shareState(t)==='approved'?' ok':''}">${esc(SHARE_TXT[shareState(t)])}</p>`}</div></div>`}
 /* ---------- community library: share (contributors) and inbox (owner) ---------- */
-const CFG={inboxUrl:''};const INBOX_RE=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,}\/exec$/;
+const CFG={inboxUrl:'',amazonTag:''};const INBOX_RE=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,}\/exec$/;
 const inKey=()=>LS.get('inKey','');const isOwner=()=>!!(gh.token||inKey());
 async function inboxCall(body){if(!INBOX_RE.test(CFG.inboxUrl))throw new Error('no_inbox');
   const r=await fetch(CFG.inboxUrl,{method:'POST',body:JSON.stringify(body),headers:{'Content-Type':'text/plain;charset=utf-8'},redirect:'follow',cache:'no-store'});
@@ -1316,7 +1319,7 @@ function closeWelcome(){const id=ytId(welcome.videoUrl);if($('#wSkip').checked)L
 $('#wClose').onclick=closeWelcome;$('#wStart').onclick=closeWelcome;$('#welcome').onclick=e=>{if(e.target.id==='welcome')closeWelcome()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#welcome').classList.contains('on'))closeWelcome()},true);
 $('#btnDemo').onclick=openWelcome;
-(async()=>{try{const r=await fetch('welcome.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&typeof j==='object'&&INBOX_RE.test(j.inboxUrl||''))CFG.inboxUrl=j.inboxUrl;if(j&&typeof j==='object'&&ytId(j.videoUrl))welcome=Object.assign({},WELCOME_DEFAULT,j)}}catch(e){}ownerUi();loadInbox(false).then(()=>{if(location.hash==='#inbox'&&$('#btnInbox').hidden===false)$('#btnInbox').click()});refreshShareStatus();
+(async()=>{try{const r=await fetch('welcome.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&typeof j==='object'&&INBOX_RE.test(j.inboxUrl||''))CFG.inboxUrl=j.inboxUrl;if(j&&/^[a-z0-9-]{3,40}-2\d$/.test(j.amazonTag||''))CFG.amazonTag=j.amazonTag;if(j&&typeof j==='object'&&ytId(j.videoUrl))welcome=Object.assign({},WELCOME_DEFAULT,j)}}catch(e){}ownerUi();loadInbox(false).then(()=>{if(location.hash==='#inbox'&&$('#btnInbox').hidden===false)$('#btnInbox').click()});refreshShareStatus();
   if(LS.get('welcomeSeen','')!==ytId(welcome.videoUrl))openWelcome()})();
 
 /* ---------- install help ---------- */
