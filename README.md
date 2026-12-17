@@ -3,7 +3,7 @@
 A phone-first web app for building tool shadow boards. Photograph a tool lying on a
 sheet of standard paper (11 x 17 by default). The app finds the sheet, corrects the
 camera angle, traces the tool to true scale, adds clearance and finger notches, and
-exports SVG, DXF or laser G-code. Traced tools are kept in a library on the device.
+exports through one **Export** button that first asks how you'll use the outline: laser cutter, CNC router (with pocket depth), vinyl or craft cutter, print and cut by hand (true-scale PDF templates, tiled across pages when a tool is bigger than the paper), a handout or catalog PDF, or just the SVG and DXF files. Traced tools are kept in a library on the device.
 
 No server, no login, no build step. It is plain HTML, CSS and JavaScript.
 
