@@ -1109,7 +1109,7 @@ $('#selGo').onclick=()=>{const sel=tools.filter(t=>selSet.has(t.id)).sort(byName
   saveFile(`${tag}_${suffix}.zip`,makeZip(files),'application/zip');$('#selMsg').textContent=`Saved a ZIP with ${plural(n,'file')}.`+(app?' '+app.tip:'')};
 
 /* ---------- welcome video ---------- */
-const WELCOME_DEFAULT={videoUrl:'https://youtu.be/cLCeIunj8bQ',title:'How Shadow5S works',note:'Shadow5S is in beta. Watch this quick demo, then trace your first tool.'};
+const WELCOME_DEFAULT={videoUrl:'https://youtu.be/x-4KTBmHjKk',title:'How Shadow5S works',note:'Shadow5S is in beta. Watch this 2½-minute tour, then trace your first tool.'};
 let welcome=WELCOME_DEFAULT;
 const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/)||String(u||'').match(/^([A-Za-z0-9_-]{11})$/);return m?m[1]:''};
 function openWelcome(){const id=ytId(welcome.videoUrl);$('#wTitle').textContent=String(welcome.title||WELCOME_DEFAULT.title).slice(0,120);$('#wNote').textContent=String(welcome.note||'').slice(0,400);
