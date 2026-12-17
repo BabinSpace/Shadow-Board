@@ -49,6 +49,7 @@ main{max-width:1240px;margin:0 auto;padding:12px 16px 60px}
   <div class="seg" role="tablist">
     <button id="tabTrace" aria-pressed="true">Trace</button>
     <button id="tabLib" aria-pressed="false">Library <span id="libCount"></span></button>
+    <button id="tabStore" aria-pressed="false">Store</button>
   </div>
 </header>
 
@@ -251,8 +252,19 @@ details[open]>summary .fold{transform:rotate(90deg)}
     <b id="selCount">0 tools selected</b>
     <button id="selAll">Select all shown</button><button id="selNone">Clear</button>
     
-    <button id="selGo" class="pri">Export</button><button id="selDone">Done</button>
+    <button id="selCart" hidden>Add to Amazon cart</button><button id="selGo" class="pri">Export</button><button id="selDone">Done</button>
   </div><p class="msg" id="selMsg"></p></div>
+</section>
+<section id="viewStore" style="display:none">
+  <div class="panel storehead">
+    <h2>Shadow5S Lean Store</h2>
+    <p class="note">Tools and supplies for 5S and lean, picked by BABIN.SPACE, plus every tool in the library you can buy on Amazon. Add what you need, then send it all to your Amazon cart in one tap. Prices and checkout are on Amazon.</p>
+    <p class="aff">As an Amazon Associate I earn from qualifying purchases. It never changes your price.</p>
+    <div class="row" id="stOwner" hidden><button id="stAdd" class="pri">Add a product</button><p class="note" style="margin:0">Tip: on your Android phone, open a product in the Amazon app, tap Share, and pick Shadow5S.</p></div>
+    <p class="msg" id="stMsg"></p>
+  </div>
+  <div id="stList"></div>
+  <div id="cartBar" hidden><div class="selin"><b id="cartN"></b><button id="cartClear">Clear</button><button id="cartGo" class="pri">Add to Amazon cart</button></div><p class="msg" id="cartMsg"></p></div>
 </section>
 <footer class="appfoot">
   <p><b>Free web app</b> for Android, iPhone, iPad and computers. <a href="#" data-install>How to install</a> · <a href="#" data-share>Share the app</a></p>
@@ -271,7 +283,21 @@ details[open]>summary .fold{transform:rotate(90deg)}
 .dims{font:700 28px/1 "Inter Tight",sans-serif}
 .dims small{font-size:15px;color:var(--mute)}
 textarea.code{font:13px/1.4 ui-monospace,monospace;min-height:160px}
-#camSheet{z-index:35}#revSheet{z-index:30}.inrow{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:12px}.inrow small{color:var(--mute)}.shst{font-size:14px;margin:0}.shst.ok{color:#1f8a4c;font-weight:600}#expSheet{z-index:40}#xMain[hidden],#xPdf[hidden]{display:none!important}.pdfchk{display:flex;flex-wrap:wrap;gap:8px 18px}.pdfchk label{display:inline-flex;gap:8px;align-items:center;color:var(--ink);font-size:15px}.pdfchk input{width:20px;height:20px;accent-color:var(--red)}.pdfsum{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:10px 12px;font-weight:600;font-size:15px}#camVid{width:100%;max-height:58vh;background:#000;border-radius:10px;display:block;object-fit:contain}
+#camSheet{z-index:35}
+#viewStore{gap:14px}.storehead h2{margin:0}.aff{margin:0;font-size:14px;font-weight:600;color:var(--redink)}
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:18px 2px 8px}.shead h2{margin:0;font-size:20px}.shead small{color:var(--mute)}
+.scat{margin:12px 2px 6px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.sgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.sitem{display:grid;grid-template-columns:84px 1fr;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;align-items:start}
+.sthumb{width:84px;height:84px;border-radius:10px;background:var(--foam);display:grid;place-items:center;overflow:hidden;color:#fc6434;font-weight:800;font-size:13px;text-align:center;padding:6px}
+.sthumb svg{width:100%;height:100%}.sitem h3{margin:0 0 4px;font-size:16px;line-height:1.25}.sitem p{margin:0 0 6px;font-size:14px;color:var(--mute)}
+.sact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.sact a{font-weight:600;font-size:14px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}.qty button{min-height:36px;min-width:40px;border:0;border-radius:0;padding:0}.qty span{min-width:30px;text-align:center;font-weight:700}
+.qty.on{border-color:var(--red)}.sown{display:flex;gap:6px;margin-top:6px}.sown button{min-height:32px;font-size:13px;padding:0 10px}
+.soon{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:18px}.soon h3{margin:0 0 6px}.soon p{margin:0;color:var(--mute)}
+#cartBar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--panel);border-top:2px solid var(--red);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+#cartBar .selin{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1100px;margin:0 auto}#cartBar b{margin-right:auto}#cartBar .msg{max-width:1100px;margin:6px auto 0}
+.amz{display:inline-block;font-size:11px;font-weight:700;color:#141516;background:#ffb547;border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:middle;letter-spacing:.02em}#revSheet{z-index:30}.inrow{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:12px}.inrow small{color:var(--mute)}.shst{font-size:14px;margin:0}.shst.ok{color:#1f8a4c;font-weight:600}#expSheet{z-index:40}#xMain[hidden],#xPdf[hidden]{display:none!important}.pdfchk{display:flex;flex-wrap:wrap;gap:8px 18px}.pdfchk label{display:inline-flex;gap:8px;align-items:center;color:var(--ink);font-size:15px}.pdfchk input{width:20px;height:20px;accent-color:var(--red)}.pdfsum{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:10px 12px;font-weight:600;font-size:15px}#camVid{width:100%;max-height:58vh;background:#000;border-radius:10px;display:block;object-fit:contain}
 .camwrap{position:relative}#camOv{position:absolute;left:0;top:0;pointer-events:none}#camCount{position:absolute;inset:0;display:grid;place-items:center;font:700 min(30vw,180px)/1 "Inter Tight",sans-serif;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6);pointer-events:none}
 .demo{flex:none;background:transparent;color:#fff;border-color:#444;display:inline-flex;align-items:center;gap:8px;min-height:40px}
 .play{width:0;height:0;border-left:9px solid var(--red);border-top:6px solid transparent;border-bottom:6px solid transparent}
@@ -356,6 +382,17 @@ details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[o
   <div id="subList" class="rlist"></div>
   <div class="row"><button id="subGo" class="pri">Send</button></div><p class="msg" id="subMsg"></p>
   <div class="row" id="subFileRow" hidden><button id="subFile">Save as a file instead</button></div>
+</div></div>
+<div class="sheet" id="spSheet" role="dialog" aria-modal="true" aria-labelledby="spTitleH"><div class="in">
+  <div class="dhead"><h2 id="spTitleH">Add a product</h2><button id="spCancel">Close</button></div>
+  <div><label for="spUrl">Amazon link</label><input id="spUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://www.amazon.com/dp/… or https://a.co/d/…"></div>
+  <p class="note" id="spAsin"></p>
+  <div><label for="spTitle">Product name</label><input id="spTitle" autocomplete="off" maxlength="200"></div>
+  <div><label for="spNote">Why you use it (shown to shoppers)</label><textarea id="spNote" rows="3" maxlength="600" placeholder="e.g. The tape I use for every floor marking job. Survives forklifts."></textarea></div>
+  <div><label for="spCat">Section</label><input id="spCat" list="spCats" autocomplete="off" maxlength="60" placeholder="e.g. Floor marking"></div>
+  <datalist id="spCats"></datalist>
+  <div class="row"><button id="spSave" class="pri">Save to store</button><button id="spDel" hidden>Remove from store</button></div>
+  <p class="msg" id="spMsg"></p>
 </div></div>
 <div class="sheet" id="inSheet" role="dialog" aria-modal="true" aria-labelledby="inTitle"><div class="in">
   <div class="dhead"><h2 id="inTitle">Inbox</h2><button id="inClose">Close</button></div>
@@ -710,7 +747,7 @@ function buildTree(list){const root={kids:new Map(),tools:[],n:0};
   for(const t of list){let segs=splitPath(groupVal(t));if(!segs.length)segs=['Unsorted'];let node=root;root.n++;
     for(const s of segs){const key=[...node.kids.keys()].find(k=>k.toLowerCase()===s.toLowerCase())||s;if(!node.kids.has(key))node.kids.set(key,{kids:new Map(),tools:[],n:0});node=node.kids.get(key);node.n++}
     node.tools.push(t)}return root}
-const toolRow=t=>(selMode?`<label class="trow"><input type="checkbox" class="selbox" data-sel="${esc(t.id)}"${selSet.has(t.id)?' checked':''} aria-label="Select ${esc(t.name)}">`:`<button class="trow" data-id="${esc(t.id)}">`)+`<span class="mini">${shapeSvg(t)}</span><span class="tinfo"><b>${esc(t.name)}</b><small>${esc([t.brand,t.model].filter(Boolean).join(' · '))}${t.brand||t.model?' · ':''}${dimTxt(t)}${groupBy!=='board'&&t.board?' · '+esc(t.board):''}</small></span>`+(selMode?'</label>':'</button>');
+const toolRow=t=>(selMode?`<label class="trow"><input type="checkbox" class="selbox" data-sel="${esc(t.id)}"${selSet.has(t.id)?' checked':''} aria-label="Select ${esc(t.name)}">`:`<button class="trow" data-id="${esc(t.id)}">`)+`<span class="mini">${shapeSvg(t)}</span><span class="tinfo"><b>${esc(t.name)}${toolAsin(t)?'<span class="amz">On Amazon</span>':''}</b><small>${esc([t.brand,t.model].filter(Boolean).join(' · '))}${t.brand||t.model?' · ':''}${dimTxt(t)}${groupBy!=='board'&&t.board?' · '+esc(t.board):''}</small></span>`+(selMode?'</label>':'</button>');
 function treeHtml(node,prefix,force){return[...node.kids.entries()].sort((a,b)=>a[0]==='Unsorted'?1:b[0]==='Unsorted'?-1:nat(a[0],b[0])).map(([name,k])=>{
   const p=prefix?prefix+' / '+name:name,key=groupBy+':'+p,open=force||openSet.has(key);
   return`<details data-p="${esc(key)}"${open?' open':''}><summary>${selMode?`<input type="checkbox" class="selbox" data-fsel aria-label="Select everything in ${esc(name)}">`:''}<span class="fold" aria-hidden="true"></span><span class="fname">${esc(name)}</span><span class="cnt">${k.n}</span></summary><div class="sub">${treeHtml(k,p,force)}${k.tools.sort(byName).map(toolRow).join('')}</div></details>`}).join('')}
@@ -730,7 +767,7 @@ function renderLib(){$('#libCount').textContent=tools.length?'('+tools.length+')
   if(!list.length){g.innerHTML='<p class="note">No tools match.</p>';return}
   lastList=list;if(libView==='tree'){g.innerHTML=treeHtml(buildTree(list),'',!!q);updateSel();return}
   g.innerHTML=list.map(t=>{const ph=photosOf(t),prod=ph.find(p=>p.role==='Product'),nl=(t.links||[]).length;
-    return(selMode?`<label class="card"><input type="checkbox" class="selbox" data-sel="${esc(t.id)}"${selSet.has(t.id)?' checked':''} aria-label="Select ${esc(t.name)}">`:`<button class="card" data-id="${esc(t.id)}">`)+`<div class="foam">${shapeSvg(t)}</div>${prod?`<img class="pic" src="${prod.src}" alt="">`:''}<div class="meta"><h3>${esc(t.name)}</h3><p>${esc([t.brand,t.model].filter(Boolean).join(' · ')||joinPath(splitPath(t.category)))}</p><p>${dimTxt(t)}${t.board?' · '+esc(t.board):''}</p><p>${plural(ph.length,'photo')} · ${plural(nl,'link')}</p></div>`+(selMode?'</label>':'</button>')}).join('');updateSel()}
+    return(selMode?`<label class="card"><input type="checkbox" class="selbox" data-sel="${esc(t.id)}"${selSet.has(t.id)?' checked':''} aria-label="Select ${esc(t.name)}">`:`<button class="card" data-id="${esc(t.id)}">`)+`<div class="foam">${shapeSvg(t)}</div>${prod?`<img class="pic" src="${prod.src}" alt="">`:''}<div class="meta"><h3>${esc(t.name)}${toolAsin(t)?'<span class="amz">On Amazon</span>':''}</h3><p>${esc([t.brand,t.model].filter(Boolean).join(' · ')||joinPath(splitPath(t.category)))}</p><p>${dimTxt(t)}${t.board?' · '+esc(t.board):''}</p><p>${plural(ph.length,'photo')} · ${plural(nl,'link')}</p></div>`+(selMode?'</label>':'</button>')}).join('');updateSel()}
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.c;renderLib()};
 $('#q').oninput=renderLib;
 $('#grid').onclick=e=>{if(selMode)return;const c=e.target.closest('.card,.trow');if(c&&c.dataset.id)openDetail(c.dataset.id)};
@@ -755,7 +792,7 @@ function openDetail(id,note){const t=tools.find(x=>x.id===id);if(!t)return;W=JSO
   <h3>Photos</h3><div class="gal" id="gal"></div>
   <div class="row"><div><label for="dRole">Add as</label><select id="dRole">${ROLES.map(r=>`<option>${esc(r)}</option>`).join('')}</select></div>
     <label class="btn">Choose photos<input type="file" accept="image/*" multiple id="dPhotos"></label><label class="btn">Camera<input type="file" accept="image/*" capture="environment" id="dCam"></label></div>
-  <h3>Links</h3><ul class="links" id="lk"></ul><p class="note" id="amzNote" hidden>As an Amazon Associate I earn from qualifying purchases.</p>
+  <h3>Links</h3><ul class="links" id="lk"></ul><div class="row" id="dCartRow" hidden><button id="dCart">Add to my Amazon cart list</button></div><p class="note" id="amzNote" hidden>As an Amazon Associate I earn from qualifying purchases.</p>
   <div class="row"><div style="flex:3 1 220px"><label for="dUrl">Product link</label><input id="dUrl" type="url" inputmode="url" placeholder="Paste an Amazon, McMaster-Carr or Grainger link"></div><button id="dAddUrl" style="align-self:end">Add link</button></div>
   <div class="row"><button id="dLook" class="pri">Look up online</button></div><p class="note" id="dLookNote"></p>
   <h3>Details</h3>
@@ -780,6 +817,7 @@ function openDetail(id,note){const t=tools.find(x=>x.id===id);if(!t)return;W=JSO
   $('#dLook').onclick=lookup;
   const rec=()=>Object.assign({},W,{len:+W.len,wid:+W.wid});
   if($('#dShare'))$('#dShare').onclick=()=>openContribute(W.id);
+  $('#dCart').onclick=()=>{const a=toolAsin(W);if(!a)return;const c=cart();cartSet(a,[W.brand,W.model].filter(Boolean).join(' ')||W.name,((c[a]||{}).q||0)+1);$('#dMsg').textContent='Added to your Amazon cart list. Open the Store tab to send it to Amazon.'};
   $('#dExport').onclick=()=>openExport([rec()],{onDepth:v=>{W.depth=v;$('#d_depth').value=v||'';$('#dSaved').textContent='Saving…';persist()}});
   let arm=false;$('#dDel').onclick=async()=>{if(!arm){arm=true;$('#dDel').textContent='Tap again to delete for good';return}
     try{await saving;tomb(W.id);await store.del(W.id);await reload();markDirty();close()}catch(e){$('#dMsg').textContent='Not deleted: '+(e&&e.message||'try again.')}}}
@@ -795,7 +833,7 @@ $('#detailIn').addEventListener('change',e=>{const r=e.target.closest('[data-r]'
 const AMZ_HOST=/^(www\.|smile\.)?amazon\.com$/i,AMZ_TAG='babinspace02-20';
 const isAmz=u=>{try{return AMZ_HOST.test(new URL(u).hostname)}catch(e){return false}};
 function affUrl(u){try{const x=new URL(u);if(!AMZ_HOST.test(x.hostname))return u;x.hostname='www.amazon.com';x.searchParams.set('tag',(typeof CFG!=='undefined'&&CFG.amazonTag)||AMZ_TAG);return x.toString()}catch(e){return u}}
-function renderLinks(){const l=$('#lk');$('#amzNote').hidden=!W.links.some(k=>isAmz(k.url));l.innerHTML=W.links.length?W.links.map((k,i)=>{const u=safeUrl(k.url),a=u&&isAmz(u);return`<li><span class="vend">${esc(vendorOf(k.url)||'Link')}</span>${u?`<a href="${esc(a?affUrl(u):u)}" target="_blank" rel="${a?'sponsored noopener':'noopener noreferrer'}">${esc(k.label&&k.label!==vendorOf(k.url)?k.label:shortUrl(u))}</a>`:`<span>${esc(k.url)}</span>`}<button data-lx="${i}" aria-label="Remove link">×</button></li>`}).join(''):'<li class="note" style="border:0;padding:0">No links yet.</li>'}
+function renderLinks(){const l=$('#lk');$('#amzNote').hidden=!W.links.some(k=>isAmz(k.url));$('#dCartRow').hidden=!toolAsin(W);l.innerHTML=W.links.length?W.links.map((k,i)=>{const u=safeUrl(k.url),a=u&&isAmz(u);return`<li><span class="vend">${esc(vendorOf(k.url)||'Link')}</span>${u?`<a href="${esc(a?affUrl(u):u)}" target="_blank" rel="${a?'sponsored noopener':'noopener noreferrer'}">${esc(k.label&&k.label!==vendorOf(k.url)?k.label:shortUrl(u))}</a>`:`<span>${esc(k.url)}</span>`}<button data-lx="${i}" aria-label="Remove link">×</button></li>`}).join(''):'<li class="note" style="border:0;padding:0">No links yet.</li>'}
 function addSpecLine(line){const lines=(W.specs||'').split('\n').map(s=>s.trim()).filter(Boolean);if(!lines.some(s=>s.toLowerCase()===line.toLowerCase()))lines.push(line);W.specs=lines.join('\n')}
 function addLink(){let u=$('#dUrl').value.trim();if(!u)return;if(!/^https?:\/\//i.test(u))u='https://'+u;let ok=true;try{new URL(u)}catch(e){ok=false}
   if(!ok){$('#dMsg').textContent="That doesn't look like a web link.";return}
@@ -932,6 +970,7 @@ function repoFiles(keep=new Set()){const files=new Map(),enc=new TextEncoder(),u
     files.set(`library/tools/${base}/README.md`,enc.encode(toolReadme(t,base,photos,`../../photos/${t.id}/`)));
     const md=s=>String(s||'').replace(/[|\r\n]/g,' ');rows.push(`| [${md(t.name)}](tools/${base}/README.md) | ${md(t.brand)} | ${md(t.model)} | ${md(t.category)} | ${md(t.board)} | ${r.len.toFixed(1)} x ${r.wid.toFixed(1)} |`);
     const rec=sanitize(t);rec.photos=photos.map(({id,role,added,path})=>({id,role,added,path}));rec.thumbPath=thumbPath;rec.folder=`library/tools/${base}`;out.push(rec)}
+  if(storeLoaded)files.set('library/store.json',enc.encode(storeJson()));else keep.add('library/store.json');
   files.set('library/library.json',enc.encode(JSON.stringify({app:'shadow-board',version:2,updated:Math.max(LS.get('lastDel',0),...tools.map(t=>+t.updated||0)),tools:out},null,1)));
   files.set('library/README.md',enc.encode(['# Tool shadow board library','',`${plural(out.length,'tool')}. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.`,'',
     '| Tool | Brand | Model | Category | Board | Outline (mm) |','|---|---|---|---|---|---|',...rows,''].join('\n')));
@@ -944,7 +983,7 @@ async function ghApi(path,opt={}){const r=await fetch('https://api.github.com/re
   let j=null;try{j=await r.json()}catch(e){}if(!r.ok){const e=new Error(j&&j.message||('HTTP '+r.status));e.status=r.status;throw e}return j}
 async function pushLibrary(manual){if(!gh.token){if(manual)syncNote('Add a GitHub token under GitHub sync first.');return}
   if(syncing){syncAgain=true;return}syncing=true;clearTimeout(syncTimer);syncNote('Syncing to GitHub…');
-  try{await saving;syncNote('Checking GitHub for changes from other devices…');const remoteJ=await fetchRemote();if(!remoteJ.empty)await applyRemote(remoteJ);renderLib();const keep=new Set(),files=repoFiles(keep),br=gh.branch;
+  try{await saving;syncNote('Checking GitHub for changes from other devices…');const remoteJ=await fetchRemote();if(!remoteJ.empty)await applyRemote(remoteJ);await loadStore();renderLib();const keep=new Set(),files=repoFiles(keep),br=gh.branch;
     const ref=await ghApi('/git/ref/heads/'+encodeURIComponent(br)),head=ref.object.sha,commit=await ghApi('/git/commits/'+head);
     const tree=await ghApi('/git/trees/'+commit.tree.sha+'?recursive=1'),remote=new Map();(tree.tree||[]).forEach(e=>{if(e.type==='blob'&&e.path.startsWith('library/'))remote.set(e.path,e.sha)});
     const entries=[];let n=0,up=0;for(const[path,bytes]of files){n++;const sha=await gitSha(bytes);if(remote.get(path)===sha)continue;
@@ -1074,6 +1113,85 @@ $('#inList').onclick=async e=>{const b=e.target.closest('[data-in]');if(!b)retur
   try{const j=await inboxCall({action:'get',key:inKey(),id:s.id});$('#inMsg2').textContent='';if(!loadReview(j.submission,s.id))$('#inMsg2').textContent='That submission has no usable tools.'}catch(err){$('#inMsg2').textContent=err.message}b.disabled=false};
 $('#inSave').onclick=async()=>{const v=$('#inKey').value.trim();if(!v||/^•+$/.test(v)){$('#inMsgK').textContent='Paste the owner key from your Apps Script log.';return}
   LS.set('inKey',v);ownerUi();$('#inMsgK').textContent='Saved on this device. Checking the inbox…';try{await inboxCall({action:'list',key:v});$('#inMsgK').textContent='Inbox connected.';loadInbox(false)}catch(e){$('#inMsgK').textContent=e.message}};
+/* ---------- Shadow5S Lean Store ---------- */
+const ASIN_RE=/\/(?:dp|gp\/product|gp\/aw\/d|exec\/obidos\/asin|o\/ASIN)\/([A-Z0-9]{10})(?:[/?#]|$)/i,SHORT_RE=/^https?:\/\/(?:www\.)?(?:a\.co|amzn\.to|amzn\.eu|amzn\.com)\//i;
+function asinOf(u){try{const x=new URL(u);if(!AMZ_HOST.test(x.hostname))return'';const m=(x.pathname+'/').match(ASIN_RE);return m?m[1].toUpperCase():''}catch(e){return''}}
+const toolAsin=t=>{for(const l of(t.links||[])){const a=asinOf(l.url);if(a)return a}return''};
+const dpUrl=a=>affUrl('https://www.amazon.com/dp/'+a);
+const STORE_CATS=['Floor marking','Labels & signage','Foam & shadow boards','Storage & organization','Shine (cleaning)','Visual management','Safety','Books & training','Other'];
+let STORE={items:[],dels:{},updated:0},storeLoaded=false;
+const okAsin=a=>/^[A-Z0-9]{10}$/.test(a||'');
+function cleanItem(r){if(!r||!okId(r.id)||!okAsin(r.asin))return null;return{id:r.id,asin:r.asin,title:String(r.title||'').slice(0,200)||'Amazon product',note:String(r.note||'').slice(0,600),cat:String(r.cat||'Other').slice(0,60),added:+r.added||0,updated:+r.updated||0}}
+function mergeStore(r){const items=new Map(STORE.items.map(i=>[i.id,i])),dels=Object.assign({},STORE.dels);
+  for(const[id,t]of Object.entries(r&&r.dels||{}))if(okId(id)&&+t>(+dels[id]||0))dels[id]=+t;
+  for(const ri of(r&&Array.isArray(r.items)?r.items:[])){const c=cleanItem(ri);if(!c)continue;const l=items.get(c.id);if(!l||c.updated>l.updated)items.set(c.id,c)}
+  for(const[id,t]of Object.entries(dels)){const l=items.get(id);if(l&&l.updated<=t)items.delete(id)}
+  STORE={items:[...items.values()],dels,updated:Math.max(+STORE.updated||0,+(r&&r.updated)||0)}}
+async function loadStore(){let r=null;
+  try{if(gh.token){try{r=await(await ghRaw('library/store.json')).json()}catch(e){if(e.status===404)r={items:[],dels:{}};else throw e}}
+    else{const x=await fetch('library/store.json?t='+Date.now(),{cache:'no-store'});r=x.status===404?{items:[],dels:{}}:x.ok?await x.json():null}}catch(e){r=null}
+  if(!r)return false;if(gh.token){STORE=LS.get('store',STORE);mergeStore(r);LS.set('store',STORE)}else{STORE={items:[],dels:{},updated:0};mergeStore(r)}
+  storeLoaded=true;renderStore();return true}
+const storeJson=()=>JSON.stringify({app:'shadow-board',kind:'store',version:1,updated:Math.max(0,...STORE.items.map(i=>i.updated),...Object.values(STORE.dels)),items:STORE.items,dels:STORE.dels},null,1);
+// cart (kept on this device)
+const cart=()=>LS.get('cart',{}),cartCount=c=>Object.values(c).reduce((a,v)=>a+(+v.q||0),0);
+function cartSet(asin,title,q){const c=cart();q=Math.max(0,Math.min(99,q|0));if(q)c[asin]={q,title:String(title||'').slice(0,120)};else delete c[asin];LS.set('cart',c);cartUi();return c}
+function cartUi(){const c=cart(),n=Object.keys(c).length,t=cartCount(c);$('#cartN').textContent=n?`${plural(n,'item')}${t>n?` (${t} total)`:''} in your list`:'';
+  $('#cartBar').hidden=!n||$('#viewStore').style.display==='none';
+  document.querySelectorAll('[data-qa]').forEach(el=>{const q=(c[el.dataset.qa]||{}).q||0;el.querySelector('span').textContent=q;el.classList.toggle('on',q>0)})}
+function cartUrl(){const c=cart(),tag=CFG.amazonTag||AMZ_TAG,p=new URLSearchParams({AssociateTag:tag,tag});Object.entries(c).slice(0,50).forEach(([a,v],i)=>{p.set('ASIN.'+(i+1),a);p.set('Quantity.'+(i+1),String(v.q))});return'https://www.amazon.com/gp/aws/cart/add.html?'+p.toString()}
+$('#cartGo').onclick=()=>{const n=Object.keys(cart()).length;if(!n)return;window.open(cartUrl(),'_blank','noopener');$('#cartMsg').textContent=`Opened Amazon with ${plural(n,'item')}. Confirm on Amazon to add them to your cart, then check out there.`};
+$('#cartClear').onclick=()=>{LS.set('cart',{});cartUi();$('#cartMsg').textContent=''};
+// rendering
+const qtyHtml=(a,title)=>`<span class="qty" data-qa="${a}" data-qt="${esc(title)}"><button data-q="-1" aria-label="Fewer">−</button><span>0</span><button data-q="1" aria-label="More">+</button></span>`;
+function itemHtml(i){return`<div class="sitem"><div class="sthumb" aria-hidden="true">${esc(i.cat.split(/[ &(]/)[0])}</div><div><h3>${esc(i.title)}</h3>${i.note?`<p>${esc(i.note)}</p>`:''}
+  <div class="sact"><a href="${esc(dpUrl(i.asin))}" target="_blank" rel="sponsored noopener">View on Amazon</a>${qtyHtml(i.asin,i.title)}</div>
+  ${isOwner()?`<div class="sown"><button data-sedit="${esc(i.id)}">Edit</button></div>`:''}</div></div>`}
+function toolItemHtml(t){const a=toolAsin(t),title=[t.brand,t.model].filter(Boolean).join(' ')||t.name;return`<div class="sitem"><div class="sthumb" aria-hidden="true">${shapeSvg(t)}</div><div><h3>${esc(t.name)}</h3><p>${esc([t.brand,t.model].filter(Boolean).join(' · ')||joinPath(splitPath(t.category)))}${t.len?' · '+dimTxt(t):''}</p>
+  <div class="sact"><a href="${esc(dpUrl(a))}" target="_blank" rel="sponsored noopener">View on Amazon</a>${qtyHtml(a,title)}<button data-sopen="${esc(t.id)}" style="min-height:36px;font-size:13px">Outline</button></div></div></div>`}
+function renderStore(){const own=isOwner();$('#stOwner').hidden=!own;
+  const byCat=new Map();STORE.items.slice().sort((a,b)=>a.title.localeCompare(b.title)).forEach(i=>{const k=i.cat||'Other';if(!byCat.has(k))byCat.set(k,[]);byCat.get(k).push(i)});
+  const cats=[...byCat.keys()].sort((a,b)=>(STORE_CATS.indexOf(a)+1||99)-(STORE_CATS.indexOf(b)+1||99)||a.localeCompare(b));
+  const libT=tools.filter(toolAsin).sort(byName);
+  $('#spCats').innerHTML=[...new Set([...STORE_CATS,...cats])].map(c=>`<option value="${esc(c)}">`).join('');
+  $('#stList').innerHTML=`<div class="shead"><h2>Lean &amp; 5S picks</h2><small>${plural(STORE.items.length,'product')}</small></div>`+
+    (STORE.items.length?cats.map(c=>`<p class="scat">${esc(c)}</p><div class="sgrid">${byCat.get(c).map(itemHtml).join('')}</div>`).join(''):`<div class="soon"><h3>${own?'Your picks go here':'Coming soon'}</h3><p>${own?'Tap "Add a product", or share an Amazon product to Shadow5S from your phone.':'Floor tape, labels, foam and the other supplies BABIN.SPACE uses for 5S, all in one list.'}</p></div>`)+
+    `<div class="shead"><h2>From the tool library</h2><small>${plural(libT.length,'tool')} on Amazon</small></div>`+
+    (libT.length?`<div class="sgrid">${libT.map(toolItemHtml).join('')}</div>`:'<div class="soon"><p>Tools in the library with an Amazon link show up here.</p></div>')+
+    `<div class="shead"><h2>Shop projects</h2><small>coming soon</small></div><div class="soon"><h3>Coming soon</h3><p>Real 5S projects from the shop floor: the before and after, the board layout, and every tool and supply used, ready to add to your cart.</p></div><div style="height:90px"></div>`;
+  cartUi()}
+$('#stList').onclick=e=>{const q=e.target.closest('[data-q]');if(q){const box=q.closest('[data-qa]'),c=cart(),cur=(c[box.dataset.qa]||{}).q||0;cartSet(box.dataset.qa,box.dataset.qt,cur+(+q.dataset.q));$('#cartMsg').textContent='';return}
+  const ed=e.target.closest('[data-sedit]');if(ed){openProduct(STORE.items.find(i=>i.id===ed.dataset.sedit));return}
+  const op=e.target.closest('[data-sopen]');if(op)openDetail(op.dataset.sopen)};
+// owner: add or edit a product
+let spItem=null,spAsinVal='';
+function spParse(){const v=$('#spUrl').value.trim(),a=asinOf(v)||(/^[A-Z0-9]{10}$/i.test(v)?v.toUpperCase():'');spAsinVal=a;
+  $('#spAsin').textContent=a?`Amazon product ${a} ✓`:SHORT_RE.test(v)?'Short Amazon link: tap Save and the app will look up the full product.':v?'Paste an Amazon product link (amazon.com/…/dp/…).':''}
+$('#spUrl').addEventListener('input',spParse);
+function openProduct(item,pre={}){spItem=item||null;$('#spTitleH').textContent=item?'Edit product':'Add a product';$('#spDel').hidden=!item;$('#spMsg').textContent='';
+  $('#spUrl').value=item?'https://www.amazon.com/dp/'+item.asin:pre.url||'';$('#spTitle').value=item?item.title:pre.title||'';$('#spNote').value=item?item.note:'';$('#spCat').value=item?item.cat:LS.get('spCat','');
+  spParse();renderStore();$('#spSheet').classList.add('on');setTimeout(()=>$(item||!pre.url?'#spUrl':'#spNote').focus(),60)}
+$('#stAdd').onclick=()=>openProduct(null);$('#spCancel').onclick=()=>$('#spSheet').classList.remove('on');
+$('#spSave').onclick=async()=>{let a=spAsinVal;const v=$('#spUrl').value.trim();
+  if(!a&&SHORT_RE.test(v)){$('#spMsg').textContent='Looking up the product…';
+    try{if(!inKey())throw new Error('Short links need the inbox set up (Library owner settings). For now, open the link and copy the full amazon.com address.');const j=await inboxCall({action:'resolve_link',key:inKey(),url:v});a=j.asin;$('#spUrl').value=j.url;spParse()}
+    catch(e){$('#spMsg').textContent=e.message;return}}
+  if(!okAsin(a)){$('#spMsg').textContent='That doesn\'t look like an Amazon product link.';return}
+  const title=$('#spTitle').value.trim();if(!title){$('#spMsg').textContent='Give it a name shoppers will recognize.';$('#spTitle').focus();return}
+  const now=Date.now(),cat=$('#spCat').value.trim()||'Other';LS.set('spCat',cat);
+  const it={id:spItem?spItem.id:'s'+now.toString(36)+Math.random().toString(36).slice(2,6),asin:a,title,note:$('#spNote').value.trim(),cat,added:spItem?spItem.added:now,updated:now};
+  STORE.items=STORE.items.filter(i=>i.id!==it.id).concat(it);LS.set('store',STORE);renderStore();markDirty();
+  $('#spSheet').classList.remove('on');$('#stMsg').textContent=`Saved "${title}".`+(gh.token?' It goes live for everyone after the next sync.':' Add your GitHub token in Library owner settings to publish it.')};
+$('#spDel').onclick=()=>{if(!spItem)return;STORE.items=STORE.items.filter(i=>i.id!==spItem.id);STORE.dels[spItem.id]=Date.now();LS.set('store',STORE);renderStore();markDirty();$('#spSheet').classList.remove('on');$('#stMsg').textContent=`Removed "${spItem.title}".`};
+// library hooks: add Amazon tools to the cart list
+$('#selCart').onclick=()=>{const sel=tools.filter(t=>selSet.has(t.id)&&toolAsin(t));for(const t of sel){const a=toolAsin(t),c=cart();cartSet(a,[t.brand,t.model].filter(Boolean).join(' ')||t.name,((c[a]||{}).q||0)+1)}
+  $('#selMsg').textContent=`Added ${plural(sel.length,'tool')} to your Amazon cart list.`;show('store')};
+// shared from the Amazon app (Android share sheet → Shadow5S)
+function handleShareTarget(){const q=new URLSearchParams(location.search);if(!q.has('share_url')&&!q.has('share_text')&&!q.has('share_title'))return;
+  const text=[q.get('share_title'),q.get('share_text'),q.get('share_url')].filter(Boolean).join(' '),m=text.match(/https?:\/\/[^\s]+/),url=q.get('share_url')||(m?m[0]:'');
+  let title=(q.get('share_title')||q.get('share_text')||'').replace(/https?:\/\/[^\s]+/g,'').replace(/^(check out this|i found this|look at this)[^:]*:?\s*/i,'').replace(/\s*(on|at)\s+amazon(\.com)?\s*$/i,'').replace(/^["“]|["”]$/g,'').trim();
+  history.replaceState(null,'',location.pathname+'#store');show('store');
+  if(isOwner())openProduct(null,{url,title});else $('#stMsg').textContent='Thanks! Adding products to the Lean Store is for the store owner. You can still add anything here to your Amazon cart list.'}
 $('#inClear').onclick=()=>{try{localStorage.removeItem('sb_inKey')}catch(e){}ownerUi();$('#inMsgK').textContent='Inbox key removed from this device.'};
 
 
@@ -1133,7 +1251,7 @@ function autoTick(){const v=$('#camVid');if(!autoMode||camTick||!v.videoWidth)re
 $('#camAuto').checked=LS.get('camAuto',true);$('#camAuto').onchange=e=>{LS.set('camAuto',e.target.checked);if(!e.target.checked)$('#camMsg').textContent=''};
 
 /* ---------- multi-select export ---------- */
-function updateSel(){const n=selSet.size;$('#selCount').textContent=plural(n,'tool')+' selected';$('#selGo').disabled=!n;$('#selGo').textContent=n?`Export ${n} selected`:'Export';
+function updateSel(){const n=selSet.size;$('#selCount').textContent=plural(n,'tool')+' selected';$('#selGo').disabled=!n;$('#selGo').textContent=n?`Export ${n} selected`:'Export';{const na=tools.filter(t=>selSet.has(t.id)&&toolAsin(t)).length;$('#selCart').hidden=!na;$('#selCart').textContent=`Add ${na} to Amazon cart`}
     document.querySelectorAll('#grid details[data-p]').forEach(d=>{const bs=[...d.querySelectorAll('[data-sel]')],cb=d.querySelector(':scope>summary [data-fsel]');if(!cb)return;
     const on=bs.filter(b=>b.checked).length;cb.checked=!!bs.length&&on===bs.length;cb.indeterminate=on>0&&on<bs.length});
   document.querySelectorAll('#grid [data-sel]').forEach(b=>b.closest('.trow,.card').classList.toggle('on',b.checked))}
@@ -1320,7 +1438,7 @@ $('#wClose').onclick=closeWelcome;$('#wStart').onclick=closeWelcome;$('#welcome'
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#welcome').classList.contains('on'))closeWelcome()},true);
 $('#btnDemo').onclick=openWelcome;
 (async()=>{try{const r=await fetch('welcome.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&typeof j==='object'&&INBOX_RE.test(j.inboxUrl||''))CFG.inboxUrl=j.inboxUrl;if(j&&/^[a-z0-9-]{3,40}-2\d$/.test(j.amazonTag||''))CFG.amazonTag=j.amazonTag;if(j&&typeof j==='object'&&ytId(j.videoUrl))welcome=Object.assign({},WELCOME_DEFAULT,j)}}catch(e){}ownerUi();loadInbox(false).then(()=>{if(location.hash==='#inbox'&&$('#btnInbox').hidden===false)$('#btnInbox').click()});refreshShareStatus();
-  if(LS.get('welcomeSeen','')!==ytId(welcome.videoUrl))openWelcome()})();
+  if(LS.get('welcomeSeen','')!==ytId(welcome.videoUrl)&&!/[?&]share_(url|text|title)=/.test(location.search)&&!$('#spSheet').classList.contains('on')&&location.hash!=='#store')openWelcome()})();
 
 /* ---------- install help ---------- */
 let deferredInstall=null;
@@ -1350,10 +1468,11 @@ $('#shClose').onclick=()=>$('#share').classList.remove('on');$('#share').onclick
 document.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openShare()}));
 
 /* ---------- tabs ---------- */
-function show(v){const lib=v==='library';$('#viewTrace').style.display=lib?'none':'grid';$('#viewLib').style.display=lib?'grid':'none';
-  $('#tabTrace').setAttribute('aria-pressed',!lib);$('#tabLib').setAttribute('aria-pressed',lib);if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);if(!lib)draw()}
-$('#tabTrace').onclick=()=>show('trace');$('#tabLib').onclick=()=>show('library');
-const hashView=()=>['#library','#inbox'].includes(location.hash)?'library':'trace';addEventListener('hashchange',()=>show(hashView()));show(hashView());
+function show(v){const V={trace:'#viewTrace',library:'#viewLib',store:'#viewStore'};if(!V[v])v='trace';for(const k in V)$(V[k]).style.display=k===v?'grid':'none';
+  $('#tabTrace').setAttribute('aria-pressed',v==='trace');$('#tabLib').setAttribute('aria-pressed',v==='library');$('#tabStore').setAttribute('aria-pressed',v==='store');
+  if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);if(v==='trace')draw();if(v==='store')renderStore();cartUi()}
+$('#tabTrace').onclick=()=>show('trace');$('#tabLib').onclick=()=>show('library');$('#tabStore').onclick=()=>show('store');
+const hashView=()=>['#library','#inbox'].includes(location.hash)?'library':location.hash==='#store'?'store':'trace';addEventListener('hashchange',()=>show(hashView()));show(hashView());handleShareTarget();loadStore();
 setView('outline');renderLib();
 }
 </script>

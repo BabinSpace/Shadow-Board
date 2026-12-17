@@ -46,6 +46,7 @@ function doPost(e) {
     if (b.action === 'list') return out_(list_());
     if (b.action === 'get') return out_(get_(b.id));
     if (b.action === 'resolve') return out_(resolve_(b));
+    if (b.action === 'resolve_link') return out_(resolveLink_(b.url));
     return out_({ ok: false, error: 'unknown action' });
   } catch (err) {
     return out_({ ok: false, error: String(err && err.message || err) });
@@ -118,6 +119,21 @@ function resolve_(b) {
   PropertiesService.getScriptProperties().setProperties(st);
   f.moveTo(sub_('done'));
   return { ok: true };
+}
+
+/* Expand a short Amazon link (a.co, amzn.to) to its product page, for the Lean Store. */
+function resolveLink_(u) {
+  let url = String(u || '').trim();
+  for (let i = 0; i < 6; i++) {
+    if (!/^https:\/\/((www|smile)\.)?(a\.co|amzn\.to|amzn\.eu|amzn\.com|amazon\.com)\//i.test(url)) return { ok: false, error: 'That is not an Amazon link.' };
+    const m = url.match(/\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Z0-9]{10})(?:[\/?#]|$)/i);
+    if (m) { const a = m[1].toUpperCase(); return { ok: true, asin: a, url: 'https://www.amazon.com/dp/' + a }; }
+    const r = UrlFetchApp.fetch(url, { followRedirects: false, muteHttpExceptions: true });
+    const h = r.getHeaders(), loc = h.Location || h.location;
+    if (!loc) break;
+    url = /^https?:/i.test(loc) ? loc.replace(/^http:/i, 'https:') : 'https://www.amazon.com' + loc;
+  }
+  return { ok: false, error: 'Could not find the product in that link. Open it and copy the full amazon.com address instead.' };
 }
 
 /* ---------- helpers ---------- */

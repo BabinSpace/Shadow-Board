@@ -132,3 +132,7 @@ so installed copies pick up the new version.
 - Shoot straight down from a bit higher and zoom in, to reduce lens distortion.
 - Soft, even light. Hard shadows get traced as part of the tool.
 - Check a known dimension with a ruler, and do a test cut before cutting a full board.
+
+## Shadow5S Lean Store
+
+The **Store** tab lists lean and 5S supplies picked by BABIN.SPACE plus every library tool that has an Amazon link. Shoppers set quantities and send everything to their Amazon cart in one tap (Amazon's Add to Cart form, with the BABIN.SPACE associate tag). The owner adds products by sharing them from the Amazon app to Shadow5S on Android, or with **Add a product**. Picks are saved in `library/store.json`. As an Amazon Associate, BABIN.SPACE earns from qualifying purchases.

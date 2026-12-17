@@ -15,7 +15,8 @@ Free, no server to run, and nothing to maintain.
 2. Delete the sample code, paste in everything from [`Code.gs`](Code.gs), and click
    **Save** (name the project "Shadow5S inbox").
 3. In the function menu at the top choose **setup** and click **Run**. Google asks for
-   permission (Drive, sending email as you); click **Review permissions**, pick your
+   permission (Drive, sending email as you, and fetching web pages so short
+   Amazon links like a.co/d/… can be expanded for the Lean Store); click **Review permissions**, pick your
    account, then **Advanced → Go to Shadow5S inbox → Allow**. This is your own script,
    which is why Google shows the "unverified" warning.
 4. Open **Execution log**. It shows your **owner key**. Keep it private: it is what lets
@@ -33,6 +34,11 @@ Free, no server to run, and nothing to maintain.
 
 Paste the new code, **Save**, then **Deploy → Manage deployments → Edit (pencil) →
 Version: New version → Deploy**. The URL stays the same.
+
+## Lean Store links
+
+The same script expands short Amazon links (a.co, amzn.to) when the store owner shares
+a product from the Amazon app to Shadow5S. Only devices with the owner key can use it.
 
 ## Limits
 
