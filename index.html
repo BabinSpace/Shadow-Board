@@ -210,11 +210,12 @@ details[open]>summary .fold{transform:rotate(90deg)}
   <div class="libtop">
     <input id="q" type="search" placeholder="Search name, brand, part no., board, specs" aria-label="Search tools">
   </div>
-  <div class="libtop libact">
-    <button id="btnSubmit" class="pri">Submit my tools</button>
-    <label class="btn">Review a submission<input type="file" accept=".txt,.json,text/plain,application/json" id="fReview"></label>
+  <div class="libtop libact" id="ownerRow" hidden>
+    <button id="btnInbox">Inbox</button>
+    <label class="btn">Review a file<input type="file" accept=".txt,.json,text/plain,application/json" id="fReview"></label>
   </div>
   <div class="libtop libact">
+    <button id="btnSubmit" class="pri">Share my tools</button>
     <button id="xZip">Export cut files (ZIP)</button>
     <button id="xAll">Back up library</button>
     <label class="btn">Import backup<input type="file" accept=".json,application/json" id="fImport"></label>
@@ -228,13 +229,17 @@ details[open]>summary .fold{transform:rotate(90deg)}
   <div class="chips" id="chips"></div>
   <p class="note" id="libStatus"></p>
   <div class="grid" id="grid"></div>
-  <details class="panel" id="ghBox" open><summary><h2>GitHub sync</h2></summary>
+  <details class="panel" id="ghBox"><summary><h2>Library owner settings</h2></summary>
     <p class="note" id="syncStatus">Everyone who opens this app loads the shared library from GitHub automatically.</p>
     <div class="row"><button id="ghSync" class="pri">Sync now</button></div>
     <p class="note">To save your changes into the repo, this device needs a GitHub token that can write to it. Create one at github.com → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token. Under Repository access choose <b>Only select repositories</b> and pick your Shadow5S repo. Under Permissions set <b>Contents</b> to <b>Read and write</b>. The token stays on this device only. The repo is public, so anything synced (photos, links, notes) is public too.</p>
     <div class="row"><div><label for="ghRepo">Repository</label><input id="ghRepo" autocomplete="off" spellcheck="false" autocapitalize="off"></div><div><label for="ghBranch">Branch</label><input id="ghBranch" autocomplete="off" spellcheck="false" autocapitalize="off"></div></div>
     <div><label for="ghToken">GitHub token</label><input id="ghToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..."></div>
     <div class="row"><button id="ghSave">Save token</button><button id="ghClear">Remove token</button></div><p class="msg" id="ghMsg"></p>
+    <h3 style="margin:8px 0 0">Submissions inbox</h3>
+    <p class="note">When people share tools, they land in your inbox on Google Drive and you get an email. Paste the owner key from your Apps Script setup so this device can open the inbox.</p>
+    <div><label for="inKey">Inbox key</label><input id="inKey" type="password" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore></div>
+    <div class="row"><button id="inSave">Save inbox key</button><button id="inClear">Remove key</button></div><p class="msg" id="inMsgK"></p>
   </details>
   <details class="panel" id="setBox"><summary><h2>Web lookup settings</h2></summary>
     <p class="note">"Look up online" asks Claude to search the web and read a tool's product pages, then fills in its details. It uses your own Claude API key from console.anthropic.com. The key stays on this device only, and each lookup is billed to your API account, usually a few cents. Links you paste are always read for part numbers and brand for free, with or without a key.</p>
@@ -266,7 +271,7 @@ details[open]>summary .fold{transform:rotate(90deg)}
 .dims{font:700 28px/1 "Inter Tight",sans-serif}
 .dims small{font-size:15px;color:var(--mute)}
 textarea.code{font:13px/1.4 ui-monospace,monospace;min-height:160px}
-#camSheet{z-index:35}#expSheet{z-index:40}#xMain[hidden],#xPdf[hidden]{display:none!important}.pdfchk{display:flex;flex-wrap:wrap;gap:8px 18px}.pdfchk label{display:inline-flex;gap:8px;align-items:center;color:var(--ink);font-size:15px}.pdfchk input{width:20px;height:20px;accent-color:var(--red)}.pdfsum{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:10px 12px;font-weight:600;font-size:15px}#camVid{width:100%;max-height:58vh;background:#000;border-radius:10px;display:block;object-fit:contain}
+#camSheet{z-index:35}#revSheet{z-index:30}.inrow{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:12px}.inrow small{color:var(--mute)}.shst{font-size:14px;margin:0}.shst.ok{color:#1f8a4c;font-weight:600}#expSheet{z-index:40}#xMain[hidden],#xPdf[hidden]{display:none!important}.pdfchk{display:flex;flex-wrap:wrap;gap:8px 18px}.pdfchk label{display:inline-flex;gap:8px;align-items:center;color:var(--ink);font-size:15px}.pdfchk input{width:20px;height:20px;accent-color:var(--red)}.pdfsum{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:10px 12px;font-weight:600;font-size:15px}#camVid{width:100%;max-height:58vh;background:#000;border-radius:10px;display:block;object-fit:contain}
 .camwrap{position:relative}#camOv{position:absolute;left:0;top:0;pointer-events:none}#camCount{position:absolute;inset:0;display:grid;place-items:center;font:700 min(30vw,180px)/1 "Inter Tight",sans-serif;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6);pointer-events:none}
 .demo{flex:none;background:transparent;color:#fff;border-color:#444;display:inline-flex;align-items:center;gap:8px;min-height:40px}
 .play{width:0;height:0;border-left:9px solid var(--red);border-top:6px solid transparent;border-bottom:6px solid transparent}
@@ -345,11 +350,16 @@ details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[o
   </div>
 </div></div>
 <div class="sheet" id="subSheet" role="dialog" aria-modal="true" aria-labelledby="subTitle"><div class="in">
-  <div class="dhead"><h2 id="subTitle">Submit tools to the library</h2><button id="subClose">Close</button></div>
-  <p class="note">Pick the tools you traced, then send the file to the library owner by text, email or Teams. They review it and approve what goes into the shared library.</p>
-  <div><label for="subName">Your name</label><input id="subName" autocomplete="name"></div>
+  <div class="dhead"><h2 id="subTitle">Share with the community library</h2><button id="subClose">Close</button></div>
+  <p class="note">Your outlines save everyone else the tracing. The library owner checks each tool before it's added, and you'll see "Approved ✓" on it once it is.</p>
+  <div><label for="subName">Your name or shop (shown as "Submitted by")</label><input id="subName" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" placeholder="e.g. Josh M, Line 3 Maintenance"></div>
   <div id="subList" class="rlist"></div>
   <div class="row"><button id="subGo" class="pri">Send</button></div><p class="msg" id="subMsg"></p>
+  <div class="row" id="subFileRow" hidden><button id="subFile">Save as a file instead</button></div>
+</div></div>
+<div class="sheet" id="inSheet" role="dialog" aria-modal="true" aria-labelledby="inTitle"><div class="in">
+  <div class="dhead"><h2 id="inTitle">Inbox</h2><button id="inClose">Close</button></div>
+  <p class="msg" id="inMsg2"></p><div id="inList" class="rlist"></div>
 </div></div>
 <div class="sheet" id="revSheet" role="dialog" aria-modal="true" aria-labelledby="revTitle"><div class="in">
   <div class="dhead"><h2 id="revTitle">Review submission</h2><button id="revClose">Close</button></div>
@@ -652,7 +662,7 @@ $('#btnSave').onclick=async()=>{if(!S.pts){$('#saveMsg').textContent='Trace a to
     pts:ser(S.pts),len:+S.len.toFixed(2),wid:+S.wid.toFixed(2),depth:Math.max(0,+$('#fDepth').value||0),clearance:S.clr,notches:S.notches.length,paper:isRef()&&S.refDims?`${S.paper} ${S.refDims[0].toFixed(1)}x${S.refDims[1].toFixed(1)} mm`:S.paper,thumb:k?k.toDataURL('image/jpeg',.72):'',
     photos:S.photoCanvas?[{id:pid(),role:'Trace sheet',src:canvasJpeg(S.photoCanvas,1400,.8),added:now}]:[],links:[],created:now,updated:now};
   $('#btnSave').disabled=true;try{rec.id=newId();await store.put(rec);await reload();markDirty();
-    $('#saveMsg').textContent='Saved "'+name+'" to the library.';show('library');openDetail(rec.id,'Saved. Add product photos, links and details here.')}
+    $('#saveMsg').textContent='Saved "'+name+'" to the library.';show('library');openDetail(rec.id,'Saved. Add product photos, links and details here, or share it with the community library below.')}
   catch(e){$('#saveMsg').textContent=e&&e.name==='QuotaExceededError'?'This device is out of storage for the library.':'Not saved: '+((e&&e.message)||'try again.')}
   $('#btnSave').disabled=false};
 (async()=>{try{await store.open()}catch(e){$('#libStatus').textContent='This browser is keeping the library in basic storage; back it up often.'}
@@ -754,6 +764,7 @@ function openDetail(id,note){const t=tools.find(x=>x.id===id);if(!t)return;W=JSO
   <div><label for="d_desc">Description</label><textarea id="d_desc" data-k="desc" rows="3"></textarea></div>
   <div><label for="d_specs">Specs and part numbers (one per line)</label><textarea id="d_specs" data-k="specs" rows="4" placeholder="Length: 10 in&#10;Drive: 3/8 in&#10;Grainger: 55WR56"></textarea></div>
   <p class="note" id="dSaved">Changes save automatically.</p>
+  ${!W.fromRepo||shareState(W)==='approved'?`<h3>Community library</h3><p class="shst${shareState(W)==='approved'?' ok':''}">${esc(SHARE_TXT[shareState(W)])}</p>${W.fromRepo?'':`<div class="row"><button id="dShare">${shareState(W)==='pending'?'Share again':'Share to the community library'}</button></div>`}`:''}
   <h3>Export</h3><div class="row"><button id="dExport" class="pri">Export…</button></div><p class="note">Laser, CNC router, vinyl cutter, print-and-cut PDF or catalog.</p>
   <div class="row"><button id="dDel" style="color:var(--redink)">Delete tool</button></div>`;
   fillFields();renderPhotos();renderLinks();
@@ -768,6 +779,7 @@ function openDetail(id,note){const t=tools.find(x=>x.id===id);if(!t)return;W=JSO
   $('#dAddUrl').onclick=addLink;$('#dUrl').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addLink()}});
   $('#dLook').onclick=lookup;
   const rec=()=>Object.assign({},W,{len:+W.len,wid:+W.wid});
+  if($('#dShare'))$('#dShare').onclick=()=>openContribute(W.id);
   $('#dExport').onclick=()=>openExport([rec()],{onDepth:v=>{W.depth=v;$('#d_depth').value=v||'';$('#dSaved').textContent='Saving…';persist()}});
   let arm=false;$('#dDel').onclick=async()=>{if(!arm){arm=true;$('#dDel').textContent='Tap again to delete for good';return}
     try{await saving;tomb(W.id);await store.del(W.id);await reload();markDirty();close()}catch(e){$('#dMsg').textContent='Not deleted: '+(e&&e.message||'try again.')}}}
@@ -972,50 +984,95 @@ $('#ghRepo').value=gh.repo;$('#ghBranch').value=gh.branch;$('#ghToken').value=gh
 $('#ghSave').onclick=()=>{const rp=$('#ghRepo').value.trim(),t=$('#ghToken').value.trim();
   if(!/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(rp)){$('#ghMsg').textContent='Repository should look like owner/name, e.g. BabinSpace/Shadow-Board.';return}
   LS.set('ghRepo',rp);LS.set('ghBranch',$('#ghBranch').value.trim()||'main');if(t&&!/^•+$/.test(t))LS.set('ghToken',t);$('#ghToken').value=gh.token?'••••••••':'';
-  $('#ghMsg').textContent=gh.token?'Saved on this device. Syncing now…':'Saved. Add a token to sync.';if(gh.token)pushLibrary(true)};
-$('#ghClear').onclick=()=>{try{localStorage.removeItem('sb_ghToken')}catch(e){}$('#ghToken').value='';$('#ghMsg').textContent='Token removed from this device. Your library stays in the repo.'};
+  $('#ghMsg').textContent=gh.token?'Saved on this device. Syncing now…':'Saved. Add a token to sync.';ownerUi();if(gh.token)pushLibrary(true)};
+$('#ghClear').onclick=()=>{try{localStorage.removeItem('sb_ghToken')}catch(e){}$('#ghToken').value='';$('#ghMsg').textContent='Token removed from this device. Your library stays in the repo.';ownerUi()};
 $('#ghSync').onclick=async()=>{await pullLibrary(true);if(gh.token)await pushLibrary(true)};
 
 /* ---------- submissions ---------- */
-function subCard(t,i,mode){const ph=(t.photos||[]).filter(p=>p&&JPEG.test(p.src||'')).slice(0,4),nl=(t.links||[]).length,specs=String(t.specs||'').split('\n').filter(s=>s.trim()).length;
+function subCard(t,i,mode,pre){const ph=(t.photos||[]).filter(p=>p&&JPEG.test(p.src||'')).slice(0,4),nl=(t.links||[]).length,specs=String(t.specs||'').split('\n').filter(s=>s.trim()).length;
   return`<div class="rcard" data-i="${i}"><div class="foam">${shapeSvg(t)}</div>
   <div class="rmeta"><h3>${esc(t.name)}</h3><p>${esc([t.brand,t.model,t.category].filter(Boolean).join(' · '))}</p><p>${dimTxt(t)} · ${plural(ph.length,'photo')} · ${plural(nl,'link')}${specs?' · '+plural(specs,'spec line'):''}</p>
   ${t.desc?`<p>${esc(t.desc)}</p>`:''}${ph.length?`<div class="rph">${ph.map(p=>`<img src="${p.src}" alt="${esc(p.role)}">`).join('')}</div>`:''}
-  ${mode==='review'?`<p class="rnote">${esc(t._note||'')}</p><div class="row"><button class="pri" data-ok="${i}">Approve</button><button data-no="${i}">Reject</button></div>`:`<label class="chk"><input type="checkbox" data-pick="${i}" ${t.submittedAt?'':'checked'}> Include${t.submittedAt?' (sent '+new Date(t.submittedAt).toLocaleDateString()+')':''}</label>`}</div></div>`}
+  ${mode==='review'?`<p class="rnote">${esc(t._note||'')}</p><div class="row"><button class="pri" data-ok="${i}">Approve</button><button data-no="${i}">Reject</button></div>`:`<label class="chk"><input type="checkbox" data-pick="${i}" ${pre?'checked':''}> Include</label><p class="shst${shareState(t)==='approved'?' ok':''}">${esc(SHARE_TXT[shareState(t)])}</p>`}</div></div>`}
+/* ---------- community library: share (contributors) and inbox (owner) ---------- */
+const CFG={inboxUrl:''};const INBOX_RE=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,}\/exec$/;
+const inKey=()=>LS.get('inKey','');const isOwner=()=>!!(gh.token||inKey());
+async function inboxCall(body){if(!INBOX_RE.test(CFG.inboxUrl))throw new Error('no_inbox');
+  const r=await fetch(CFG.inboxUrl,{method:'POST',body:JSON.stringify(body),headers:{'Content-Type':'text/plain;charset=utf-8'},redirect:'follow',cache:'no-store'});
+  let j=null;try{j=await r.json()}catch(e){throw new Error('The inbox did not answer. Try again in a minute.')}if(!j||!j.ok)throw new Error(j&&j.error==='not_allowed'?'The inbox key on this device is not right.':(j&&j.error)||'The inbox refused it.');return j}
+const sentMap=()=>LS.get('sent',{}),sentSt=()=>LS.get('sentSt',{});
+function shareState(t){const s=sentMap()[t.id]||+t.submittedAt||0,st=sentSt()[t.id];
+  if(t.fromRepo)return s||st==='approved'?'approved':'';if(!s)return'';if(st==='approved')return'approved';if(st==='rejected')return'rejected';if((+t.updated||0)>s+1000)return'edited';return'pending'}
+const SHARE_TXT={'':'Not shared yet.',pending:'Sent. Waiting for the library owner to review it.',approved:'Approved ✓ It\'s in the shared library.',rejected:'Not added to the shared library. You can edit it and share it again.',edited:'You changed it after sharing. Share again to send the update.'};
+async function refreshShareStatus(){const ids=Object.keys(sentMap()).filter(id=>!['approved','rejected'].includes(sentSt()[id]));if(!ids.length||!INBOX_RE.test(CFG.inboxUrl))return;
+  try{const j=await inboxCall({action:'status',ids});const st=Object.assign(sentSt(),j.status||{});LS.set('sentSt',st);renderLib()}catch(e){}}
+// contributor: pick tools and send
 let mine=[];
-$('#btnSubmit').onclick=()=>{mine=tools.filter(t=>!t.fromRepo).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
-  $('#subName').value=LS.get('subName','');$('#subList').innerHTML=mine.length?mine.map((t,i)=>subCard(t,i,'pick')).join(''):'<p class="note">You have no tools of your own yet. Trace a tool and save it, then come back here to send it in.</p>';
-  $('#subGo').disabled=!mine.length;$('#subMsg').textContent='';$('#subSheet').classList.add('on')};
+function openContribute(onlyId){mine=tools.filter(t=>!t.fromRepo).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+  $('#subName').value=LS.get('subName','');$('#subFileRow').hidden=!!INBOX_RE.test(CFG.inboxUrl);
+  $('#subList').innerHTML=mine.length?mine.map((t,i)=>subCard(t,i,'pick',onlyId?t.id===onlyId:['','rejected','edited'].includes(shareState(t)))).join(''):'<p class="note">You have no tools of your own yet. Trace a tool and save it, then share it from here or from the tool\'s details.</p>';
+  $('#subMsg').textContent='';subCount();$('#subSheet').classList.add('on');if(!$('#subName').value)setTimeout(()=>$('#subName').focus(),50)}
+function subCount(){const n=[...document.querySelectorAll('[data-pick]')].filter(c=>c.checked).length;$('#subGo').disabled=!n;$('#subGo').textContent=n?`Send ${plural(n,'tool')}`:'Pick tools to send'}
+$('#subList').addEventListener('change',e=>{if(e.target.closest('[data-pick]'))subCount()});
+$('#btnSubmit').onclick=()=>openContribute();
 $('#subClose').onclick=()=>$('#subSheet').classList.remove('on');
-$('#subGo').onclick=async()=>{const pick=[...document.querySelectorAll('[data-pick]')].filter(c=>c.checked).map(c=>mine[+c.dataset.pick]);
-  const who=$('#subName').value.trim();if(!who){$('#subMsg').textContent='Add your name so the reviewer knows who sent it.';$('#subName').focus();return}
-  if(!pick.length){$('#subMsg').textContent='Pick at least one tool.';return}LS.set('subName',who);
-  const data=JSON.stringify({app:'shadow-board',kind:'submission',version:2,from:who,submitted:new Date().toISOString(),tools:pick.map(({fromRepo,submittedAt,...t})=>t)});
-  const fname=`shadow_board_submission_${slug(who)}_${stamp()}.txt`,file=new File([data],fname,{type:'text/plain'});
-  let shared=false;try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Shadow5S tools from '+who,text:`${plural(pick.length,'tool')} for the shadow board library. Open the Shadow5S app, go to Library, tap Review a submission and pick this file.`});shared=true}}
+function subPick(){const pick=[...document.querySelectorAll('[data-pick]')].filter(c=>c.checked).map(c=>mine[+c.dataset.pick]);const who=$('#subName').value.trim();
+  if(!who){$('#subMsg').textContent='Add your name or shop so the library owner knows who sent it.';$('#subName').focus();return null}
+  if(!pick.length){$('#subMsg').textContent='Pick at least one tool.';return null}LS.set('subName',who);return{pick,who}}
+const subData=(pick,who)=>({app:'shadow-board',kind:'submission',version:2,from:who,submitted:new Date().toISOString(),tools:pick.map(({fromRepo,submittedAt,...t})=>t)});
+function markSent(pick){const s=sentMap(),st=sentSt(),now=Date.now();for(const t of pick){s[t.id]=now;st[t.id]='pending'}LS.set('sent',s);LS.set('sentSt',st)}
+async function sendAsFile(pick,who){const data=JSON.stringify(subData(pick,who)),fname=`shadow_board_submission_${slug(who)}_${stamp()}.txt`,file=new File([data],fname,{type:'text/plain'});
+  let shared=false;try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Shadow5S tools from '+who,text:`${plural(pick.length,'tool')} for the shadow board library. Open Shadow5S, go to Library, tap Review a file and pick this file.`});shared=true}}
   catch(e){if(e&&e.name==='AbortError'){$('#subMsg').textContent='Not sent.';return}}
-  if(!shared)saveFile(fname,file,'text/plain');
-  const now=Date.now();for(const t of pick)await store.put(Object.assign({},t,{submittedAt:now}));await reload();
-  $('#subMsg').textContent=shared?`Sent ${plural(pick.length,'tool')}. They'll show up in the library once approved.`:`Saved ${fname}. Send that file to the library owner by email, text or Teams.`};
-
-let pending=[],pendFrom='';
-$('#fReview').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let j;
-  try{j=JSON.parse(await f.text())}catch(err){$('#libStatus').textContent="That file isn't a Shadow5S submission.";return}
-  const list=Array.isArray(j)?j:(j&&j.tools)||[];pendFrom=String(j&&j.from||'someone').slice(0,80);
+  if(!shared)saveFile(fname,file,'text/plain');markSent(pick);renderLib();
+  $('#subMsg').textContent=shared?`Sent ${plural(pick.length,'tool')}.`:`Saved ${fname}. Send that file to the library owner by email, text or Teams.`}
+$('#subGo').onclick=async()=>{const p=subPick();if(!p)return;const{pick,who}=p;
+  if(!INBOX_RE.test(CFG.inboxUrl))return sendAsFile(pick,who);
+  const body=Object.assign({action:'submit'},subData(pick,who));if(JSON.stringify(body).length>14e6){$('#subMsg').textContent='That is too much to send at once. Pick fewer tools, or remove some photos.';return}
+  $('#subGo').disabled=true;$('#subMsg').textContent=`Sending ${plural(pick.length,'tool')}…`;
+  try{await inboxCall(body);markSent(pick);$('#subMsg').textContent=`Sent! Thanks, ${who}. Each tool will show "Approved ✓" once the library owner adds it.`;renderLib();
+    $('#subList').innerHTML=mine.map((t,i)=>subCard(t,i,'pick',false)).join('');subCount()}
+  catch(e){$('#subMsg').textContent='Not sent: '+(e.message==='Failed to fetch'?'no connection to the inbox.':e.message)+' You can try again, or save it as a file and send that instead.';$('#subFileRow').hidden=false;$('#subGo').disabled=false}};
+$('#subFile').onclick=()=>{const p=subPick();if(p)sendAsFile(p.pick,p.who)};
+// owner: review (from the inbox or from a file)
+let pending=[],pendFrom='',pendInbox=null,decisions={};
+function loadReview(j,inboxId){const list=Array.isArray(j)?j:(j&&j.tools)||[];pendFrom=String(j&&j.from||'someone').slice(0,80);pendInbox=inboxId||null;decisions={};
   pending=list.filter(r=>r&&typeof r==='object'&&r.name&&parse(r.pts).length).slice(0,200).map(r=>{const c=sanitize(r);
     c.photos=Array.isArray(r.photos)?r.photos.filter(p=>p&&JPEG.test(p.src||'')).slice(0,60).map(p=>({id:okId(p.id)?p.id:pid(),role:ROLES.includes(p.role)?p.role:'Other',src:p.src,added:+p.added||0})):[];
     c.thumb=JPEG.test(r.thumb||'')?r.thumb:'';const old=tools.find(x=>x.id===c.id);
     c._note=old?(String(old.name)===c.name?'Updates the existing tool with this name.':`Replaces "${old.name}" (same ID).`):(tools.some(x=>String(x.name).toLowerCase()===c.name.toLowerCase())?'A tool with this name is already in the library. Approving adds a second one.':'New tool.');return c});
-  if(!pending.length){$('#libStatus').textContent='No tools found in that file.';return}
-  $('#revTitle').textContent=`Review ${plural(pending.length,'tool')} from ${pendFrom}`;renderReview();$('#revMsg').textContent='';$('#revSheet').classList.add('on')};
+  if(!pending.length)return false;$('#revTitle').textContent=`${plural(pending.length,'tool')} from ${pendFrom}`;renderReview();$('#revMsg').textContent='';$('#revSheet').classList.add('on');return true}
+$('#fReview').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let j;
+  try{j=JSON.parse(await f.text())}catch(err){$('#libStatus').textContent="That file isn't a Shadow5S submission.";return}
+  if(!loadReview(j,null))$('#libStatus').textContent='No tools found in that file.'};
 function renderReview(){$('#revList').innerHTML=pending.map((t,i)=>t?subCard(t,i,'review'):'').join('')||'<p class="note">All done.</p>';$('#revAll').disabled=!pending.some(Boolean)}
 async function approve(i){const t=pending[i];if(!t)return;const{_note,...rec}=t;rec.updated=Date.now();rec.created=rec.created||rec.updated;delete rec.fromRepo;delete rec.submittedAt;
-  const by='Submitted by: '+pendFrom;if(!String(rec.specs||'').includes(by))rec.specs=(rec.specs?rec.specs+'\n':'')+by;await store.put(rec);pending[i]=null;return rec}
+  const by='Submitted by: '+pendFrom;if(!String(rec.specs||'').includes(by))rec.specs=(rec.specs?rec.specs+'\n':'')+by;await store.put(rec);pending[i]=null;decisions[rec.id]='approved';return rec}
+async function finishReview(){if(pending.some(Boolean)||!pendInbox)return;const id=pendInbox;pendInbox=null;
+  try{await inboxCall({action:'resolve',key:inKey(),id,decisions});$('#revMsg').textContent+=` Cleared from your inbox.`;loadInbox(false)}catch(e){$('#revMsg').textContent+=' (Could not clear it from the inbox: '+e.message+')';pendInbox=id}}
 $('#revList').onclick=async e=>{const ok=e.target.closest('[data-ok]'),no=e.target.closest('[data-no]');
-  if(ok){const r=await approve(+ok.dataset.ok);await reload();markDirty();renderReview();$('#revMsg').textContent=`Approved "${r.name}".`+(gh.token?' It will sync to GitHub shortly.':' Add your GitHub token to sync it to the shared library.')}
-  if(no){const t=pending[+no.dataset.no];pending[+no.dataset.no]=null;renderReview();$('#revMsg').textContent=`Rejected "${t.name}".`}};
-$('#revAll').onclick=async()=>{let n=0;for(let i=0;i<pending.length;i++)if(pending[i]){await approve(i);n++}await reload();if(n)markDirty();renderReview();$('#revMsg').textContent=`Approved ${plural(n,'tool')}.`+(gh.token?' Syncing to GitHub shortly.':'')};
+  if(ok){const r=await approve(+ok.dataset.ok);await reload();markDirty();renderReview();$('#revMsg').textContent=`Approved "${r.name}".`+(gh.token?' It will sync to GitHub shortly.':' Add your GitHub token to sync it to the shared library.');finishReview()}
+  if(no){const t=pending[+no.dataset.no];pending[+no.dataset.no]=null;decisions[t.id]='rejected';renderReview();$('#revMsg').textContent=`Rejected "${t.name}".`;finishReview()}};
+$('#revAll').onclick=async()=>{let n=0;for(let i=0;i<pending.length;i++)if(pending[i]){await approve(i);n++}await reload();if(n)markDirty();renderReview();$('#revMsg').textContent=`Approved ${plural(n,'tool')}.`+(gh.token?' Syncing to GitHub shortly.':'');finishReview()};
 $('#revClose').onclick=()=>$('#revSheet').classList.remove('on');
+// owner: inbox list
+let inboxItems=[];
+function ownerUi(){$('#ownerRow').hidden=!isOwner();$('#btnInbox').hidden=!(inKey()&&INBOX_RE.test(CFG.inboxUrl));$('#inKey').value=inKey()?'••••••••':''}
+function inboxBadge(){const n=inboxItems.length;$('#btnInbox').textContent=n?`Inbox (${n})`:'Inbox';$('#btnInbox').classList.toggle('pri',!!n)}
+async function loadInbox(open){if(!inKey()||!INBOX_RE.test(CFG.inboxUrl))return;
+  try{const j=await inboxCall({action:'list',key:inKey()});inboxItems=j.items||[];inboxBadge();
+    if(!open&&inboxItems.length&&!$('#libStatus').textContent)$('#libStatus').textContent=`${plural(inboxItems.length,'submission')} waiting in your inbox.`}
+  catch(e){if(open)$('#inMsg2').textContent=e.message}
+  renderInbox()}
+function renderInbox(){$('#inList').innerHTML=inboxItems.length?inboxItems.map((s,i)=>`<div class="inrow"><div><b>${esc(s.from)}</b> · ${plural(s.count,'tool')}<br><small>${esc(new Date(s.submitted).toLocaleString())} · ${esc((s.names||[]).join(', '))}</small></div><button class="pri" data-in="${i}">Review</button></div>`).join(''):'<p class="note">Nothing waiting. New submissions show up here, and you get an email for each one.</p>'}
+$('#btnInbox').onclick=()=>{$('#inMsg2').textContent='Checking for new submissions…';renderInbox();$('#inSheet').classList.add('on');loadInbox(true).then(()=>{if($('#inMsg2').textContent.startsWith('Checking'))$('#inMsg2').textContent=''})};
+$('#inClose').onclick=()=>$('#inSheet').classList.remove('on');
+$('#inList').onclick=async e=>{const b=e.target.closest('[data-in]');if(!b)return;const s=inboxItems[+b.dataset.in];b.disabled=true;$('#inMsg2').textContent='Opening…';
+  try{const j=await inboxCall({action:'get',key:inKey(),id:s.id});$('#inMsg2').textContent='';if(!loadReview(j.submission,s.id))$('#inMsg2').textContent='That submission has no usable tools.'}catch(err){$('#inMsg2').textContent=err.message}b.disabled=false};
+$('#inSave').onclick=async()=>{const v=$('#inKey').value.trim();if(!v||/^•+$/.test(v)){$('#inMsgK').textContent='Paste the owner key from your Apps Script log.';return}
+  LS.set('inKey',v);ownerUi();$('#inMsgK').textContent='Saved on this device. Checking the inbox…';try{await inboxCall({action:'list',key:v});$('#inMsgK').textContent='Inbox connected.';loadInbox(false)}catch(e){$('#inMsgK').textContent=e.message}};
+$('#inClear').onclick=()=>{try{localStorage.removeItem('sb_inKey')}catch(e){}ownerUi();$('#inMsgK').textContent='Inbox key removed from this device.'};
+
 
 /* ---------- webcam (computers) ---------- */
 const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
@@ -1259,7 +1316,7 @@ function closeWelcome(){const id=ytId(welcome.videoUrl);if($('#wSkip').checked)L
 $('#wClose').onclick=closeWelcome;$('#wStart').onclick=closeWelcome;$('#welcome').onclick=e=>{if(e.target.id==='welcome')closeWelcome()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#welcome').classList.contains('on'))closeWelcome()},true);
 $('#btnDemo').onclick=openWelcome;
-(async()=>{try{const r=await fetch('welcome.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&typeof j==='object'&&ytId(j.videoUrl))welcome=Object.assign({},WELCOME_DEFAULT,j)}}catch(e){}
+(async()=>{try{const r=await fetch('welcome.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&typeof j==='object'&&INBOX_RE.test(j.inboxUrl||''))CFG.inboxUrl=j.inboxUrl;if(j&&typeof j==='object'&&ytId(j.videoUrl))welcome=Object.assign({},WELCOME_DEFAULT,j)}}catch(e){}ownerUi();loadInbox(false).then(()=>{if(location.hash==='#inbox'&&$('#btnInbox').hidden===false)$('#btnInbox').click()});refreshShareStatus();
   if(LS.get('welcomeSeen','')!==ytId(welcome.videoUrl))openWelcome()})();
 
 /* ---------- install help ---------- */
@@ -1293,7 +1350,7 @@ document.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',
 function show(v){const lib=v==='library';$('#viewTrace').style.display=lib?'none':'grid';$('#viewLib').style.display=lib?'grid':'none';
   $('#tabTrace').setAttribute('aria-pressed',!lib);$('#tabLib').setAttribute('aria-pressed',lib);if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);if(!lib)draw()}
 $('#tabTrace').onclick=()=>show('trace');$('#tabLib').onclick=()=>show('library');
-addEventListener('hashchange',()=>show(location.hash==='#library'?'library':'trace'));show(location.hash==='#library'?'library':'trace');
+const hashView=()=>['#library','#inbox'].includes(location.hash)?'library':'trace';addEventListener('hashchange',()=>show(hashView()));show(hashView());
 setView('outline');renderLib();
 }
 </script>
