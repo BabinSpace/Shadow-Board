@@ -1,6 +1,6 @@
 # Tool shadow board library
 
-12 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow board app.
+51 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
 
 | Tool | Brand | Model | Category | Board | Outline (mm) |
 |---|---|---|---|---|---|
@@ -10,8 +10,47 @@
 | [3 lb mini sledge hammer](tools/3_lb_mini_sledge_hammer/README.md) | Gear wrench | 69-700G | Hand tools / Hammers & mallets |  | 279.1 x 136.8 |
 | [6" adjustable wrench](tools/6_adjustable_wrench/README.md) | Craftsman |  | Hand tools / Wrenches |  | 159.2 x 53.3 |
 | [Adjustable wrench](tools/Adjustable_wrench/README.md) | Craftsman | CMMT81622 | Hand tools / Wrenches |  | 211.6 x 67.7 |
+| [Ratchet](tools/Ratchet/README.md) |  |  | Hand tools / Sockets & ratchets |  | 209.7 x 35.1 |
+| [Screwdriver set, piece 1](tools/Screwdriver_set_piece_1/README.md) |  |  | Hand tools / Screwdrivers |  | 111.0 x 15.3 |
+| [Screwdriver set, piece 2](tools/Screwdriver_set_piece_2/README.md) |  |  | Hand tools / Screwdrivers |  | 91.5 x 15.4 |
+| [Screwdriver set, piece 3](tools/Screwdriver_set_piece_3/README.md) |  |  | Hand tools / Screwdrivers |  | 77.9 x 13.3 |
+| [Screwdriver set, piece 4](tools/Screwdriver_set_piece_4/README.md) |  |  | Hand tools / Screwdrivers |  | 112.4 x 15.0 |
+| [Screwdriver set, piece 5](tools/Screwdriver_set_piece_5/README.md) |  |  | Hand tools / Screwdrivers |  | 93.0 x 15.0 |
+| [Screwdriver set, piece 6](tools/Screwdriver_set_piece_6/README.md) |  |  | Hand tools / Screwdrivers |  | 108.4 x 13.0 |
+| [Screwdriver set, piece 7](tools/Screwdriver_set_piece_7/README.md) |  |  | Hand tools / Screwdrivers |  | 92.6 x 15.4 |
+| [Screwdriver set, piece 8](tools/Screwdriver_set_piece_8/README.md) |  |  | Hand tools / Screwdrivers |  | 92.9 x 15.3 |
 | [Small dead blow hammer](tools/Small_dead_blow_hammer/README.md) | Gear Wrench | 69-501G | Hand tools / Hammers & mallets |  | 306.3 x 123.1 |
 | [Square](tools/Square/README.md) |  |  |  |  | 350.7 x 251.2 |
+| [t0001 Pliers](tools/t0001_Pliers/README.md) |  |  | Hand tools / Pliers |  | 159.0 x 106.2 |
+| [t0006 Unidentified tool](tools/t0006_Unidentified_tool/README.md) |  |  |  |  | 291.5 x 129.7 |
+| [t0007 Screwdriver](tools/t0007_Screwdriver/README.md) |  |  | Hand tools / Screwdrivers |  | 221.4 x 34.6 |
+| [t0008 Knife / scraper](tools/t0008_Knife_scraper/README.md) |  |  | Hand tools / Cutting |  | 177.5 x 44.9 |
+| [t0010 Cordless drill](tools/t0010_Cordless_drill/README.md) |  |  | Power tools / Drills |  | 196.9 x 115.2 |
+| [t0011 Heat gun](tools/t0011_Heat_gun/README.md) |  |  | Power tools / Heat guns |  | 340.0 x 252.5 |
+| [t0015 Hammer](tools/t0015_Hammer/README.md) |  |  | Hand tools / Hammers |  | 314.5 x 102.2 |
+| [t0018 Adjustable wrench](tools/t0018_Adjustable_wrench/README.md) |  |  | Hand tools / Wrenches |  | 204.8 x 58.9 |
+| [t0021 Cordless drill](tools/t0021_Cordless_drill/README.md) |  |  | Power tools / Drills |  | 215.2 x 178.2 |
+| [t0022 Adjustable wrench](tools/t0022_Adjustable_wrench/README.md) |  |  | Hand tools / Wrenches |  | 153.2 x 48.1 |
+| [t0023 Hammer](tools/t0023_Hammer/README.md) |  |  | Hand tools / Hammers |  | 176.4 x 65.0 |
+| [t0024 Needle-nose pliers](tools/t0024_Needle_nose_pliers/README.md) |  |  | Hand tools / Pliers |  | 215.7 x 61.9 |
+| [t0025 File](tools/t0025_File/README.md) |  |  | Hand tools / Files |  | 329.5 x 29.3 |
+| [t0026 Wrench](tools/t0026_Wrench/README.md) |  |  | Hand tools / Wrenches |  | 179.1 x 28.0 |
+| [t0027 Wrench](tools/t0027_Wrench/README.md) |  |  | Hand tools / Wrenches |  | 252.1 x 40.4 |
+| [t0028 Wrench](tools/t0028_Wrench/README.md) |  |  | Hand tools / Wrenches |  | 193.6 x 30.7 |
+| [t0029 Wrench](tools/t0029_Wrench/README.md) |  |  | Hand tools / Wrenches |  | 167.7 x 24.2 |
+| [t0030 Wrench](tools/t0030_Wrench/README.md) |  |  | Hand tools / Wrenches |  | 281.4 x 33.2 |
+| [t0031 Wrench](tools/t0031_Wrench/README.md) |  |  | Hand tools / Wrenches |  | 163.9 x 50.3 |
+| [t0037B Unidentified tool](tools/t0037B_Unidentified_tool/README.md) |  |  |  |  | 269.6 x 122.3 |
+| [t0038 Stubby screwdriver](tools/t0038_Stubby_screwdriver/README.md) |  |  | Hand tools / Screwdrivers |  | 106.1 x 27.5 |
+| [t0039 Pliers](tools/t0039_Pliers/README.md) |  |  | Hand tools / Pliers |  | 260.4 x 81.2 |
+| [t0049 Driver 1](tools/t0049_Driver_1/README.md) |  |  | Hand tools / Screwdrivers |  | 193.4 x 37.2 |
+| [t0049 Driver 2](tools/t0049_Driver_2/README.md) |  |  | Hand tools / Screwdrivers |  | 193.2 x 37.2 |
+| [t0049 Driver 3](tools/t0049_Driver_3/README.md) |  |  | Hand tools / Screwdrivers |  | 184.3 x 34.6 |
+| [t0049 Driver 4](tools/t0049_Driver_4/README.md) |  |  | Hand tools / Screwdrivers |  | 184.1 x 34.2 |
+| [t0049 Driver 5](tools/t0049_Driver_5/README.md) |  |  | Hand tools / Screwdrivers |  | 183.9 x 34.3 |
+| [t0049 Driver 6](tools/t0049_Driver_6/README.md) |  |  | Hand tools / Screwdrivers |  | 183.9 x 34.3 |
+| [t0049 Driver 7](tools/t0049_Driver_7/README.md) |  |  | Hand tools / Screwdrivers |  | 183.8 x 34.4 |
+| [Tape measure](tools/Tape_measure/README.md) |  |  | Measuring |  | 84.2 x 79.6 |
 | [Thing](tools/Thing/README.md) |  |  |  |  | 236.5 x 152.8 |
 | [Thing](tools/Thing_2/README.md) |  |  |  |  | 271.3 x 50.5 |
 | [Wiremans pliers](tools/Wiremans_pliers/README.md) | Rock river | 2112077 |  |  | 233.7 x 72.0 |
