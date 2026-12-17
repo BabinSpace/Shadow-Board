@@ -104,6 +104,17 @@ textarea{min-height:90px;resize:vertical}
 .thanks h3{font-size:26px}
 /* donate */
 .donate{display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.aff{margin:0 0 24px;font-weight:700;color:var(--org);font-size:15px}
+.scat{margin:26px 0 10px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+.sgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.sitem{display:grid;grid-template-columns:92px 1fr;gap:14px;background:var(--panel);border-radius:16px;padding:16px;box-shadow:0 0 0 1px var(--line)}
+.sthumb{width:92px;height:92px;border-radius:12px;background:#111213;display:grid;place-items:center;color:var(--org);font-weight:800;font-size:13px;text-align:center;padding:8px;overflow:hidden}
+.sthumb svg{width:100%;height:100%}.sitem h3{font-size:17px;margin:0 0 4px}.sitem p{margin:0 0 6px;color:var(--gray);font-size:15px}
+.sact{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}.sact a{font-weight:700;font-size:15px}
+.qty{display:inline-flex;align-items:center;border-radius:10px;box-shadow:inset 0 0 0 1.5px #3a3e42;overflow:hidden}.qty.on{box-shadow:inset 0 0 0 2px var(--org)}
+.qty button{background:none;border:0;color:#fff;font-size:20px;width:40px;height:38px;cursor:pointer}.qty span{min-width:28px;text-align:center;font-weight:800}
+.soon{background:var(--panel);border-radius:16px;padding:22px;box-shadow:0 0 0 1px var(--line)}.soon h3{margin:0 0 6px}.soon p{margin:0;color:var(--gray)}
+.cartbar{position:sticky;bottom:12px;z-index:5;margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#0f1011;border:2px solid var(--org);border-radius:14px;padding:12px 14px}.cartbar b{margin-right:auto}
 footer{padding:40px 0 60px;color:var(--gray);font-size:14px}
 footer a{color:var(--gray)}
 .hidden{display:none!important}
@@ -119,6 +130,7 @@ footer a{color:var(--gray)}
   <div class="links">
     <a href="#how">How it works</a>
     <a href="#why">Philosophy</a>
+    <a href="#store">Lean Store</a>
     <a href="#pricing">Pricing</a>
     <a class="btn pri" data-app href="#" data-ev="nav-try">Try it free</a>
   </div>
@@ -188,6 +200,16 @@ footer a{color:var(--gray)}
     <div class="card"><h3>Your data stays yours</h3><p>Tools and photos live on your device and in your own library. Nothing is locked into an account you can't leave.</p></div>
     <div class="card"><h3>Built with the people who use it</h3><p>Shadow5S is early. What gets built next depends on feedback from facilitators, maintenance teams and shops like yours.</p></div>
   </div>
+</div></section>
+
+<section id="store"><div class="wrap">
+  <p class="kicker">Shadow5S Lean Store</p>
+  <h2>What we use to get organized.</h2>
+  <p class="lead">Supplies for 5S and lean picked by BABIN.SPACE, plus tools from the shared library. Add what you need and send it all to your Amazon cart in one tap.</p>
+  <p class="aff">As an Amazon Associate I earn from qualifying purchases. It never changes your price.</p>
+  <div id="stBox"><p class="muted">Loading the store…</p></div>
+  <div class="cartbar" id="cartBar" hidden><b id="cartN"></b><button class="btn sec" id="cartClear" type="button">Clear</button><button class="btn pri" id="cartGo" type="button">Add to Amazon cart</button></div>
+  <p class="note" id="cartMsg"></p>
 </div></section>
 
 <section id="pricing"><div class="wrap">
@@ -308,6 +330,32 @@ $('#proPrice').textContent='$'+price;$('#proPrice2').textContent='$'+price;
 $('#proNotify').addEventListener('click',()=>{$('#pro').checked=true});
 // video: load YouTube only when asked
 $('#playVid').addEventListener('click',()=>{ev('video-play');$('#videoBox').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+CONFIG.videoId+'?autoplay=1&rel=0&playsinline=1" title="Shadow5S tour" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'});
+// Lean Store: the same list as the app (library/store.json + library tools with Amazon links)
+(async()=>{const TAG=CONFIG.amazonTag||'babinspace02-20',box=$('#stBox'),root=appUrl.replace(/\/$/,'')+'/';
+  const ASIN_RE=/\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Z0-9]{10})(?:[/?#]|$)/i,asinOf=u=>{try{const x=new URL(u);if(!/^(www\.|smile\.)?amazon\.com$/i.test(x.hostname))return'';const m=(x.pathname+'/').match(ASIN_RE);return m?m[1].toUpperCase():''}catch(e){return''}};
+  const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const dp=a=>`https://www.amazon.com/dp/${a}?tag=${TAG}`,cart=()=>{try{return JSON.parse(localStorage.getItem('sb_cart')||'{}')||{}}catch(e){return{}}};
+  const save=c=>{try{localStorage.setItem('sb_cart',JSON.stringify(c))}catch(e){}};
+  const shape=t=>{const p=String(t.pts||'').split(' ').map(v=>v.split(',').map(Number)).filter(v=>v.length===2&&v.every(isFinite));if(p.length<3)return'';const L=+t.len||1,W=+t.wid||1,m=Math.max(L,W)*.06;
+    return`<svg viewBox="${-m} ${-m} ${L+2*m} ${W+2*m}" preserveAspectRatio="xMidYMid meet"><path d="M${p.map(v=>v[0].toFixed(1)+' '+v[1].toFixed(1)).join(' L')}Z" fill="#fc6434"/></svg>`};
+  const qty=(a,title)=>`<span class="qty" data-qa="${a}" data-qt="${esc(title)}"><button type="button" data-q="-1" aria-label="Fewer">−</button><span>0</span><button type="button" data-q="1" aria-label="More">+</button></span>`;
+  const view=a=>`<a href="${dp(a)}" target="_blank" rel="sponsored noopener" data-ev="store-view">View on Amazon</a>`;
+  let picks=[],libT=[];
+  try{const[s,l]=await Promise.all([fetch(root+'library/store.json',{cache:'no-store'}).then(r=>r.ok?r.json():{items:[]}).catch(()=>({items:[]})),fetch(root+'library/library.json',{cache:'no-store'}).then(r=>r.ok?r.json():{tools:[]}).catch(()=>({tools:[]}))]);
+    picks=(s.items||[]).filter(i=>/^[A-Z0-9]{10}$/.test(i.asin||''));libT=(l.tools||[]).map(t=>Object.assign(t,{asin:(t.links||[]).map(k=>asinOf(k.url)).find(Boolean)})).filter(t=>t.asin).sort((a,b)=>String(a.name).localeCompare(String(b.name)))}catch(e){}
+  const cats=[...new Set(picks.map(i=>i.cat||'Other'))].sort();
+  box.innerHTML=(picks.length?cats.map(c=>`<p class="scat">${esc(c)}</p><div class="sgrid">${picks.filter(i=>(i.cat||'Other')===c).sort((a,b)=>String(a.title).localeCompare(String(b.title))).map(i=>`<div class="sitem"><div class="sthumb">${esc(String(c).split(/[ &(]/)[0])}</div><div><h3>${esc(i.title)}</h3>${i.note?`<p>${esc(i.note)}</p>`:''}<div class="sact">${view(i.asin)}${qty(i.asin,i.title)}</div></div></div>`).join('')}</div>`).join('')
+      :'<div class="soon"><h3>Lean &amp; 5S picks: coming soon</h3><p>Floor tape, labels, foam and the other supplies BABIN.SPACE uses for 5S, all in one list.</p></div>')+
+    (libT.length?`<p class="scat">From the tool library</p><div class="sgrid">${libT.map(t=>`<div class="sitem"><div class="sthumb">${shape(t)}</div><div><h3>${esc(t.name)}</h3><p>${esc([t.brand,t.model].filter(Boolean).join(' · '))}</p><div class="sact">${view(t.asin)}${qty(t.asin,[t.brand,t.model].filter(Boolean).join(' ')||t.name)}</div></div></div>`).join('')}</div>`:'')+
+    '<p class="scat">Shop projects</p><div class="soon"><h3>Coming soon</h3><p>Real 5S projects from the shop floor: the before and after, the board layout, and every tool and supply used, ready to add to your cart.</p></div>';
+  const ui=()=>{const c=cart(),n=Object.keys(c).length,t=Object.values(c).reduce((a,v)=>a+(+v.q||0),0);$('#cartBar').hidden=!n;$('#cartN').textContent=n?`${n} item${n>1?'s':''}${t>n?` (${t} total)`:''} in your list`:'';
+    document.querySelectorAll('[data-qa]').forEach(el=>{const q=(c[el.dataset.qa]||{}).q||0;el.querySelector('span').textContent=q;el.classList.toggle('on',q>0)})};
+  box.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const w=b.closest('[data-qa]'),c=cart(),a=w.dataset.qa,q=Math.max(0,Math.min(99,((c[a]||{}).q||0)+(+b.dataset.q)));
+    if(q)c[a]={q,title:w.dataset.qt};else delete c[a];save(c);ui();$('#cartMsg').textContent=''});
+  $('#cartClear').onclick=()=>{save({});ui();$('#cartMsg').textContent=''};
+  $('#cartGo').onclick=()=>{const c=cart(),p=new URLSearchParams({AssociateTag:TAG,tag:TAG});Object.entries(c).slice(0,50).forEach(([a,v],i)=>{p.set('ASIN.'+(i+1),a);p.set('Quantity.'+(i+1),String(v.q))});
+    ev('store-cart');window.open('https://www.amazon.com/gp/aws/cart/add.html?'+p.toString(),'_blank','noopener');$('#cartMsg').textContent='Opened Amazon. Confirm there to add the items to your cart, then check out on Amazon.'};
+  ui()})();
 // donation
 if(CONFIG.donateUrl){$('#donate').classList.remove('hidden');$('#donateBtn').href=CONFIG.donateUrl}
 // form
