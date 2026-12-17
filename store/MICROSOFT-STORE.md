@@ -1,23 +1,25 @@
 # Microsoft Store: listing and submission guide
 
-Everything needed to publish Shadow Board to the Microsoft Store as a free app.
+Everything needed to publish Shadow5S to the Microsoft Store as a free app.
 The Store version is the same web app, packaged by PWABuilder, so every update
 pushed to this repository reaches Store users automatically.
 
 ## Listing text (copy and paste)
 
-**App name:** Shadow Board
-(Reserve it first. If it's taken, try: Shadow Board Tracer, ShadowBoard Tool Tracer.)
+**App name:** Shadow5S
+(Reserve it first. If it's taken, try: Shadow5S Tool Tracer, Shadow5S by BABIN.SPACE.)
 
 **Short description** (up to 100 characters)
 
-> Trace a tool from one photo on standard paper and get a true-to-scale shadow board outline.
+> A place for every tool. One photo. True scale. Cut ready.
 
 **Description**
 
-> Building a shadow board isn't hard. Getting accurate tool outlines is: tracing by hand, scanning, cleaning up lines and guessing at clearances. Shadow Board puts that part in one simple app.
+> A place for every tool. One photo. True scale. Cut ready.
 >
-> Lay a tool on a sheet of standard paper, take a photo, and Shadow Board does the rest. The paper is the ruler: the app finds the sheet, corrects the camera angle, traces the tool to true scale, adds clearance and finger notches, and gives you a cut-ready outline in minutes.
+> Building a shadow board isn't hard. Getting accurate tool outlines is: tracing by hand, scanning, cleaning up lines and guessing at clearances. Shadow5S puts that part in one simple app.
+>
+> Lay a tool on a sheet of standard paper, take a photo, and Shadow5S does the rest. The paper is the ruler: the app finds the sheet, corrects the camera angle, traces the tool to true scale, adds clearance and finger notches, and gives you a cut-ready outline in minutes.
 >
 > Every tool you trace goes into a library with photos, specs and supplier links, organized in folders, so you only ever trace a tool once.
 >
@@ -31,17 +33,19 @@ pushed to this repository reaches Store users automatically.
 > - Shared library, tool submissions with approval, backup and import
 > - Works offline. No account, no ads, no tracking.
 >
+> Eliminate the waste in eliminating waste. Trace once, reuse everywhere.
+>
 > Also available free as a web app on Android, iPhone, iPad and Mac at babinspace.github.io/Shadow-Board
 >
-> Shadow Board is in beta. Always check measurements and do a test cut before cutting material.
+> Shadow5S is in beta. Always check measurements and do a test cut before cutting material.
 
 **What's new in this version**
 
-> First Microsoft Store release of the Shadow Board beta.
+> First Microsoft Store release of the Shadow5S beta.
 
 **Search terms** (up to 7)
 
-> shadow board, tool foam, kaizen foam, 5S, tool tracing, tool organizer, foam insert
+> shadow board, 5S, tool foam, kaizen foam, tool tracing, lean, visual management
 
 **Category:** Productivity (secondary: Utilities & tools)
 
@@ -53,7 +57,7 @@ pushed to this repository reaches Store users automatically.
 
 **Website / support URL:** https://babinspace.github.io/Shadow-Board/ and https://github.com/BabinSpace/Shadow-Board/issues
 
-**Copyright and trademark info:** © 2026 BABIN.SPACE. All rights reserved. Shadow Board is a trademark of BABIN.SPACE.
+**Copyright and trademark info:** © 2026 BABIN.SPACE. All rights reserved. Shadow5S is a trademark of BABIN.SPACE.
 
 **Screenshots** (in this folder): `screenshot-wide-trace.png`, `screenshot-wide-library.png`, `screenshot-narrow-trace.png`, `screenshot-narrow-tool.png`
 
@@ -62,7 +66,7 @@ pushed to this repository reaches Store users automatically.
 ## Step by step
 
 1. **Create a free developer account.** Go to storedeveloper.microsoft.com, choose **Get started for free**, then **Individual developer**. Sign in with a personal Microsoft account, enter **BABIN.SPACE** as the publisher display name (this is what customers see), and verify with your ID and a selfie. Your legal name is used only for verification.
-2. **Reserve the name.** In Partner Center, open **Apps and games → New product → MSIX or PWA app**, and reserve **Shadow Board** (or a backup name).
+2. **Reserve the name.** In Partner Center, open **Apps and games → New product → MSIX or PWA app**, and reserve **Shadow5S** (or a backup name).
 3. **Copy your package details.** In the new product, open **Product management → Product identity**. Copy **Package/Identity/Name**, **Package/Identity/Publisher** and **Package/Properties/PublisherDisplayName**.
 4. **Build the package.** Go to pwabuilder.com, enter `https://babinspace.github.io/Shadow-Board/` and click **Start**. Then click **Package for stores → Windows**, paste the three values from step 3, set the version to `1.0.0`, and download the zip.
 5. **Submit.** Back in Partner Center, start a submission:

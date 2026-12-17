@@ -1,4 +1,4 @@
-# Shadow board
+# Shadow5S
 
 A phone-first web app for building tool shadow boards. Photograph a tool lying on a
 sheet of standard paper (11 x 17 by default). The app finds the sheet, corrects the

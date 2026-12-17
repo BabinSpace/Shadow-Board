@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Shadow Board</title>
+<title>Shadow5S</title>
 <meta name="description" content="Trace tools from a photo on standard paper and build a shadow board cut-file library.">
 <meta name="theme-color" content="#141516">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Shadow board">
+<meta name="apple-mobile-web-app-title" content="Shadow5S">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -17,14 +17,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#202428);--ink:light-dark(#0d0f11,#f1f3f4);--mute:light-dark(#4d5660,#a4adb5);--line:light-dark(#b9c1c8,#343a40);--foam:#141516;--red:#e8251a;--redink:light-dark(#c41b12,#ff6a5f)}
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#202428);--ink:light-dark(#0d0f11,#f1f3f4);--mute:light-dark(#4d5660,#a4adb5);--line:light-dark(#b9c1c8,#343a40);--foam:#141516;--red:#fc6434;--redink:light-dark(#b8400f,#ff8a5c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 14px;cursor:pointer;font-weight:600}
-button.pri{background:var(--red);border-color:var(--red);color:#fff}
+button.pri{background:var(--red);border-color:var(--red);color:#141516}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label.btn:focus-within{outline:3px solid var(--red);outline-offset:2px}
 input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:8px 10px}
 label{font-size:14px;color:var(--mute);font-weight:500}
@@ -39,11 +39,11 @@ header h1{font-size:22px;flex:1}
 header h1 b{color:var(--red)}
 .seg{display:flex;background:#2a2d30;border-radius:12px;padding:3px;gap:3px}
 .seg button{border:0;background:transparent;color:#cfd4d8;min-height:40px}
-.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.seg button[aria-pressed=true]{background:var(--red);color:#141516}
 main{max-width:1240px;margin:0 auto;padding:12px 16px 60px}
 </style>
 <header>
-  <h1>Shadow <b>Board</b></h1>
+  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 19V6h13M45 6h13v13M58 45v13H45M19 58H6V45" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="square"/><g transform="rotate(40 32 32)"><rect x="28" y="26" width="8" height="26" rx="4" fill="#fc6434"/><circle cx="32" cy="20" r="12" fill="#fc6434"/><rect x="27.5" y="4" width="9" height="15" fill="#141516"/></g></svg><h1>Shadow<b>5S</b></h1>
   <button id="btnDemo" class="demo" aria-label="Watch the demo video"><span class="play" aria-hidden="true"></span><span class="dl">Demo</span></button>
   <button class="demo" data-share aria-label="Share the app"><svg class="shico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3" fill="none" stroke-width="2"/></svg><span class="dl">Share</span></button>
   <div class="seg" role="tablist">
@@ -69,7 +69,7 @@ main{max-width:1240px;margin:0 auto;padding:12px 16px 60px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1 1 140px}
 label.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 14px;font-weight:600;color:var(--ink);cursor:pointer;font-size:16px}
-label.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+label.btn.pri{background:var(--red);border-color:var(--red);color:#141516}
 label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
 .sl input{grid-column:1/-1;min-height:32px;padding:0;accent-color:var(--red)}
@@ -185,7 +185,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .card p{margin:0;font-size:14px;color:var(--mute)}
 #selBar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--foam);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.25)}
 .selin{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.selin b{flex:1 1 100%;font-size:17px}
-#selBar button,#selBar select,#selBar input{color:var(--ink)}#selBar button.pri{color:#fff}#selBar select{width:auto;flex:1 1 160px}#selBar label{color:#d5dbe0;display:flex;gap:6px;align-items:center;flex:1 1 200px}#selBar label input{width:110px}
+#selBar button,#selBar select,#selBar input{color:var(--ink)}#selBar button.pri{color:#141516}#selBar select{width:auto;flex:1 1 160px}#selBar label{color:#d5dbe0;display:flex;gap:6px;align-items:center;flex:1 1 200px}#selBar label input{width:110px}
 #selBar .msg{color:#ffb4ae;max-width:1240px;margin:6px auto 0}
 body.selecting main{padding-bottom:260px}body.selecting .libact{display:none}
 .selbox{width:22px;height:22px;min-height:0;accent-color:var(--red);flex:none;margin:0;cursor:pointer}
@@ -235,7 +235,7 @@ details[open]>summary .fold{transform:rotate(90deg)}
   <details class="panel" id="ghBox" open><summary><h2>GitHub sync</h2></summary>
     <p class="note" id="syncStatus">Everyone who opens this app loads the shared library from GitHub automatically.</p>
     <div class="row"><button id="ghSync" class="pri">Sync now</button></div>
-    <p class="note">To save your changes into the repo, this device needs a GitHub token that can write to it. Create one at github.com → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token. Under Repository access choose <b>Only select repositories</b> and pick your Shadow board repo. Under Permissions set <b>Contents</b> to <b>Read and write</b>. The token stays on this device only. The repo is public, so anything synced (photos, links, notes) is public too.</p>
+    <p class="note">To save your changes into the repo, this device needs a GitHub token that can write to it. Create one at github.com → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token. Under Repository access choose <b>Only select repositories</b> and pick your Shadow5S repo. Under Permissions set <b>Contents</b> to <b>Read and write</b>. The token stays on this device only. The repo is public, so anything synced (photos, links, notes) is public too.</p>
     <div class="row"><div><label for="ghRepo">Repository</label><input id="ghRepo" autocomplete="off" spellcheck="false" autocapitalize="off"></div><div><label for="ghBranch">Branch</label><input id="ghBranch" autocomplete="off" spellcheck="false" autocapitalize="off"></div></div>
     <div><label for="ghToken">GitHub token</label><input id="ghToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..."></div>
     <div class="row"><button id="ghSave">Save token</button><button id="ghClear">Remove token</button></div><p class="msg" id="ghMsg"></p>
@@ -257,7 +257,7 @@ details[open]>summary .fold{transform:rotate(90deg)}
 </section>
 <footer class="appfoot">
   <p><b>Free web app</b> for Android, iPhone, iPad and computers. <a href="#" data-install>How to install</a> · <a href="#" data-share>Share the app</a></p>
-  <p>&copy; 2026 BABIN.SPACE. All rights reserved. Shadow Board&trade; is in beta. · <a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a></p>
+  <p>&copy; 2026 BABIN.SPACE. All rights reserved. Shadow5S&trade;, a place for every tool. A BABIN.SPACE product, in beta. · <a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a></p>
 </footer>
 </main>
 
@@ -288,6 +288,8 @@ header h1{white-space:nowrap;flex:0 0 auto}header .seg{margin-left:auto}@media(m
 .shico{width:18px;height:18px;fill:var(--red);stroke:var(--red)}
 #share{z-index:46}.qrbox{background:#fff;border-radius:14px;padding:14px;width:min(100%,280px);margin:0 auto;aspect-ratio:1}.qrbox svg{width:100%;height:100%;display:block}
 .refbox{border:2px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:15px}.refbox p{margin:0 0 6px}.refbox ol{margin:0;padding-left:20px}
+.mark{width:30px;height:30px;flex:none;margin-right:-4px}
+.tagline{margin:0;font:700 22px/1.2 "Inter Tight",sans-serif}.tagline span{display:block;font:500 15px/1.4 Inter,sans-serif;color:var(--mute);letter-spacing:.02em;margin-top:2px}
 .rlist{display:grid;gap:12px}
 .rcard{border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .rcard .foam{border-radius:0;aspect-ratio:16/7;padding:12px}
@@ -318,17 +320,18 @@ details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[o
 </style>
 <div class="sheet" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="in" id="detailIn"></div></div>
 <div class="sheet" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle"><div class="in">
-  <div class="dhead"><h2 id="wTitle">How Shadow board works</h2><button id="wClose">Close</button></div>
+  <div class="dhead"><h2 id="wTitle">How Shadow5S works</h2><button id="wClose">Close</button></div>
+  <p class="tagline">A place for every tool.<span>One photo. True scale. Cut ready.</span></p>
   <p class="note" id="wNote"></p>
   <div class="vid" id="wVideo"></div>
   <p class="note">Video not playing? <a id="wLink" href="#" target="_blank" rel="noopener noreferrer">Watch it on YouTube</a>. You can open this again any time with the Demo button at the top.</p>
   <p class="note"><b>Free web app</b> for Android, iPhone and computers, with no app store needed. <a href="#" data-install>How to install it</a></p>
   <label class="chk"><input type="checkbox" id="wSkip"> Don't show this again</label>
-  <p class="note small">&copy; 2026 BABIN.SPACE. All rights reserved. By using Shadow Board you agree to the <a href="terms.html">Terms of Use</a>. <a href="privacy.html">Privacy Policy</a>.</p>
+  <p class="note small">&copy; 2026 BABIN.SPACE. All rights reserved. By using Shadow5S you agree to the <a href="terms.html">Terms of Use</a>. <a href="privacy.html">Privacy Policy</a>.</p>
   <div class="row"><button id="wStart" class="pri">Start using the app</button></div>
 </div></div>
 <div class="sheet" id="share" role="dialog" aria-modal="true" aria-labelledby="shTitle"><div class="in">
-  <div class="dhead"><h2 id="shTitle">Share Shadow Board</h2><button id="shClose">Close</button></div>
+  <div class="dhead"><h2 id="shTitle">Share Shadow5S</h2><button id="shClose">Close</button></div>
   <p class="note">Send the link, or have someone scan the code with their phone camera. It's free and works on Android, iPhone and computers.</p>
   <div class="qrbox" id="shQr"></div>
   <div><label for="shUrl">App link</label><input id="shUrl" readonly></div>
@@ -337,8 +340,8 @@ details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[o
   <p class="note">They'll see your shared tool library automatically.</p>
 </div></div>
 <div class="sheet" id="install" role="dialog" aria-modal="true" aria-labelledby="iTitle"><div class="in">
-  <div class="dhead"><h2 id="iTitle">Install Shadow Board</h2><button id="iClose">Close</button></div>
-  <p class="note">Shadow Board is a free web app. Install it once and it opens full screen from your home screen or apps list, works offline, and updates itself.</p>
+  <div class="dhead"><h2 id="iTitle">Install Shadow5S</h2><button id="iClose">Close</button></div>
+  <p class="note">Shadow5S is a free web app. Install it once and it opens full screen from your home screen or apps list, works offline, and updates itself.</p>
   <div class="row"><button id="iNow" class="pri" hidden>Install now</button><button data-share>Share with someone</button></div><p class="msg" id="iMsg"></p>
   <div id="iPlats">
     <details class="plat" data-p="android"><summary>Android phone or tablet</summary><ol><li>Open <b>babinspace.github.io/Shadow-Board</b> in <b>Chrome</b>.</li><li>Tap the <b>&#8942;</b> menu at the top right.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>), then <b>Install</b>.</li></ol></details>
@@ -540,11 +543,11 @@ function draw(){const W=cv.clientWidth||600,dpr=devicePixelRatio||1;const src=S.
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+'px';cx.setTransform(dpr,0,0,dpr,0,0);
   const ox=(W-src.width*s)/2;fit={s,ox,oy:0};cx.fillStyle='#141516';cx.fillRect(0,0,W,H);cx.drawImage(src,ox,0,src.width*s,src.height*s);
   if(S.view==='corners'){const q=S.corners.map(([x,y])=>[ox+x*s,y*s]);cx.beginPath();q.forEach((p,i)=>i?cx.lineTo(...p):cx.moveTo(...p));cx.closePath();
-    cx.lineWidth=2.5;cx.strokeStyle='#e8251a';cx.stroke();q.forEach(p=>{cx.beginPath();cx.arc(p[0],p[1],15,0,7);cx.fillStyle='rgba(255,255,255,.85)';cx.fill();cx.lineWidth=3;cx.stroke()});
+    cx.lineWidth=2.5;cx.strokeStyle='#fc6434';cx.stroke();q.forEach(p=>{cx.beginPath();cx.arc(p[0],p[1],15,0,7);cx.fillStyle='rgba(255,255,255,.85)';cx.fill();cx.lineWidth=3;cx.stroke()});
     if(isRef()&&S.refQ){cx.beginPath();S.refQ.forEach(([x,y],i)=>i?cx.lineTo(ox+x*s,y*s):cx.moveTo(ox+x*s,y*s));cx.closePath();cx.setLineDash([8,6]);cx.strokeStyle='#ffd400';cx.lineWidth=3;cx.stroke();cx.setLineDash([])}return}
   cx.fillStyle='rgba(20,21,22,.12)';cx.fillRect(ox,0,src.width*s,src.height*s);
   if(S.outlineMm){const k=S.ppm*s;cx.beginPath();S.outlineMm.forEach(([x,y],i)=>i?cx.lineTo(ox+x*k,y*k):cx.moveTo(ox+x*k,y*k));cx.closePath();
-    cx.fillStyle='rgba(232,37,26,.30)';cx.fill();cx.lineWidth=2.5;cx.strokeStyle='#e8251a';cx.lineJoin='round';cx.stroke();
+    cx.fillStyle='rgba(252,100,52,.30)';cx.fill();cx.lineWidth=2.5;cx.strokeStyle='#fc6434';cx.lineJoin='round';cx.stroke();
     S.notches.forEach(([x,y])=>{cx.beginPath();cx.arc(ox+x*k,y*k,4,0,7);cx.fillStyle='#fff';cx.fill()})}}
 const ro=new ResizeObserver(()=>draw());ro.observe(cv);
 
@@ -683,7 +686,7 @@ const shortUrl=u=>{try{const x=new URL(u);return x.hostname.replace(/^www\./,'')
 
 /* ---------- library view ---------- */
 function shapeSvg(t){const p=parse(t.pts);if(!p.length)return'';const m=Math.max(t.len,t.wid)*.06;
-  return`<svg viewBox="${(-m).toFixed(1)} ${(-m).toFixed(1)} ${(t.len+2*m).toFixed(1)} ${(t.wid+2*m).toFixed(1)}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><polygon points="${ser(p)}" fill="#e8251a"/></svg>`}
+  return`<svg viewBox="${(-m).toFixed(1)} ${(-m).toFixed(1)} ${(t.len+2*m).toFixed(1)} ${(t.wid+2*m).toFixed(1)}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><polygon points="${ser(p)}" fill="#fc6434"/></svg>`}
 const dimTxt=t=>`${fmt(+t.len||0)} × ${fmt(+t.wid||0)} ${S.units==='in'?'in':'mm'}`;
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 const DEFAULT_CATS=['Hand tools / Wrenches','Hand tools / Pliers','Hand tools / Screwdrivers','Hand tools / Sockets & ratchets','Hand tools / Hex keys','Hand tools / Hammers & mallets',
@@ -848,7 +851,7 @@ $('#fImport').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(
       const old=tools.find(x=>x.id===clean.id);if(old&&(old.updated||0)>clean.updated){skip++;continue}
       if(old&&!clean.thumb)clean.thumb=old.thumb||'';if(old&&!clean.photos&&old.photos)clean.photos=old.photos;await store.put(clean);old?upd++:add++}
     await reload();if(add||upd)markDirty();$('#libStatus').textContent=`Imported ${add} new, updated ${upd}`+(skip?`, skipped ${skip}`:'')+'.'}
-  catch(err){$('#libStatus').textContent="That file isn't a Shadow board backup."}};
+  catch(err){$('#libStatus').textContent="That file isn't a Shadow5S backup."}};
 
 /* zip (stored, no compression) */
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
@@ -917,7 +920,7 @@ function repoFiles(keep=new Set()){const files=new Map(),enc=new TextEncoder(),u
     const md=s=>String(s||'').replace(/[|\r\n]/g,' ');rows.push(`| [${md(t.name)}](tools/${base}/README.md) | ${md(t.brand)} | ${md(t.model)} | ${md(t.category)} | ${md(t.board)} | ${r.len.toFixed(1)} x ${r.wid.toFixed(1)} |`);
     const rec=sanitize(t);rec.photos=photos.map(({id,role,added,path})=>({id,role,added,path}));rec.thumbPath=thumbPath;rec.folder=`library/tools/${base}`;out.push(rec)}
   files.set('library/library.json',enc.encode(JSON.stringify({app:'shadow-board',version:2,updated:Math.max(LS.get('lastDel',0),...tools.map(t=>+t.updated||0)),tools:out},null,1)));
-  files.set('library/README.md',enc.encode(['# Tool shadow board library','',`${plural(out.length,'tool')}. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow board app.`,'',
+  files.set('library/README.md',enc.encode(['# Tool shadow board library','',`${plural(out.length,'tool')}. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.`,'',
     '| Tool | Brand | Model | Category | Board | Outline (mm) |','|---|---|---|---|---|---|',...rows,''].join('\n')));
   return files}
 async function gitSha(bytes){const head=new TextEncoder().encode('blob '+bytes.length+'\0'),all=new Uint8Array(head.length+bytes.length);all.set(head);all.set(bytes,head.length);
@@ -991,7 +994,7 @@ $('#subGo').onclick=async()=>{const pick=[...document.querySelectorAll('[data-pi
   if(!pick.length){$('#subMsg').textContent='Pick at least one tool.';return}LS.set('subName',who);
   const data=JSON.stringify({app:'shadow-board',kind:'submission',version:2,from:who,submitted:new Date().toISOString(),tools:pick.map(({fromRepo,submittedAt,...t})=>t)});
   const fname=`shadow_board_submission_${slug(who)}_${stamp()}.txt`,file=new File([data],fname,{type:'text/plain'});
-  let shared=false;try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Shadow board tools from '+who,text:`${plural(pick.length,'tool')} for the shadow board library. Open the Shadow board app, go to Library, tap Review a submission and pick this file.`});shared=true}}
+  let shared=false;try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Shadow5S tools from '+who,text:`${plural(pick.length,'tool')} for the shadow board library. Open the Shadow5S app, go to Library, tap Review a submission and pick this file.`});shared=true}}
   catch(e){if(e&&e.name==='AbortError'){$('#subMsg').textContent='Not sent.';return}}
   if(!shared)saveFile(fname,file,'text/plain');
   const now=Date.now();for(const t of pick)await store.put(Object.assign({},t,{submittedAt:now}));await reload();
@@ -999,7 +1002,7 @@ $('#subGo').onclick=async()=>{const pick=[...document.querySelectorAll('[data-pi
 
 let pending=[],pendFrom='';
 $('#fReview').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let j;
-  try{j=JSON.parse(await f.text())}catch(err){$('#libStatus').textContent="That file isn't a Shadow board submission.";return}
+  try{j=JSON.parse(await f.text())}catch(err){$('#libStatus').textContent="That file isn't a Shadow5S submission.";return}
   const list=Array.isArray(j)?j:(j&&j.tools)||[];pendFrom=String(j&&j.from||'someone').slice(0,80);
   pending=list.filter(r=>r&&typeof r==='object'&&r.name&&parse(r.pts).length).slice(0,200).map(r=>{const c=sanitize(r);
     c.photos=Array.isArray(r.photos)?r.photos.filter(p=>p&&JPEG.test(p.src||'')).slice(0,60).map(p=>({id:okId(p.id)?p.id:pid(),role:ROLES.includes(p.role)?p.role:'Other',src:p.src,added:+p.added||0})):[];
@@ -1106,11 +1109,11 @@ $('#selGo').onclick=()=>{const sel=tools.filter(t=>selSet.has(t.id)).sort(byName
   saveFile(`${tag}_${suffix}.zip`,makeZip(files),'application/zip');$('#selMsg').textContent=`Saved a ZIP with ${plural(n,'file')}.`+(app?' '+app.tip:'')};
 
 /* ---------- welcome video ---------- */
-const WELCOME_DEFAULT={videoUrl:'https://youtu.be/cLCeIunj8bQ',title:'How Shadow Board works',note:'Shadow Board is in beta. Watch this quick demo, then trace your first tool.'};
+const WELCOME_DEFAULT={videoUrl:'https://youtu.be/cLCeIunj8bQ',title:'How Shadow5S works',note:'Shadow5S is in beta. Watch this quick demo, then trace your first tool.'};
 let welcome=WELCOME_DEFAULT;
 const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/)||String(u||'').match(/^([A-Za-z0-9_-]{11})$/);return m?m[1]:''};
 function openWelcome(){const id=ytId(welcome.videoUrl);$('#wTitle').textContent=String(welcome.title||WELCOME_DEFAULT.title).slice(0,120);$('#wNote').textContent=String(welcome.note||'').slice(0,400);
-  $('#wVideo').innerHTML=id?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1" title="Shadow board demo video" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`:'<p class="note" style="color:#fff;padding:20px">The demo video is not available right now.</p>';
+  $('#wVideo').innerHTML=id?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1" title="Shadow5S demo video" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`:'<p class="note" style="color:#fff;padding:20px">The demo video is not available right now.</p>';
   $('#wLink').href=id?'https://youtu.be/'+id:'#';$('#wSkip').checked=LS.get('welcomeSeen','')===id&&!!id;$('#welcome').classList.add('on')}
 function closeWelcome(){const id=ytId(welcome.videoUrl);if($('#wSkip').checked)LS.set('welcomeSeen',id);else LS.set('welcomeSeen','');$('#wVideo').innerHTML='';$('#welcome').classList.remove('on')}
 $('#wClose').onclick=closeWelcome;$('#wStart').onclick=closeWelcome;$('#welcome').onclick=e=>{if(e.target.id==='welcome')closeWelcome()};
@@ -1122,7 +1125,7 @@ $('#btnDemo').onclick=openWelcome;
 /* ---------- install help ---------- */
 let deferredInstall=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const b=$('#iNow');if(b)b.hidden=false});
-addEventListener('appinstalled',()=>{deferredInstall=null;const b=$('#iNow');if(b)b.hidden=true;$('#iMsg').textContent='Installed. You can open Shadow Board from your home screen or apps list.'});
+addEventListener('appinstalled',()=>{deferredInstall=null;const b=$('#iNow');if(b)b.hidden=true;$('#iMsg').textContent='Installed. You can open Shadow5S from your home screen or apps list.'});
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function platformKey(){const u=navigator.userAgent;if(/Android/i.test(u))return'android';if(/iPhone|iPad|iPod/i.test(u)||(navigator.maxTouchPoints>1&&/Macintosh/.test(u)))return'ios';if(/Windows/i.test(u))return'windows';if(/Macintosh/i.test(u))return'mac';return'other'}
 function openInstall(){const k=platformKey();document.querySelectorAll('#install .plat').forEach(el=>{el.classList.toggle('you',el.dataset.p===k);el.open=el.dataset.p===k});
@@ -1136,12 +1139,12 @@ document.querySelectorAll('[data-install]').forEach(b=>b.addEventListener('click
 
 /* ---------- share the app ---------- */
 const APP_URL=/github\.io$/.test(location.hostname)?location.origin+location.pathname.replace(/[^/]*$/,''):'https://babinspace.github.io/Shadow-Board/';
-const SHARE_TEXT='Shadow Board: trace a tool from one photo on standard paper and get a true-to-scale shadow board outline. Free web app for Android, iPhone and computers.';
+const SHARE_TEXT='Shadow5S: trace a tool from one photo on standard paper and get a true-to-scale shadow board outline. Free web app for Android, iPhone and computers.';
 let qrLoaded=null;
 function loadQr(){return qrLoaded||(qrLoaded=new Promise((res,rej)=>{if(window.qrcode)return res();const s=document.createElement('script');s.src='qrcode.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)}))}
 async function openShare(){$('#shUrl').value=APP_URL;$('#shMsg').textContent='';$('#shNative').hidden=!navigator.share;$('#share').classList.add('on');
   try{await loadQr();const q=qrcode(0,'M');q.addData(APP_URL);q.make();$('#shQr').innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){$('#shQr').innerHTML='<p class="note">QR code unavailable offline.</p>'}}
-$('#shNative').onclick=async()=>{try{await navigator.share({title:'Shadow Board',text:SHARE_TEXT,url:APP_URL});$('#shMsg').textContent='Shared.'}catch(e){if(e&&e.name!=='AbortError')$('#shMsg').textContent="Couldn't open sharing. Copy the link instead."}};
+$('#shNative').onclick=async()=>{try{await navigator.share({title:'Shadow5S',text:SHARE_TEXT,url:APP_URL});$('#shMsg').textContent='Shared.'}catch(e){if(e&&e.name!=='AbortError')$('#shMsg').textContent="Couldn't open sharing. Copy the link instead."}};
 $('#shCopy').onclick=async()=>{const t=SHARE_TEXT+' '+APP_URL;try{await navigator.clipboard.writeText(t);$('#shMsg').textContent='Link and message copied. Paste it into a text, email or Teams.'}catch(e){$('#shUrl').select();$('#shMsg').textContent='Select the link and copy it.'}};
 $('#shClose').onclick=()=>$('#share').classList.remove('on');$('#share').onclick=e=>{if(e.target.id==='share')$('#share').classList.remove('on')};
 document.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openShare()}));
