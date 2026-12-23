@@ -337,7 +337,8 @@ $('#playVid').addEventListener('click',()=>{ev('video-play');$('#videoBox').inne
   const dp=a=>`https://www.amazon.com/dp/${a}?tag=${TAG}`,cart=()=>{try{return JSON.parse(localStorage.getItem('sb_cart')||'{}')||{}}catch(e){return{}}};
   const save=c=>{try{localStorage.setItem('sb_cart',JSON.stringify(c))}catch(e){}};
   const shape=t=>{const p=String(t.pts||'').split(' ').map(v=>v.split(',').map(Number)).filter(v=>v.length===2&&v.every(isFinite));if(p.length<3)return'';const L=+t.len||1,W=+t.wid||1,m=Math.max(L,W)*.06;
-    return`<svg viewBox="${-m} ${-m} ${L+2*m} ${W+2*m}" preserveAspectRatio="xMidYMid meet"><path d="M${p.map(v=>v[0].toFixed(1)+' '+v[1].toFixed(1)).join(' L')}Z" fill="#fc6434"/></svg>`};
+    const rs=[p].concat(String(t.holes||'').split(';').map(h=>h.trim().split(/\s+/).map(v=>v.split(',').map(Number)).filter(v=>v.length===2&&v.every(isFinite))).filter(h=>h.length>2));
+    return`<svg viewBox="${-m} ${-m} ${L+2*m} ${W+2*m}" preserveAspectRatio="xMidYMid meet"><path d="${rs.map(r=>'M'+r.map(v=>v[0].toFixed(1)+' '+v[1].toFixed(1)).join(' L')+'Z').join(' ')}" fill="#fc6434" fill-rule="evenodd"/></svg>`};
   const qty=(a,title)=>`<span class="qty" data-qa="${a}" data-qt="${esc(title)}"><button type="button" data-q="-1" aria-label="Fewer">−</button><span>0</span><button type="button" data-q="1" aria-label="More">+</button></span>`;
   const view=a=>`<a href="${dp(a)}" target="_blank" rel="sponsored noopener" data-ev="store-view">View on Amazon</a>`;
   let picks=[],libT=[];
