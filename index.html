@@ -421,7 +421,9 @@ details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[o
   <div><label for="useFor">How will you use this?</label><select id="useFor"><option value="" disabled>Choose one…</option><option value="laser">Laser cutter</option><option value="router">CNC router</option><option value="vinyl">Vinyl / craft cutter</option><option value="hand">Print and cut by hand (Dremel, knife)</option><option value="catalog">Handout or catalog</option><option value="files">Other: just the files</option></select></div>
   <p class="note" id="useNote"></p>
   <div id="xMain" style="display:grid;gap:12px">
-  <div class="row" id="xLayBox"><div><label for="xLay">Layout</label><select id="xLay"><option value="zip">One file per tool (ZIP)</option><option value="sheet">All on one sheet</option></select></div><div id="xWBox"><label for="xW">Sheet width (mm)</label><input id="xW" type="number" min="100" max="3000" step="1"></div></div>
+  <div class="row" id="xLayBox"><div><label for="xLay">Layout</label><select id="xLay"><option value="zip">One file per tool (ZIP)</option><option value="sheet">One sheet, in rows</option><option value="nest">One sheet, nested (least material)</option></select></div><div id="xWBox"><label for="xW" id="xWLbl">Sheet width (mm)</label><input id="xW" type="number" min="100" max="3000" step="1"></div></div>
+  <div class="row" id="xRollBox"><div id="xPreBox"><label for="xRoll">Common roll sizes</label><select id="xRoll"><option value="229">9 in (229 mm)</option><option value="305">12 in (305 mm)</option><option value="381">15 in (381 mm)</option><option value="457">18 in (457 mm)</option><option value="610">24 in (610 mm)</option><option value="762">30 in (762 mm)</option><option value="1219">48 in (1219 mm)</option><option value="">Other: type it in</option></select></div><div><label for="xGap">Space between shapes (mm)</label><input id="xGap" type="number" min="0" max="50" step="0.5" inputmode="decimal"></div></div>
+  <p class="note" id="xNestNote"></p>
   <div id="xRouter"><div class="row"><div><label for="xDepth" id="xDepthLbl">Pocket depth (mm)</label><input id="xDepth" type="number" min="1" max="300" step="0.5" inputmode="decimal" placeholder="e.g. 25"></div></div><p class="note" id="xDepthNote"></p></div>
   <div class="row" id="xLaser"><div><label for="gPow">G-code power %</label><input id="gPow" type="number" min="1" max="100"></div><div><label for="gSpd">Speed mm/min</label><input id="gSpd" type="number" min="10"></div><div><label for="gPass">Passes</label><input id="gPass" type="number" min="1" max="20"></div></div>
   <div id="xPdf" style="display:grid;gap:12px">
@@ -1278,13 +1280,34 @@ $('#grid').addEventListener('change',e=>{const b=e.target.closest('[data-sel]');
 $('#grid').addEventListener('click',e=>{const f=e.target.closest('[data-fsel]');if(!f)return;e.preventDefault();const d=f.closest('details'),bs=[...d.querySelectorAll('[data-sel]')],all=bs.length&&bs.every(b=>b.checked);
   bs.forEach(b=>{b.checked=!all;!all?selSet.add(b.dataset.sel):selSet.delete(b.dataset.sel)});setTimeout(updateSel)},true);
 $('#selAll').onclick=()=>{lastList.forEach(t=>selSet.add(t.id));renderLib();updateSel()};$('#selNone').onclick=()=>{selSet.clear();renderLib();updateSel()};
-function sheetPack(list,W,gap){const it=list.map(t=>({t,w:+t.len,h:+t.wid})).sort((a,b)=>b.h-a.h||b.w-a.w);let x=gap,y=gap,rh=0,mw=0;
+function sheetPack(list,W,gap){const it=list.map(t=>({t,w:+t.len,h:+t.wid,rs:rings(t)})).sort((a,b)=>b.h-a.h||b.w-a.w);let x=gap,y=gap,rh=0,mw=0;
   for(const i of it){if(x>gap&&x+i.w+gap>W){x=gap;y+=rh+gap;rh=0}i.x=x;i.y=y;x+=i.w+gap;rh=Math.max(rh,i.h);mw=Math.max(mw,x)}return{it,W:mw,H:y+rh+gap}}
-function sheetSvg(list,W,stroke='#ff0000',app=''){const L=sheetPack(list,W,10),f=n=>(+n).toFixed(3);
-  return`<?xml version="1.0" encoding="UTF-8"?>\n<!-- ${plural(list.length,'tool')} on one sheet${app?' for '+app:''}, ${f(L.W)} x ${f(L.H)} mm, true scale, units in millimeters -->\n<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="${f(L.W)}mm" height="${f(L.H)}mm" viewBox="0 0 ${f(L.W)} ${f(L.H)}">\n`+
-    L.it.map(i=>`<g><title>${esc(i.t.name)}</title><path fill="none" stroke="${stroke}" stroke-width="0.1" d="${ringsD(rings(i.t),(x,y)=>f(x+i.x)+' '+f(y+i.y))}"/></g>`).join('\n')+'\n</svg>\n'}
-function sheetDxf(list,W,byDepth=false){const L=sheetPack(list,W,10),o=['0','SECTION','2','HEADER','9','$INSUNITS','70','4','0','ENDSEC','0','SECTION','2','ENTITIES'];
-  for(const i of L.it){const lay=byDepth&&+i.t.depth?depthLayer(i.t.depth):(slug(i.t.name).slice(0,60)||'TOOL');for(const p of rings(i.t)){if(p.length<3)continue;o.push('0','POLYLINE','8',lay,'66','1','70','1','10','0','20','0','30','0');
+/* true-shape nesting on a raster: each part (grown by half the gap) is tried at 4 turns and dropped at the lowest spot it fits */
+function nestPack(list,W,gap){const r=Math.max(.5,W/260),Wc=Math.floor((W-gap)/r),m=gap/2,cv2=document.createElement('canvas'),g=cv2.getContext('2d',{willReadFrequently:true});
+  const rows=[],nx=[];const row=y=>{while(rows.length<=y){rows.push(new Uint8Array(Wc));nx.push(new Int32Array(Wc+1).fill(Wc))}return y};
+  const rot=(p,k,L,H)=>p.map(([x,y])=>k===0?[x,y]:k===1?[H-y,x]:k===2?[L-x,H-y]:[y,L-x]);
+  const shape=(t,k)=>{let rs=rings(t).map(q=>rot(q,k,+t.len,+t.wid));{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const p of rs[0]){a=Math.min(a,p[0]);b=Math.min(b,p[1]);c=Math.max(c,p[0]);d=Math.max(d,p[1])}rs=rs.map(q=>q.map(([x,y])=>[x-a,y-b]));var w=c-a,h=d-b}const cw=Math.ceil((w+gap)/r)+2,ch=Math.ceil((h+gap)/r)+2;
+    cv2.width=cw;cv2.height=ch;g.clearRect(0,0,cw,ch);g.setTransform(1/r,0,0,1/r,0,0);g.translate(m+r,m+r);
+    g.beginPath();const o=rs[0];o.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle='#000';g.fill();if(gap>0){g.lineWidth=gap;g.lineJoin='round';g.strokeStyle='#000';g.stroke()}
+    const d=g.getImageData(0,0,cw,ch).data,sp=[];let y0=-1,y1=-1;
+    for(let y=0;y<ch;y++){const segs=[];let a=-1;for(let x=0;x<=cw;x++){const on=x<cw&&d[(y*cw+x)*4+3]>40;if(on&&a<0)a=x;if(!on&&a>=0){segs.push([a,x-1]);a=-1}}if(segs.length){if(y0<0)y0=y;y1=y}sp.push(segs)}
+    let x0=1e9,x1=-1;for(const segs of sp)for(const[a,b]of segs){if(a<x0)x0=a;if(b>x1)x1=b}
+    return{rs,k,w,h,sp:sp.slice(y0,y1+1).map(segs=>segs.map(([a,b])=>[a-x0,b-x0])),sw:x1-x0+1,sh:y1-y0+1,ox:(m+r)/r-x0,oy:(m+r)/r-y0}};
+  const fits=(S,x,y)=>{let jump=x;for(let j=0;j<S.sh;j++){const yy=y+j;if(yy>=rows.length)continue;const n=nx[yy];for(const[a,b]of S.sp[j]){const c=n[x+a];if(c<=x+b){const need=c-a+1;if(need>jump)jump=need}}}return jump===x?-1:jump};
+  const place=(S,x,y)=>{for(let j=0;j<S.sh;j++){const yy=row(y+j),R2=rows[yy];for(const[a,b]of S.sp[j])for(let i=x+a;i<=x+b;i++)R2[i]=1;const n=nx[yy];let nxt=Wc;for(let i=Wc-1;i>=0;i--){if(R2[i])nxt=i;n[i]=nxt}n[Wc]=Wc}};
+  const items=list.map(t=>({t,a:(+t.len)*(+t.wid)})).sort((p,q)=>q.a-p.a),out=[],skip=[];let top=0;
+  for(const I of items){let best=null;const ks=(+I.t.len===+I.t.wid)?[0,1]:[0,1,2,3];
+    for(const k of ks){const S=shape(I.t,k);if(S.sw>Wc)continue;
+      search:for(let y=0;;y++){if(best&&y+S.sh>best.y+best.S.sh)break;for(let x=0;x+S.sw<=Wc;){const j=fits(S,x,y);if(j<0){const sc=Math.max(top,y+S.sh);if(!best||sc<best.sc||(sc===best.sc&&(y<best.y||(y===best.y&&x<best.x))))best={S,x,y,sc};break search}x=j}if(y>rows.length+2)break}}
+    if(!best){skip.push(I.t);continue}place(best.S,best.x,best.y);top=Math.max(top,best.y+best.S.sh);
+    const dx=gap/2+(best.x+best.S.ox)*r-m,dy=gap/2+(best.y+best.S.oy)*r-m;out.push({t:I.t,rs:best.S.rs,x:dx,y:dy,w:best.S.w,h:best.S.h})}
+  let H=0;for(const i of out)for(const q of i.rs)for(const p of q)H=Math.max(H,p[1]+i.y);return{it:out,W,H:H+gap,skip}}
+function sheetLayout(list,W,mode,gap){return mode==='nest'?nestPack(list,W,gap):sheetPack(list,W,gap)}
+function sheetSvg(L,stroke='#ff0000',app=''){const f=n=>(+n).toFixed(3);
+  return`<?xml version="1.0" encoding="UTF-8"?>\n<!-- ${plural(L.it.length,'tool')} on one sheet${app?' for '+app:''}, ${f(L.W)} x ${f(L.H)} mm, true scale, units in millimeters -->\n<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="${f(L.W)}mm" height="${f(L.H)}mm" viewBox="0 0 ${f(L.W)} ${f(L.H)}">\n`+
+    L.it.map(i=>`<g><title>${esc(i.t.name)}</title><path fill="none" stroke="${stroke}" stroke-width="0.1" d="${ringsD(i.rs,(x,y)=>f(x+i.x)+' '+f(y+i.y))}"/></g>`).join('\n')+'\n</svg>\n'}
+function sheetDxf(L,byDepth=false){const o=['0','SECTION','2','HEADER','9','$INSUNITS','70','4','0','ENDSEC','0','SECTION','2','ENTITIES'];
+  for(const i of L.it){const lay=byDepth&&+i.t.depth?depthLayer(i.t.depth):(slug(i.t.name).slice(0,60)||'TOOL');for(const p of i.rs){if(p.length<3)continue;o.push('0','POLYLINE','8',lay,'66','1','70','1','10','0','20','0','30','0');
     p.forEach(([x,y])=>o.push('0','VERTEX','8',lay,'10',(x+i.x).toFixed(3),'20',(L.H-(y+i.y)).toFixed(3),'30','0'));o.push('0','SEQEND','8',lay)}}
   o.push('0','ENDSEC','0','EOF');return o.join('\n')+'\n'}
 /* ---------- PDF export (templates at true scale, or catalog pages) ---------- */
@@ -1402,13 +1425,15 @@ const USES={laser:{note:'Import the SVG in LightBurn, MillMage, xTool Creative S
 let xList=[],xOnDepth=null;
 const depthTag=d=>(+d?`${(+d).toFixed(1).replace(/\.0$/,'')}`:'');
 const withDepth=(t,d)=>Object.assign({},t,{depth:+t.depth||+d||0});
-function gcSheetFile(list,W,pow,spd,passes){const L=sheetPack(list,W,10),S1=Math.round(Math.max(1,Math.min(100,pow))*10),o=[`; ${plural(list.length,'tool')} on one sheet, ${L.W.toFixed(1)} x ${L.H.toFixed(1)} mm, origin bottom-left`,'G21','G90','M5'];
-  for(const i of L.it){const rs=rings(i.t).filter(q=>q.length>2).map(q=>q.map(([x,y])=>[x+i.x,L.H-(y+i.y)]));o.push(`; ${String(i.t.name).replace(/[\r\n;]/g,' ')}`);
+function gcSheetFile(L,pow,spd,passes){const list=L.it,S1=Math.round(Math.max(1,Math.min(100,pow))*10),o=[`; ${plural(list.length,'tool')} on one sheet, ${L.W.toFixed(1)} x ${L.H.toFixed(1)} mm, origin bottom-left`,'G21','G90','M5'];
+  for(const i of L.it){const rs=i.rs.filter(q=>q.length>2).map(q=>q.map(([x,y])=>[x+i.x,L.H-(y+i.y)]));o.push(`; ${String(i.t.name).replace(/[\r\n;]/g,' ')}`);
     for(let k=0;k<passes;k++)for(const p of rs.slice(1).concat([rs[0]])){o.push(`G0 X${p[0][0].toFixed(3)} Y${p[0][1].toFixed(3)}`,`M4 S${S1}`);p.slice(1).concat([p[0]]).forEach(([x,y],j)=>o.push(`G1 X${x.toFixed(3)} Y${y.toFixed(3)}`+(j?'':` F${Math.round(spd)}`)));o.push('M5')}}
   o.push('G0 X0 Y0','M2');return o.join('\n')+'\n'}
 function xUpdate(){const u=$('#useFor').value,U=USES[u],multi=xList.length>1,lay=$('#xLay').value;
   $('#xMain').hidden=!u;$('#useNote').textContent=U?U.note:'Pick how you\'ll cut or use the outline. The app remembers your choice.';if(!U)return;
-  $('#xLayBox').hidden=!(multi&&U.multi);$('#xWBox').hidden=lay!=='sheet';$('#xRouter').hidden=u!=='router';$('#xLaser').hidden=u!=='laser';$('#xPdf').hidden=!(u==='hand'||u==='catalog');
+  const one=multi&&U.multi&&lay!=='zip';$('#xLayBox').hidden=!(multi&&U.multi);$('#xWBox').hidden=!one;$('#xRollBox').hidden=!one;$('#xPreBox').hidden=u!=='vinyl';
+  $('#xWLbl').textContent=u==='vinyl'?'Roll width (mm)':'Sheet width (mm)';{const o=[...$('#xRoll').options].find(o=>o.value&&+o.value===+$('#xW').value);$('#xRoll').value=o?o.value:''}
+  $('#xNestNote').textContent=!one?'':lay==='nest'?'Shapes are turned and fitted into each other\'s gaps by their real outlines, packed from one end so the file is as short as possible.':'Shapes go in rows by their bounding boxes. Pick "nested" to use less material.';$('#xRouter').hidden=u!=='router';$('#xLaser').hidden=u!=='laser';$('#xPdf').hidden=!(u==='hand'||u==='catalog');
   if(u==='router'){const own=xList.filter(t=>+t.depth).length;$('#xDepthLbl').textContent=multi?'Pocket depth for tools without one (mm)':'Pocket depth (mm)';
     $('#xDepthNote').textContent=multi&&own?`${plural(own,'tool')} already ${own>1?'have':'has'} a depth saved and will use ${own>1?'their':'its'} own.`:'Usually the tool\'s thickness plus a few millimeters.'}
   const B=[];if(u==='laser')B.push(['svg','Download SVG',1],['dxf','DXF'],['gc','Laser G-code']);
@@ -1417,14 +1442,16 @@ function xUpdate(){const u=$('#useFor').value,U=USES[u],multi=xList.length>1,lay
   const bh=B.map(([k,l,p])=>`<button data-x="${k}"${p?' class="pri"':''}>${l}</button>`).join('');if($('#xBtns').dataset.h!==bh){$('#xBtns').innerHTML=bh;$('#xBtns').dataset.h=bh}
   if(u==='hand'||u==='catalog')pdfUpdate()}
 function openExport(list,opt={}){list=list.filter(t=>t&&parse(t.pts).length>2);if(!list.length)return;xList=list.map(t=>Object.assign({},t,{len:+t.len,wid:+t.wid,depth:+t.depth||0}));xOnDepth=opt.onDepth||null;
-  $('#useFor').value=LS.get('useFor','');$('#xLay').value=LS.get('xLay','zip');$('#xW').value=LS.get('xW',610);
+  $('#useFor').value=LS.get('useFor','');$('#xLay').value=LS.get('xLay','zip');$('#xW').value=LS.get('xW',610);$('#xGap').value=LS.get('xGap',6);
   $('#xDepth').value=xList.length===1&&xList[0].depth?xList[0].depth:LS.get('xDepth','');$('#gPow').value=LS.get('gPow',80);$('#gSpd').value=LS.get('gSpd',600);$('#gPass').value=LS.get('gPass',2);
   const d={pdfPage:'letter',pdfBig:'tile',pdfStyle:'line'};for(const k in d)$('#'+k).value=LS.get(k,d[k]);['pdfLabels','pdfScale','pdfPhotos'].forEach(k=>$('#'+k).checked=LS.get(k,true));
   $('#expFor').textContent=xList.length===1?xList[0].name:plural(xList.length,'tool')+' selected';$('#xMsg').textContent='';xUpdate();$('#expSheet').classList.add('on')}
-['useFor','xLay','xW','xDepth','gPow','gSpd','gPass'].forEach(k=>$('#'+k).addEventListener('change',()=>{LS.set(k,$('#'+k).value);
+$('#xRoll').addEventListener('change',()=>{const v=$('#xRoll').value;if(v){$('#xW').value=v;LS.set('xW',v)}else $('#xW').focus();xUpdate()});
+['useFor','xLay','xW','xGap','xDepth','gPow','gSpd','gPass'].forEach(k=>$('#'+k).addEventListener('change',()=>{LS.set(k,$('#'+k).value);
   if(k==='xDepth'&&xList.length===1){const v=Math.max(0,+$('#xDepth').value||0);xList[0].depth=v;if(xOnDepth)xOnDepth(v)}xUpdate()}));
 $('#xClose').onclick=()=>$('#expSheet').classList.remove('on');
-$('#xBtns').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const k=b.dataset.x,u=$('#useFor').value,n=xList.length,multi=n>1,sheet=multi&&$('#xLay').value==='sheet',W=Math.max(100,+$('#xW').value||610);
+$('#xBtns').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const k=b.dataset.x,u=$('#useFor').value,n=xList.length,multi=n>1,lay=$('#xLay').value,sheet=multi&&lay!=='zip',W=Math.max(100,+$('#xW').value||610),gap=Math.max(0,Math.min(50,+$('#xGap').value||0));let LY=null;const lay1=l=>LY||(LY=sheetLayout(l,W,lay,gap));
+  if(sheet&&lay==='nest'&&k!=='pdf'&&k!=='pkg'&&!b.dataset.go){b.dataset.go=1;$('#xMsg').textContent=`Nesting ${plural(n,'shape')}…`;setTimeout(()=>b.click(),40);return}delete b.dataset.go;
   const dDef=u==='router'?+$('#xDepth').value||0:0,list=xList.map(t=>withDepth(t,dDef)),tag=multi?`shadow_board_${n}_tools_${stamp()}`:slug(list[0].name);
   if(u==='router'&&list.some(t=>!+t.depth)){$('#xMsg').textContent='Enter a pocket depth first.';$('#xDepth').focus();return}
   const dn=t=>u==='router'&&+t.depth?`_${depthTag(t.depth)}mm_deep`:'';let msg='';
@@ -1433,12 +1460,14 @@ $('#xBtns').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if
     msg=`Saved a PDF: ${plan.summary}`+(o.mode==='cat'?'':' Print at Actual size (100%).')}
   else if(k==='pkg'){exportPackage(list);msg=`Saved the full package for ${plural(n,'tool')}.`}
   else if(k==='gc'){const pw=+$('#gPow').value||80,sp=+$('#gSpd').value||600,pa=Math.max(1,Math.min(20,+$('#gPass').value||1));
-    if(!multi)saveFile(tag+'_laser.nc',gcFile(list[0],pw,sp,pa),'text/plain');else if(sheet)saveFile(tag+'_sheet_laser.nc',gcSheetFile(list,W,pw,sp,pa),'text/plain');
+    if(!multi)saveFile(tag+'_laser.nc',gcFile(list[0],pw,sp,pa),'text/plain');else if(sheet)saveFile(tag+'_sheet_laser.nc',gcSheetFile(lay1(list),pw,sp,pa),'text/plain');
     else{const used={};saveFile(tag+'_laser_gcode.zip',makeZip(list.map(t=>{let b=slug(t.name);b=used[b]?b+'_'+(++used[b]):(used[b]=1,b);return{name:b+'_laser.nc',data:gcFile(t,pw,sp,pa)}})),'application/zip')}
     msg='Saved laser G-code (GRBL, M4 dynamic power). Check power, speed and origin on your machine before running.'}
   else{const ext=k,mk=t=>ext==='dxf'?dxfFile(t):svgFile(t);
     if(!multi){const fn=`${tag}_shadow${dn(list[0])}.${ext}`;saveFile(fn,mk(list[0]),ext==='dxf'?'application/dxf':'image/svg+xml');msg=`Saved ${fn}. `}
-    else if(sheet){saveFile(`${tag}_sheet.${ext}`,ext==='dxf'?sheetDxf(list,W,u==='router'):sheetSvg(list,W),ext==='dxf'?'application/dxf':'image/svg+xml');const L=sheetPack(list,W,10);msg=`Saved one sheet: ${plural(n,'tool')} in ${L.W.toFixed(0)} × ${L.H.toFixed(0)} mm, 10 mm apart. `}
+    else if(sheet){const L=lay1(list),nm=lay==='nest'?(u==='vinyl'?'roll':'nested'):'sheet';saveFile(`${tag}_${nm}.${ext}`,ext==='dxf'?sheetDxf(L,u==='router'):sheetSvg(L),ext==='dxf'?'application/dxf':'image/svg+xml');
+      const area=L.it.reduce((s2,i)=>s2+polyArea(i.rs[0]),0),use=Math.round(100*area/(L.W*L.H));
+      msg=`Saved one ${u==='vinyl'&&lay==='nest'?'file for a '+L.W.toFixed(0)+' mm roll':'sheet'}: ${plural(L.it.length,'tool')} in ${L.W.toFixed(0)} × ${L.H.toFixed(0)} mm (${(L.H/25.4).toFixed(1)} in long), ${gap} mm apart, about ${use}% of the material used. `+(L.skip&&L.skip.length?`Too wide for this width, left out: ${L.skip.map(t=>t.name).join(', ')}. `:'')}
     else{const used={};saveFile(`${tag}_${ext}.zip`,makeZip(list.map(t=>{let b=slug(t.name);b=used[b]?b+'_'+(++used[b]):(used[b]=1,b);return{name:`${b}_shadow${dn(t)}.${ext}`,data:mk(t)}})),'application/zip');msg=`Saved a ZIP with ${plural(n,'file')}. `}
     msg+=USES[u].note}
   $('#xMsg').textContent=msg;if($('#selMsg'))$('#selMsg').textContent=msg});
