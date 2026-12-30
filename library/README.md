@@ -1,6 +1,6 @@
 # Tool shadow board library
 
-62 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
+64 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
 
 | Tool | Brand | Model | Category | Board | Outline (mm) |
 |---|---|---|---|---|---|
@@ -17,6 +17,7 @@
 | [Hand Pryor 1](tools/Hand_Pryor_1/README.md) |  |  |  |  | 254.6 x 38.1 |
 | [Hand Pryor 1](tools/Hand_Pryor_1_2/README.md) |  |  |  |  | 254.6 x 38.1 |
 | [Hand Pryor 2](tools/Hand_Pryor_2/README.md) |  |  |  |  | 166.6 x 32.8 |
+| [Insulation knife](tools/Insulation_knife/README.md) |  |  |  |  | 330.7 x 45.1 |
 | [Needle nose pliers](tools/Needle_nose_pliers/README.md) | Rock river | 2112079 |  | Station 1 | 228.0 x 66.1 |
 | [Ratchet](tools/Ratchet/README.md) |  |  | Hand tools / Sockets & ratchets |  | 209.7 x 35.1 |
 | [Remote control dish network](tools/Remote_control_dish_network/README.md) |  |  |  |  | 304.2 x 253.7 |
@@ -30,6 +31,7 @@
 | [Screwdriver set, piece 7](tools/Screwdriver_set_piece_7/README.md) |  |  | Hand tools / Screwdrivers |  | 92.6 x 15.4 |
 | [Screwdriver set, piece 8](tools/Screwdriver_set_piece_8/README.md) |  |  | Hand tools / Screwdrivers |  | 92.9 x 15.3 |
 | [Small dead blow hammer](tools/Small_dead_blow_hammer/README.md) | Gear Wrench | 69-501G | Hand tools / Hammers & mallets |  | 306.3 x 123.1 |
+| [Spreader scraper](tools/Spreader_scraper/README.md) | Hyde |  |  |  | 192.6 x 72.5 |
 | [Square](tools/Square/README.md) |  |  |  |  | 350.7 x 251.2 |
 | [t0001 Pliers](tools/t0001_Pliers/README.md) |  |  | Hand tools / Pliers |  | 159.0 x 106.2 |
 | [t0006 Unidentified tool](tools/t0006_Unidentified_tool/README.md) |  |  |  |  | 291.5 x 129.7 |
