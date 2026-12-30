@@ -1,6 +1,6 @@
 # Tool shadow board library
 
-57 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
+58 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
 
 | Tool | Brand | Model | Category | Board | Outline (mm) |
 |---|---|---|---|---|---|
@@ -10,6 +10,7 @@
 | [3 lb mini sledge hammer](tools/3_lb_mini_sledge_hammer/README.md) | Gear wrench | 69-700G | Hand tools / Hammers & mallets |  | 279.1 x 136.8 |
 | [6" adjustable wrench](tools/6_adjustable_wrench/README.md) | Craftsman |  | Hand tools / Wrenches |  | 159.2 x 53.3 |
 | [Adjustable wrench](tools/Adjustable_wrench/README.md) | Craftsman | CMMT81622 | Hand tools / Wrenches |  | 211.6 x 67.7 |
+| [Beam anchoe](tools/Beam_anchoe/README.md) | Fall tech | C000120606 |  | Station 1 | 386.3 x 185.9 |
 | [Can opener](tools/Can_opener/README.md) | KitchenAid |  |  |  | 221.7 x 112.5 |
 | [Glass](tools/Glass/README.md) |  |  |  |  | 441.6 x 325.5 |
 | [Needle nose pliers](tools/Needle_nose_pliers/README.md) | Rock river | 2112079 |  | Station 1 | 228.0 x 66.1 |
