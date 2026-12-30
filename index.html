@@ -1043,7 +1043,7 @@ $('#ghRepo').value=gh.repo;$('#ghBranch').value=gh.branch;$('#ghToken').value=gh
 $('#ghSave').onclick=()=>{const rp=$('#ghRepo').value.trim(),t=$('#ghToken').value.trim();
   if(!/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(rp)){$('#ghMsg').textContent='Repository should look like owner/name, e.g. BabinSpace/Shadow-Board.';return}
   LS.set('ghRepo',rp);LS.set('ghBranch',$('#ghBranch').value.trim()||'main');if(t&&!/^•+$/.test(t))LS.set('ghToken',t);$('#ghToken').value=gh.token?'••••••••':'';
-  $('#ghMsg').textContent=gh.token?'Saved on this device. Syncing now…':'Saved. Add a token to sync.';ownerUi();if(gh.token)pushLibrary(true)};
+  $('#ghMsg').textContent=gh.token?'Saved on this device. Syncing now…':'Saved. Add a token to sync.';ownerUi();if(gh.token)Promise.resolve(pushLibrary(true)).finally(()=>{const m=$('#ghMsg'),st=$('#syncStatus');if(m)m.textContent='Saved on this device. '+(st&&st.textContent||'')})};
 $('#ghClear').onclick=()=>{try{localStorage.removeItem('sb_ghToken')}catch(e){}$('#ghToken').value='';$('#ghMsg').textContent='Token removed from this device. Your library stays in the repo.';ownerUi()};
 $('#ghSync').onclick=async()=>{await pullLibrary(true);if(gh.token)await pushLibrary(true)};
 
