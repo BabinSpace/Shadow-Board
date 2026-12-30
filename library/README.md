@@ -1,10 +1,11 @@
 # Tool shadow board library
 
-58 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
+60 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
 
 | Tool | Brand | Model | Category | Board | Outline (mm) |
 |---|---|---|---|---|---|
 | [10" in adjustable wrench](tools/10_in_adjustable_wrench/README.md) | Craftsman | CMMT81623 | Hand tools / Wrenches |  | 269.6 x 78.2 |
+| [100 ft tape](tools/100_ft_tape/README.md) |  |  |  | Station 3 | 152.4 x 139.9 |
 | [12 oz soft-face hammer](tools/12_oz_soft_face_hammer/README.md) | Gear wrench | 82260 | Hand tools / Hammers & mallets |  | 323.6 x 137.4 |
 | [16 Oz Ball Peen Hammer](tools/16_Oz_Ball_Peen_Hammer/README.md) | Gear wrench | 82251 | Hand tools / Hammers & mallets |  | 338.8 x 136.8 |
 | [3 lb mini sledge hammer](tools/3_lb_mini_sledge_hammer/README.md) | Gear wrench | 69-700G | Hand tools / Hammers & mallets |  | 279.1 x 136.8 |
@@ -13,6 +14,7 @@
 | [Beam anchoe](tools/Beam_anchoe/README.md) | Fall tech | C000120606 |  | Station 1 | 386.3 x 185.9 |
 | [Can opener](tools/Can_opener/README.md) | KitchenAid |  |  |  | 221.7 x 112.5 |
 | [Glass](tools/Glass/README.md) |  |  |  |  | 441.6 x 325.5 |
+| [Hand Pryor 1](tools/Hand_Pryor_1/README.md) |  |  |  |  | 254.6 x 38.1 |
 | [Needle nose pliers](tools/Needle_nose_pliers/README.md) | Rock river | 2112079 |  | Station 1 | 228.0 x 66.1 |
 | [Ratchet](tools/Ratchet/README.md) |  |  | Hand tools / Sockets & ratchets |  | 209.7 x 35.1 |
 | [Remote control dish network](tools/Remote_control_dish_network/README.md) |  |  |  |  | 304.2 x 253.7 |
