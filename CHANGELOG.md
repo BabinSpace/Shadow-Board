@@ -4,6 +4,9 @@ Shadow5S is in beta, so versions start with 0. A new feature raises the middle
 number (0.8 → 0.9). A small fix raises the last number (0.8.0 → 0.8.1).
 The version shows next to the Shadow5S name at the top of the app; tap it to open this page.
 
+## 0.9.0 (Dec 30, 2026)
+- Getting-started guide (shadow5s.babin.space/guide.html): install, trace, export, your library vs the shared library, backups, sharing tools. Linked from Share, Install and the footer; the share message includes it.
+
 ## 0.8.0 (Dec 30, 2026)
 - Units: millimeters, centimeters or inches across the app and the export sheet.
 - Export quantities: set how many of each tool (for example 3 screwdrivers and 2 hammers). Copies nest on one sheet and repeat on PDF templates.
