@@ -44,7 +44,7 @@ main{max-width:1240px;margin:0 auto;padding:12px 16px 60px}
 .ver{align-self:flex-end;margin:0 4px 3px -4px;font-size:11px;line-height:1;color:#8b8f94;text-decoration:none;letter-spacing:.02em;white-space:nowrap}.ver:hover{color:#fff}@media(max-width:420px){.ver{font-size:10px}}
 </style>
 <header>
-  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 19V6h13M45 6h13v13M58 45v13H45M19 58H6V45" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="square"/><g transform="rotate(40 32 32)"><rect x="28" y="26" width="8" height="26" rx="4" fill="#fc6434"/><circle cx="32" cy="20" r="12" fill="#fc6434"/><rect x="27.5" y="4" width="9" height="15" fill="#141516"/></g></svg><h1>Shadow<b>5S</b></h1><a class="ver" id="appVer" href="versions.html" target="_blank" rel="noopener" title="Version notes: what's new">v0.10.0</a>
+  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 19V6h13M45 6h13v13M58 45v13H45M19 58H6V45" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="square"/><g transform="rotate(40 32 32)"><rect x="28" y="26" width="8" height="26" rx="4" fill="#fc6434"/><circle cx="32" cy="20" r="12" fill="#fc6434"/><rect x="27.5" y="4" width="9" height="15" fill="#141516"/></g></svg><h1>Shadow<b>5S</b></h1><a class="ver" id="appVer" href="versions.html" target="_blank" rel="noopener" title="Version notes: what's new">v0.11.0</a>
   <button id="btnDemo" class="demo" aria-label="Watch the demo video"><span class="play" aria-hidden="true"></span><span class="dl">Demo</span></button>
   <button class="demo" data-share aria-label="Share the app"><svg class="shico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3" fill="none" stroke-width="2"/></svg><span class="dl">Share</span></button>
   <div class="seg" role="tablist">
@@ -268,7 +268,7 @@ details[open]>summary .fold{transform:rotate(90deg)}
   <div id="cartBar" hidden><div class="selin"><b id="cartN"></b><button id="cartClear">Clear</button><button id="cartGo" class="pri">Add to Amazon cart</button></div><p class="msg" id="cartMsg"></p></div>
 </section>
 <footer class="appfoot">
-  <p><b>Free web app</b> for Android, iPhone, iPad and computers. <a href="#" data-install>How to install</a> · <a href="guide.html" target="_blank" rel="noopener">Getting-started guide</a> · <a href="#" data-share>Share the app</a> · <a href="versions.html" target="_blank" rel="noopener">Version notes (v0.10.0)</a></p>
+  <p><b>Free web app</b> for Android, iPhone, iPad and computers. <a href="#" data-install>How to install</a> · <a href="guide.html" target="_blank" rel="noopener">Getting-started guide</a> · <a href="#" data-share>Share the app</a> · <a href="versions.html" target="_blank" rel="noopener">Version notes (v0.11.0)</a></p>
   <p>&copy; 2026 BABIN.SPACE. All rights reserved. Shadow5S&trade;, a place for every tool. A BABIN.SPACE product, in beta. As an Amazon Associate I earn from qualifying purchases. · <a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a> · Contact <a href="mailto:shadow5s@babin.space">shadow5s@babin.space</a></p>
 </footer>
 </main>
@@ -425,6 +425,7 @@ details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[o
   <div id="xMain" style="display:grid;gap:12px">
   <div class="row" id="xLayBox"><div><label for="xLay">Layout</label><select id="xLay"><option value="zip">One file per tool (ZIP)</option><option value="sheet">One sheet, in rows</option><option value="nest">One sheet, nested (least material)</option></select></div><div id="xWBox"><label for="xW" id="xWLbl">Sheet width</label><div class="uin"><input id="xW" type="number" min="1" step="any" inputmode="decimal"><select id="xUnit" aria-label="Units"><option value="mm">mm</option><option value="cm">cm</option><option value="in">in</option></select></div></div></div>
   <div class="row" id="xRollBox"><div id="xPreBox"><label for="xRoll">Common roll sizes</label><select id="xRoll"><option value="228.6">9 in (229 mm)</option><option value="304.8">12 in (305 mm)</option><option value="381">15 in (381 mm)</option><option value="457.2">18 in (457 mm)</option><option value="609.6">24 in (610 mm)</option><option value="762">30 in (762 mm)</option><option value="1219.2">48 in (1219 mm)</option><option value="">Other: type it in</option></select></div><div><label for="xGap" id="xGapLbl">Space between shapes</label><input id="xGap" type="number" min="0" step="any" inputmode="decimal"></div></div>
+  <div class="row" id="xLenBox"><div><label for="xLenMode" id="xLenLbl">Roll length</label><select id="xLenMode"><option value="grow">Grow as needed</option><option value="fixed">Fixed length</option></select></div><div id="xLenValBox"><label for="xLen" id="xLenValLbl">Length</label><input id="xLen" type="number" min="1" step="any" inputmode="decimal"></div></div>
   <p class="note" id="xNestNote"></p>
   <div id="xRouter"><div class="row"><div><label for="xDepth" id="xDepthLbl">Pocket depth (mm)</label><input id="xDepth" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 25"></div></div><p class="note" id="xDepthNote"></p></div>
   <div class="row" id="xLaser"><div><label for="gPow">G-code power %</label><input id="gPow" type="number" min="1" max="100"></div><div><label for="gSpd">Speed mm/min</label><input id="gSpd" type="number" min="10"></div><div><label for="gPass">Passes</label><input id="gPass" type="number" min="1" max="20"></div></div>
@@ -445,7 +446,7 @@ details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[o
 
 <script>
 {
-const APP_VERSION='0.10.0'; // 0.minor.patch: features bump minor, fixes bump patch. Keep sw.js VERSION in step and add a line to CHANGELOG.md.
+const APP_VERSION='0.11.0'; // 0.minor.patch: features bump minor, fixes bump patch. Keep sw.js VERSION in step and add a line to CHANGELOG.md.
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAPERS={tabloid:[279.4,431.8,'Tabloid 11 × 17 in'],letter:[215.9,279.4,'Letter 8.5 × 11 in'],legal:[215.9,355.6,'Legal 8.5 × 14 in'],a3:[297,420,'A3 297 × 420 mm'],a4:[210,297,'A4 210 × 297 mm']};PAPERS['ref-letter']=[215.9,279.4,'Larger sheet + Letter reference'];PAPERS['ref-a4']=[210,297,'Larger sheet + A4 reference'];
@@ -1289,7 +1290,7 @@ $('#selAll').onclick=()=>{lastList.forEach(t=>selSet.add(t.id));renderLib();upda
 function sheetPack(list,W,gap){const it=list.map(t=>({t,w:+t.len,h:+t.wid,rs:rings(t)})).sort((a,b)=>b.h-a.h||b.w-a.w);let x=gap,y=gap,rh=0,mw=0;
   for(const i of it){if(x>gap&&x+i.w+gap>W){x=gap;y+=rh+gap;rh=0}i.x=x;i.y=y;x+=i.w+gap;rh=Math.max(rh,i.h);mw=Math.max(mw,x)}return{it,W:mw,H:y+rh+gap}}
 /* true-shape nesting on a raster: each part (grown by half the gap) is tried at 4 turns and dropped at the lowest spot it fits */
-function nestPack(list,W,gap){const r=Math.max(.5,W/260),Wc=Math.floor((W-gap)/r),m=gap/2,cv2=document.createElement('canvas'),g=cv2.getContext('2d',{willReadFrequently:true});
+function nestPack(list,W,gap,Hmax=Infinity,order=0){const r=Math.max(.5,W/260),Hc=isFinite(Hmax)?Math.floor((Hmax-gap)/r):Infinity,Wc=Math.floor((W-gap)/r),m=gap/2,cv2=document.createElement('canvas'),g=cv2.getContext('2d',{willReadFrequently:true});
   const rows=[],nx=[];const row=y=>{while(rows.length<=y){rows.push(new Uint8Array(Wc));nx.push(new Int32Array(Wc+1).fill(Wc))}return y};
   const rot=(p,k,L,H)=>p.map(([x,y])=>k===0?[x,y]:k===1?[H-y,x]:k===2?[L-x,H-y]:[y,L-x]);
   const shape=(t,k)=>{let rs=rings(t).map(q=>rot(q,k,+t.len,+t.wid));{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const p of rs[0]){a=Math.min(a,p[0]);b=Math.min(b,p[1]);c=Math.max(c,p[0]);d=Math.max(d,p[1])}rs=rs.map(q=>q.map(([x,y])=>[x-a,y-b]));var w=c-a,h=d-b}const cw=Math.ceil((w+gap)/r)+2,ch=Math.ceil((h+gap)/r)+2;
@@ -1301,14 +1302,20 @@ function nestPack(list,W,gap){const r=Math.max(.5,W/260),Wc=Math.floor((W-gap)/r
     return{rs,k,w,h,sp:sp.slice(y0,y1+1).map(segs=>segs.map(([a,b])=>[a-x0,b-x0])),sw:x1-x0+1,sh:y1-y0+1,ox:(m+r)/r-x0,oy:(m+r)/r-y0}};
   const fits=(S,x,y)=>{let jump=x;for(let j=0;j<S.sh;j++){const yy=y+j;if(yy>=rows.length)continue;const n=nx[yy];for(const[a,b]of S.sp[j]){const c=n[x+a];if(c<=x+b){const need=c-a+1;if(need>jump)jump=need}}}return jump===x?-1:jump};
   const place=(S,x,y)=>{for(let j=0;j<S.sh;j++){const yy=row(y+j),R2=rows[yy];for(const[a,b]of S.sp[j])for(let i=x+a;i<=x+b;i++)R2[i]=1;const n=nx[yy];let nxt=Wc;for(let i=Wc-1;i>=0;i--){if(R2[i])nxt=i;n[i]=nxt}n[Wc]=Wc}};
-  const items=list.map(t=>({t,a:(+t.len)*(+t.wid)})).sort((p,q)=>q.a-p.a),out=[],skip=[];let top=0;
+  const key=[t=>(+t.len)*(+t.wid),t=>Math.max(+t.len,+t.wid),t=>Math.min(+t.len,+t.wid),t=>(+t.len)+(+t.wid)][order%4],items=list.map(t=>({t,a:key(t)})).sort((p,q)=>q.a-p.a),out=[],skip=[],over=[];let top=0;
   for(const I of items){let best=null;const ks=(+I.t.len===+I.t.wid)?[0,1]:[0,1,2,3];
-    for(const k of ks){const S=shape(I.t,k);if(S.sw>Wc)continue;
-      search:for(let y=0;;y++){if(best&&y+S.sh>best.y+best.S.sh)break;for(let x=0;x+S.sw<=Wc;){const j=fits(S,x,y);if(j<0){const sc=Math.max(top,y+S.sh);if(!best||sc<best.sc||(sc===best.sc&&(y<best.y||(y===best.y&&x<best.x))))best={S,x,y,sc};break search}x=j}if(y>rows.length+2)break}}
-    if(!best){skip.push(I.t);continue}place(best.S,best.x,best.y);top=Math.max(top,best.y+best.S.sh);
+    let fitsAny=false;for(const k of ks){const S=shape(I.t,k);if(S.sw>Wc||S.sh>Hc)continue;fitsAny=true;
+      search:for(let y=0;;y++){if(y+S.sh>Hc)break;if(best&&y+S.sh>best.y+best.S.sh)break;for(let x=0;x+S.sw<=Wc;){const j=fits(S,x,y);if(j<0){const sc=Math.max(top,y+S.sh);if(!best||sc<best.sc||(sc===best.sc&&(y<best.y||(y===best.y&&x<best.x))))best={S,x,y,sc};break search}x=j}if(y>rows.length+2)break}}
+    if(!best){(fitsAny?over:skip).push(I.t);continue}place(best.S,best.x,best.y);top=Math.max(top,best.y+best.S.sh);
     const dx=gap/2+(best.x+best.S.ox)*r-m,dy=gap/2+(best.y+best.S.oy)*r-m;out.push({t:I.t,rs:best.S.rs,x:dx,y:dy,w:best.S.w,h:best.S.h})}
-  let H=0;for(const i of out)for(const q of i.rs)for(const p of q)H=Math.max(H,p[1]+i.y);return{it:out,W,H:H+gap,skip}}
-function sheetLayout(list,W,mode,gap){return mode==='nest'?nestPack(list,W,gap):sheetPack(list,W,gap)}
+  let H=0;for(const i of out)for(const q of i.rs)for(const p of q)H=Math.max(H,p[1]+i.y);return{it:out,W,H:isFinite(Hmax)?Hmax:H+gap,skip,over}}
+// greedy nesting depends on the order parts go in: try a few orders within a time budget and keep the shortest
+function nestBest(list,W,gap,Hmax=Infinity){const t0=performance.now();let best=null;
+  for(let o=0;o<4;o++){const L=nestPack(list,W,gap,Hmax,o),sc=(L.it.length*-1e7)+(isFinite(Hmax)?(L.over||[]).length*1e5-L.it.length:L.H);if(!best||sc<best.sc)best={L,sc};if(performance.now()-t0>4000)break}return best.L}
+function sheetLayout(list,W,mode,gap){return mode==='nest'?nestBest(list,W,gap):sheetPack(list,W,gap)}
+// fixed-length pieces: fill one, carry the rest onto the next (up to 20)
+function nestSheets(list,W,gap,Hmax){const out=[];let rest=list,skip=[];while(rest.length&&out.length<20){const L=nestBest(rest,W,gap,Hmax);skip=skip.concat(L.skip);if(!L.it.length)break;out.push(L);rest=L.over}
+  if(out.length){out[out.length-1].skip=skip;out[out.length-1].left=rest}return out}
 function sheetSvg(L,stroke='#ff0000',app=''){const f=n=>(+n).toFixed(3);
   return`<?xml version="1.0" encoding="UTF-8"?>\n<!-- ${plural(L.it.length,'tool')} on one sheet${app?' for '+app:''}, ${f(L.W)} x ${f(L.H)} mm, true scale, units in millimeters -->\n<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="${f(L.W)}mm" height="${f(L.H)}mm" viewBox="0 0 ${f(L.W)} ${f(L.H)}">\n`+
     L.it.map(i=>`<g><title>${esc(i.t.name)}</title><path fill="none" stroke="${stroke}" stroke-width="0.1" d="${ringsD(i.rs,(x,y)=>f(x+i.x)+' '+f(y+i.y))}"/></g>`).join('\n')+'\n</svg>\n'}
@@ -1431,7 +1438,7 @@ const USES={laser:{note:'Import the SVG in LightBurn, MillMage, xTool Creative S
 let xList=[],xOnDepth=null,xQty={};
 const uF=()=>uOf()[0],rdMm=id=>(+$('#'+id).value||0)*uF(),wrMm=(id,mm)=>{$('#'+id).value=mm===''||mm==null?'':+(+mm/uF()).toFixed(S.units==='mm'?1:S.units==='cm'?2:3)};
 const qOf=t=>Math.max(1,Math.min(99,xQty[t.id]||1)),copies=l=>l.flatMap(t=>Array(qOf(t)).fill(t)),xTotal=()=>xList.reduce((a,t)=>a+qOf(t),0);
-function xFill(){const u=uLbl();$('#xUnit').value=S.units;wrMm('xW',LS.get('xW',609.6));wrMm('xGap',LS.get('xGap',6));
+function xFill(){const u=uLbl();$('#xUnit').value=S.units;wrMm('xW',LS.get('xW',609.6));if(!LS.get('gapV3',false)){if(+LS.get('xGap',3)===6)LS.set('xGap',3);LS.set('gapV3',true)}wrMm('xGap',LS.get('xGap',3));wrMm('xLen',LS.get('xLen',914.4));$('#xLenMode').value=LS.get('xLenMode','grow');
   wrMm('xDepth',xList.length===1&&xList[0].depth?xList[0].depth:LS.get('xDepth',''));$('#xDepth').placeholder=S.units==='in'?'e.g. 1':S.units==='cm'?'e.g. 2.5':'e.g. 25';
   $('#xGapLbl').textContent=`Space between shapes (${u})`;xUpdate()}
 function xQtyRender(){$('#xQty').innerHTML=xList.map((t,i)=>`<div class="qr"><span class="qn">${esc(t.name)}</span><span class="qty${qOf(t)>1?' on':''}"><button type="button" data-qi="${i}" data-qd="-1" aria-label="Fewer ${esc(t.name)}">−</button><span>${qOf(t)}</span><button type="button" data-qi="${i}" data-qd="1" aria-label="More ${esc(t.name)}">+</button></span></div>`).join('');
@@ -1448,7 +1455,8 @@ function xUpdate(){const u=$('#useFor').value,U=USES[u],cq=['laser','router','vi
   $('#xMain').hidden=!u;$('#useNote').textContent=U?U.note:'Pick how you\'ll cut or use the outline. The app remembers your choice.';if(!U)return;
   const one=multi&&U.multi&&lay!=='zip';$('#xLayBox').hidden=!(multi&&U.multi);$('#xWBox').hidden=!one;$('#xRollBox').hidden=!one;$('#xPreBox').hidden=u!=='vinyl';
   $('#xWLbl').textContent=u==='vinyl'?'Roll width':'Sheet width';{const w=rdMm('xW'),o=[...$('#xRoll').options].find(o=>o.value&&Math.abs(+o.value-w)<1.5);$('#xRoll').value=o?o.value:''}
-  $('#xNestNote').textContent=!one?'':lay==='nest'?'Shapes are turned and fitted into each other\'s gaps by their real outlines, packed from one end so the file is as short as possible.':'Shapes go in rows by their bounding boxes. Pick "nested" to use less material.';$('#xRouter').hidden=u!=='router';$('#xLaser').hidden=u!=='laser';$('#xPdf').hidden=!(u==='hand'||u==='catalog');
+  {const nest=one&&lay==='nest',fx=$('#xLenMode').value==='fixed';$('#xLenBox').hidden=!nest;$('#xLenValBox').hidden=!fx;$('#xLenLbl').textContent=u==='vinyl'?'Roll length':'Sheet length';$('#xLenValLbl').textContent=`${u==='vinyl'?'Piece length':'Sheet length'} (${uLbl()})`}
+  $('#xNestNote').textContent=!one?'':lay==='nest'?($('#xLenMode').value==='fixed'?'Shapes are turned and fitted into each other\'s gaps by their real outlines. Whatever doesn\'t fit one piece goes onto the next, and you get one file per piece.':'Shapes are turned and fitted into each other\'s gaps by their real outlines, packed from one end so the file is only as long as it needs to be.'):'Shapes go in rows by their bounding boxes. Pick "nested" to use less material.';$('#xRouter').hidden=u!=='router';$('#xLaser').hidden=u!=='laser';$('#xPdf').hidden=!(u==='hand'||u==='catalog');
   if(u==='router'){const own=xList.filter(t=>+t.depth).length;$('#xDepthLbl').textContent=(xList.length>1?'Pocket depth for tools without one':'Pocket depth')+` (${uLbl()})`;
     $('#xDepthNote').textContent=multi&&own?`${plural(own,'tool')} already ${own>1?'have':'has'} a depth saved and will use ${own>1?'their':'its'} own.`:'Usually the tool\'s thickness plus a few millimeters (about 1/8 in).'}
   const B=[];if(u==='laser')B.push(['svg','Download SVG',1],['dxf','DXF'],['gc','Laser G-code']);
@@ -1457,33 +1465,38 @@ function xUpdate(){const u=$('#useFor').value,U=USES[u],cq=['laser','router','vi
   const bh=B.map(([k,l,p])=>`<button data-x="${k}"${p?' class="pri"':''}>${l}</button>`).join('');if($('#xBtns').dataset.h!==bh){$('#xBtns').innerHTML=bh;$('#xBtns').dataset.h=bh}
   if(u==='hand'||u==='catalog')pdfUpdate()}
 function openExport(list,opt={}){list=list.filter(t=>t&&parse(t.pts).length>2);if(!list.length)return;xList=list.map(t=>Object.assign({},t,{len:+t.len,wid:+t.wid,depth:+t.depth||0}));xOnDepth=opt.onDepth||null;
-  $('#useFor').value=LS.get('useFor','');$('#xLay').value=LS.get('xLay','zip');xQty={};xQtyRender();
+  $('#useFor').value=LS.get('useFor','');$('#xLay').value=LS.get('xLay',LS.get('useFor','')==='vinyl'?'nest':'zip');xQty={};xQtyRender();
   $('#gPow').value=LS.get('gPow',80);$('#gSpd').value=LS.get('gSpd',600);$('#gPass').value=LS.get('gPass',2);
   const d={pdfPage:'letter',pdfBig:'tile',pdfStyle:'line'};for(const k in d)$('#'+k).value=LS.get(k,d[k]);['pdfLabels','pdfScale','pdfPhotos'].forEach(k=>$('#'+k).checked=LS.get(k,true));
   $('#expFor').textContent=xList.length===1?xList[0].name:plural(xList.length,'tool')+' selected';$('#xMsg').textContent='';xFill();$('#expSheet').classList.add('on')}
 $('#xRoll').addEventListener('change',()=>{const v=$('#xRoll').value;if(v){LS.set('xW',+v);wrMm('xW',+v)}else $('#xW').focus();xUpdate()});
 $('#xUnit').addEventListener('change',()=>setUnits($('#xUnit').value));
-['useFor','xLay','xW','xGap','xDepth','gPow','gSpd','gPass'].forEach(k=>$('#'+k).addEventListener('change',()=>{LS.set(k,['xW','xGap','xDepth'].includes(k)?($('#'+k).value===''?'':+rdMm(k).toFixed(2)):$('#'+k).value);
+['useFor','xLay','xW','xGap','xLen','xLenMode','xDepth','gPow','gSpd','gPass'].forEach(k=>$('#'+k).addEventListener('change',()=>{LS.set(k,['xW','xGap','xLen','xDepth'].includes(k)?($('#'+k).value===''?'':+rdMm(k).toFixed(2)):$('#'+k).value);
   if(k==='xDepth'&&xList.length===1){const v=Math.max(0,rdMm('xDepth'));xList[0].depth=v;if(xOnDepth)xOnDepth(v)}xUpdate()}));
 $('#xClose').onclick=()=>$('#expSheet').classList.remove('on');
 $('#xBtns').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const k=b.dataset.x,u=$('#useFor').value,cq=['laser','router','vinyl','hand'].includes(u),n=cq?xTotal():xList.length,multi=n>1,lay=$('#xLay').value,sheet=multi&&lay!=='zip',W=Math.max(50,rdMm('xW')||610),gap=Math.max(0,Math.min(50,rdMm('xGap')));let LY=null;const lay1=l=>LY||(LY=sheetLayout(l,W,lay,gap));
-  if(sheet&&lay==='nest'&&k!=='pdf'&&k!=='pkg'&&!b.dataset.go){b.dataset.go=1;$('#xMsg').textContent=`Nesting ${plural(n,'shape')}…`;setTimeout(()=>b.click(),40);return}delete b.dataset.go;
+  if(sheet&&lay==='nest'&&k!=='pdf'&&k!=='pkg'&&!b.dataset.go){b.dataset.go=1;$('#xMsg').textContent=`Nesting ${plural(n,'shape')} as tightly as possible. This takes a few seconds…`;setTimeout(()=>b.click(),40);return}delete b.dataset.go;
   const dDef=u==='router'?rdMm('xDepth'):0,uniq=xList.map(t=>withDepth(t,dDef)),list=sheet||k==='pdf'&&cq?copies(uniq):uniq,tag=multi?`shadow_board_${n}_tools_${stamp()}`:slug(list[0].name);
   if(u==='router'&&uniq.some(t=>!+t.depth)){$('#xMsg').textContent='Enter a pocket depth first.';$('#xDepth').focus();return}
   const dn=t=>u==='router'&&+t.depth?`_${depthTag(t.depth)}mm_deep`:'',cpN=n>xList.length&&!sheet?' Copies only apply when everything goes on one sheet.':'';let msg='';
+  const fixed=sheet&&lay==='nest'&&$('#xLenMode').value==='fixed',Hmax=Math.max(20,rdMm('xLen')||914.4),sheetsOf=l=>fixed?nestSheets(l,W,gap,Hmax):[lay1(l)];
+  const many=(Ls,base,ext,mkf,mime)=>{if(Ls.length===1)saveFile(`${base}.${ext}`,mkf(Ls[0]),mime);else saveFile(`${base}_${Ls.length}_pieces.zip`,makeZip(Ls.map((L,i)=>({name:`${base}_${i+1}of${Ls.length}.${ext}`,data:mkf(L)}))),'application/zip')};
+  const leftTxt=Ls=>{const z=Ls[Ls.length-1]||{};return(z.skip&&z.skip.length?`Too big for this ${fixed?'piece':'width'}, left out: ${z.skip.map(t=>t.name).join(', ')}. `:'')+(z.left&&z.left.length?`Didn't fit in 20 pieces: ${z.left.length} shapes. `:'')};
   if(k==='pdf'){$('#xPdf').hidden=false;const{plan,o}=pdfUpdate();const title=multi?plural(n,'tool'):list[0].name;
     saveFile(`${multi?'shadow_board_'+n+'_tools':slug(list[0].name)}_${o.mode==='cat'?'catalog':'templates'}_${stamp()}.pdf`,new Blob([pdfRender(plan,o,title+(o.mode==='cat'?' · catalog':' · cutting templates'))],{type:'application/pdf'}),'application/pdf');
     msg=`Saved a PDF: ${plan.summary}`+(o.mode==='cat'?'':' Print at Actual size (100%).')}
   else if(k==='pkg'){exportPackage(list);msg=`Saved the full package for ${plural(n,'tool')}.`}
   else if(k==='gc'){const pw=+$('#gPow').value||80,sp=+$('#gSpd').value||600,pa=Math.max(1,Math.min(20,+$('#gPass').value||1));
-    if(!multi)saveFile(tag+'_laser.nc',gcFile(list[0],pw,sp,pa),'text/plain');else if(sheet)saveFile(tag+'_sheet_laser.nc',gcSheetFile(lay1(list),pw,sp,pa),'text/plain');
+    if(!multi)saveFile(tag+'_laser.nc',gcFile(list[0],pw,sp,pa),'text/plain');else if(sheet){const Ls=sheetsOf(list);if(!Ls.length){$('#xMsg').textContent='None of these shapes fit that size. '+leftTxt([{skip:list}]);return}many(Ls,tag+'_sheet_laser','nc',L=>gcSheetFile(L,pw,sp,pa),'text/plain')}
     else{const used={};saveFile(tag+'_laser_gcode.zip',makeZip(list.map(t=>{let b=slug(t.name);b=used[b]?b+'_'+(++used[b]):(used[b]=1,b);return{name:b+'_laser.nc',data:gcFile(t,pw,sp,pa)}})),'application/zip')}
     msg='Saved laser G-code (GRBL, M4 dynamic power). Check power, speed and origin on your machine before running.'}
   else{const ext=k,mk=t=>ext==='dxf'?dxfFile(t):svgFile(t);
     if(!multi){const fn=`${tag}_shadow${dn(list[0])}.${ext}`;saveFile(fn,mk(list[0]),ext==='dxf'?'application/dxf':'image/svg+xml');msg=`Saved ${fn}. `}
-    else if(sheet){const L=lay1(list),nm=lay==='nest'?(u==='vinyl'?'roll':'nested'):'sheet';saveFile(`${tag}_${nm}.${ext}`,ext==='dxf'?sheetDxf(L,u==='router'):sheetSvg(L),ext==='dxf'?'application/dxf':'image/svg+xml');
-      const area=L.it.reduce((s2,i)=>s2+polyArea(i.rs[0]),0),use=Math.round(100*area/(L.W*L.H));
-      msg=`Saved one ${u==='vinyl'&&lay==='nest'?'file for a '+fmtU(L.W)+' roll':'sheet'}: ${plural(L.it.length,'shape')} in ${fmt(L.W)} × ${fmtU(L.H)}${S.units==='in'?'':' ('+(L.H/25.4).toFixed(1)+' in long)'}, ${fmtU(gap)} apart, about ${use}% of the material used. `+(L.skip&&L.skip.length?`Too wide for this width, left out: ${L.skip.map(t=>t.name).join(', ')}. `:'')}
+    else if(sheet){const Ls=sheetsOf(list),nm=lay==='nest'?(u==='vinyl'?'roll':'nested'):'sheet';if(!Ls.length){$('#xMsg').textContent='None of these shapes fit that size. Make the width or length bigger.';return}
+      many(Ls,`${tag}_${nm}`,ext,L=>ext==='dxf'?sheetDxf(L,u==='router'):sheetSvg(L),ext==='dxf'?'application/dxf':'image/svg+xml');
+      const nS=Ls.reduce((a,L)=>a+L.it.length,0),area=Ls.reduce((a,L)=>a+L.it.reduce((s2,i)=>s2+polyArea(i.rs[0]),0),0),tot=Ls.reduce((a,L)=>a+L.W*L.H,0),use=Math.round(100*area/tot),L=Ls[0],len=Ls.reduce((a,L)=>a+L.H,0);
+      msg=fixed?`Saved ${Ls.length>1?plural(Ls.length,'piece')+' (ZIP)':'one piece'}, each ${fmt(L.W)} × ${fmtU(L.H)}: ${plural(nS,'shape')}, ${fmtU(gap)} apart, about ${use}% of the material used. `
+        :`Saved one ${u==='vinyl'&&lay==='nest'?'file for a '+fmtU(L.W)+' roll':'sheet'}: ${plural(nS,'shape')} in ${fmt(L.W)} × ${fmtU(len)}${S.units==='in'?'':' ('+(len/25.4).toFixed(1)+' in long)'}, ${fmtU(gap)} apart, about ${use}% of the material used. `;msg+=leftTxt(Ls)}
     else{const used={};saveFile(`${tag}_${ext}.zip`,makeZip(list.map(t=>{let b=slug(t.name);b=used[b]?b+'_'+(++used[b]):(used[b]=1,b);return{name:`${b}_shadow${dn(t)}.${ext}`,data:mk(t)}})),'application/zip');msg=`Saved a ZIP with ${plural(n,'file')}. `}
     msg+=USES[u].note+cpN}
   $('#xMsg').textContent=msg;if($('#selMsg'))$('#selMsg').textContent=msg});

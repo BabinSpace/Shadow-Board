@@ -33,16 +33,28 @@
 <div class="box"><p><b>How versions work.</b> Shadow5S is in beta, so versions start with 0. A new feature raises the middle number (0.9 → 0.10). A small fix raises the last number (0.6.0 → 0.6.1). The version your device is running shows next to the Shadow5S name at the top of the app. To update, close and reopen the app twice.</p></div>
 
 <div class="stats">
-<div><b>11</b><span>versions in two weeks</span></div>
+<div><b>12</b><span>versions in two weeks</span></div>
 <div><b>65</b><span>tools in the shared library</span></div>
 <div><b>6</b><span>ways to export (laser, router, vinyl, PDF, catalog, files)</span></div>
 <div><b>Dec 16</b><span>first version, 2026</span></div>
 </div>
 
-<p class="legend">Jump to: <a href="#v0.10.0">0.10</a> · <a href="#v0.9.0">0.9</a> · <a href="#v0.8.0">0.8</a> · <a href="#v0.7.0">0.7</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6</a> · <a href="#v0.5.0">0.5</a> · <a href="#v0.4.0">0.4</a> · <a href="#v0.3.0">0.3</a> · <a href="#v0.2.0">0.2</a> · <a href="#v0.1.0">0.1</a> · <a href="#next">What's next</a></p>
+<p class="legend">Jump to: <a href="#v0.11.0">0.11</a> · <a href="#v0.10.0">0.10</a> · <a href="#v0.9.0">0.9</a> · <a href="#v0.8.0">0.8</a> · <a href="#v0.7.0">0.7</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6</a> · <a href="#v0.5.0">0.5</a> · <a href="#v0.4.0">0.4</a> · <a href="#v0.3.0">0.3</a> · <a href="#v0.2.0">0.2</a> · <a href="#v0.1.0">0.1</a> · <a href="#next">What's next</a></p>
 
-<section class="v now" id="v0.10.0">
-<h2>0.10.0 <span class="tag">Latest</span></h2>
+<section class="v now" id="v0.11.0">
+<h2>0.11.0 · Tighter nesting, fixed roll lengths <span class="tag">Latest</span></h2>
+<p class="when">December 30, 2026</p>
+<div class="why">Vinyl users wanted the tightest possible layout with a small, consistent gap, and the choice between letting the file grow as long as needed or cutting from a set length of vinyl.</div>
+<ul>
+<li><b>Tighter nesting:</b> the app now tries several orders for placing parts and keeps the shortest result. 30 tools on a 12 in roll now need 1.78 m, about 28% less than rows (2.47 m) and 12% less than version 0.7.</li>
+<li><b>3 mm between shapes</b> by default (you can still change it).</li>
+<li><b>Roll length:</b> next to the roll width, choose <b>Grow as needed</b> (the file is only as long as the layout) or <b>Fixed length</b> (type the piece length; whatever doesn't fit goes onto the next piece, and you get one file per piece in a ZIP).</li>
+<li>Vinyl exports start on the nested layout.</li>
+</ul>
+</section>
+
+<section class="v" id="v0.10.0">
+<h2>0.10.0</h2>
 <p class="when">December 30, 2026</p>
 <ul>
 <li>This page: detailed version notes and development history, linked from the footer and from the version number at the top of the app.</li>
@@ -78,7 +90,7 @@
 <p class="when">December 30, 2026</p>
 <div class="why">Laying shapes out in rows by their bounding boxes wastes a lot of vinyl and foam. Cutting software users asked for one efficient file for a given roll width.</div>
 <ul>
-<li><b>One sheet, nested:</b> every selected shape is tried at four turns and dropped into the lowest spot it fits, using its real outline, so shapes tuck into each other's gaps. In testing, 30 tools on a 12 in roll took about 18% less material than rows.</li>
+<li><b>One sheet, nested:</b> every selected shape is tried at four turns and dropped into the lowest spot it fits, using its real outline, so shapes tuck into each other's gaps. In testing, 30 tools on a 12 in roll took about 18% less material than rows (improved further in 0.11).</li>
 <li><b>Roll width presets</b> for vinyl cutters (9, 12, 15, 18, 24, 30 and 48 in) or any custom width.</li>
 <li><b>Space between shapes</b> setting. Holes inside a tool stay with it, and a tool wider than the roll is left out and named in the message.</li>
 <li>Works for laser and router sheets too, and for SVG, DXF and laser G-code.</li>
