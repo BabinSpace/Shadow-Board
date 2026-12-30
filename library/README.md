@@ -1,6 +1,6 @@
 # Tool shadow board library
 
-60 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
+62 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
 
 | Tool | Brand | Model | Category | Board | Outline (mm) |
 |---|---|---|---|---|---|
@@ -15,6 +15,8 @@
 | [Can opener](tools/Can_opener/README.md) | KitchenAid |  |  |  | 221.7 x 112.5 |
 | [Glass](tools/Glass/README.md) |  |  |  |  | 441.6 x 325.5 |
 | [Hand Pryor 1](tools/Hand_Pryor_1/README.md) |  |  |  |  | 254.6 x 38.1 |
+| [Hand Pryor 1](tools/Hand_Pryor_1_2/README.md) |  |  |  |  | 254.6 x 38.1 |
+| [Hand Pryor 2](tools/Hand_Pryor_2/README.md) |  |  |  |  | 166.6 x 32.8 |
 | [Needle nose pliers](tools/Needle_nose_pliers/README.md) | Rock river | 2112079 |  | Station 1 | 228.0 x 66.1 |
 | [Ratchet](tools/Ratchet/README.md) |  |  | Hand tools / Sockets & ratchets |  | 209.7 x 35.1 |
 | [Remote control dish network](tools/Remote_control_dish_network/README.md) |  |  |  |  | 304.2 x 253.7 |
