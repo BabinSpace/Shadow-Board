@@ -136,3 +136,7 @@ so installed copies pick up the new version.
 ## Shadow5S Lean Store
 
 The **Store** tab lists lean and 5S supplies picked by BABIN.SPACE plus every library tool that has an Amazon link. Shoppers set quantities and send everything to their Amazon cart in one tap (Amazon's Add to Cart form, with the BABIN.SPACE associate tag). The owner adds products by sharing them from the Amazon app to Shadow5S on Android, or with **Add a product**. Picks are saved in `library/store.json`. As an Amazon Associate, BABIN.SPACE earns from qualifying purchases.
+
+## Versions
+
+The app version (for example v0.8.0) shows next to the Shadow5S name at the top. See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.

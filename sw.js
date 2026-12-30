@@ -1,5 +1,5 @@
-// Shadow board offline cache. Bump VERSION when you update index.html.
-const VERSION = 'sb-v34';
+// Shadow5S offline cache. VERSION follows APP_VERSION in index.html (see CHANGELOG.md).
+const VERSION = 'sb-0.8.0';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './terms.html', './privacy.html', './legal.css', './qrcode.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

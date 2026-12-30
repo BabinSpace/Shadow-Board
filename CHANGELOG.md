@@ -1,0 +1,45 @@
+# Shadow5S versions
+
+Shadow5S is in beta, so versions start with 0. A new feature raises the middle
+number (0.8 → 0.9). A small fix raises the last number (0.8.0 → 0.8.1).
+The version shows next to the Shadow5S name at the top of the app; tap it to open this page.
+
+## 0.8.0 (Dec 30, 2026)
+- Units: millimeters, centimeters or inches across the app and the export sheet.
+- Export quantities: set how many of each tool (for example 3 screwdrivers and 2 hammers). Copies nest on one sheet and repeat on PDF templates.
+- Roll presets are exact inch sizes.
+- Version number shown in the header.
+
+## 0.7.0 (Dec 30, 2026)
+- Nesting: put all selected shapes on one sheet, turned and fitted by their real outlines to use the least material.
+- Vinyl cutters: roll width presets (9 to 48 in) and spacing between shapes.
+
+## 0.6.1 (Dec 30, 2026)
+- GitHub token: the message under Save token shows the sync result instead of staying on "Syncing now".
+
+## 0.6.0 (Dec 23, 2026)
+- Holes: openings inside a tool (a wrench ring, the inside of a clevis) are kept as foam islands, in every export. A setting fills them in instead.
+
+## 0.5.0 (Dec 17, 2026)
+- Share to the community library, with an owner inbox and email alerts.
+- Shadow5S Lean Store, "On Amazon" badges and one-tap Amazon cart (Amazon Associate).
+- Export button right under the trace preview.
+- Contact: shadow5s@babin.space.
+
+## 0.4.0 (Dec 17, 2026)
+- One Export button that asks how you'll use the outline (laser, CNC router with pocket depth, vinyl, print-and-cut PDF, catalog, files).
+- PDF export: true-scale templates with tiling or larger pages, and catalog pages.
+- 39 outlines imported from the Shape Index.
+
+## 0.3.0 (Dec 16, 2026)
+- Renamed to Shadow5S, a BABIN.SPACE product, at shadow5s.babin.space.
+- Narrated tutorial video, product page, terms and privacy pages.
+- Trace on any larger sheet with a dark-edged reference sheet; custom paper sizes.
+
+## 0.2.0 (Dec 16, 2026)
+- Select several tools and export them together.
+- Webcam capture with a paper guide frame and auto-capture.
+- Library folder tree, photos, product links, tool submissions.
+
+## 0.1.0 (Dec 16, 2026)
+- First version: photo to true-scale outline, tool library, GitHub sync.
