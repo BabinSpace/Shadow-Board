@@ -136,7 +136,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
       <div class="sl"><label for="smooth">Smoothing</label><output id="oSmooth"></output><input type="range" id="smooth" min="0" max="4" step="1" value="2"></div>
       <div class="sl"><label for="notchD">Finger notch diameter</label><output id="oNotch"></output><input type="range" id="notchD" min="10" max="45" step="1" value="25"></div>
       <div class="row">
-        <div><label for="units">Units</label><select id="units"><option value="mm">Millimeters</option><option value="in">Inches</option></select></div>
+        <div><label for="units">Units</label><select id="units"><option value="mm">Millimeters</option><option value="cm">Centimeters</option><option value="in">Inches</option></select></div>
         <div><label for="align">Orientation</label><select id="align"><option value="1">Square to long axis</option><option value="0">As photographed</option></select></div>
       </div>
       <div><label for="holeSel">Holes inside the tool</label><select id="holeSel"><option value="1">Keep as islands (e.g. a wrench ring)</option><option value="0">Fill in, cut one solid pocket</option></select></div>
@@ -293,7 +293,7 @@ textarea.code{font:13px/1.4 ui-monospace,monospace;min-height:160px}
 .sthumb svg{width:100%;height:100%}.sitem h3{margin:0 0 4px;font-size:16px;line-height:1.25}.sitem p{margin:0 0 6px;font-size:14px;color:var(--mute)}
 .sact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.sact a{font-weight:600;font-size:14px}
 .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}.qty button{min-height:36px;min-width:40px;border:0;border-radius:0;padding:0}.qty span{min-width:30px;text-align:center;font-weight:700}
-.qty.on{border-color:var(--red)}.sown{display:flex;gap:6px;margin-top:6px}.sown button{min-height:32px;font-size:13px;padding:0 10px}
+.qty.on{border-color:var(--red)}.xqh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.xqty{max-height:210px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:10px}.xqty .qr{display:flex;align-items:center;gap:8px;padding:4px 8px;border-bottom:1px solid var(--line)}.xqty .qr:last-child{border-bottom:0}.xqty .qn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.xqty .qty span{min-width:34px}.uin{display:flex;gap:6px}.uin input{flex:1;min-width:0}.uin select{width:auto;flex:0 0 auto}.sown{display:flex;gap:6px;margin-top:6px}.sown button{min-height:32px;font-size:13px;padding:0 10px}
 .soon{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:18px}.soon h3{margin:0 0 6px}.soon p{margin:0;color:var(--mute)}
 #cartBar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--panel);border-top:2px solid var(--red);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 #cartBar .selin{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1100px;margin:0 auto}#cartBar b{margin-right:auto}#cartBar .msg{max-width:1100px;margin:6px auto 0}
@@ -420,11 +420,12 @@ details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[o
   <p class="note" id="expFor"></p>
   <div><label for="useFor">How will you use this?</label><select id="useFor"><option value="" disabled>Choose one…</option><option value="laser">Laser cutter</option><option value="router">CNC router</option><option value="vinyl">Vinyl / craft cutter</option><option value="hand">Print and cut by hand (Dremel, knife)</option><option value="catalog">Handout or catalog</option><option value="files">Other: just the files</option></select></div>
   <p class="note" id="useNote"></p>
+  <div id="xQtyBox"><div class="xqh"><label>How many of each</label><span class="note" id="xQtySum"></span></div><div id="xQty" class="xqty"></div></div>
   <div id="xMain" style="display:grid;gap:12px">
-  <div class="row" id="xLayBox"><div><label for="xLay">Layout</label><select id="xLay"><option value="zip">One file per tool (ZIP)</option><option value="sheet">One sheet, in rows</option><option value="nest">One sheet, nested (least material)</option></select></div><div id="xWBox"><label for="xW" id="xWLbl">Sheet width (mm)</label><input id="xW" type="number" min="100" max="3000" step="1"></div></div>
-  <div class="row" id="xRollBox"><div id="xPreBox"><label for="xRoll">Common roll sizes</label><select id="xRoll"><option value="229">9 in (229 mm)</option><option value="305">12 in (305 mm)</option><option value="381">15 in (381 mm)</option><option value="457">18 in (457 mm)</option><option value="610">24 in (610 mm)</option><option value="762">30 in (762 mm)</option><option value="1219">48 in (1219 mm)</option><option value="">Other: type it in</option></select></div><div><label for="xGap">Space between shapes (mm)</label><input id="xGap" type="number" min="0" max="50" step="0.5" inputmode="decimal"></div></div>
+  <div class="row" id="xLayBox"><div><label for="xLay">Layout</label><select id="xLay"><option value="zip">One file per tool (ZIP)</option><option value="sheet">One sheet, in rows</option><option value="nest">One sheet, nested (least material)</option></select></div><div id="xWBox"><label for="xW" id="xWLbl">Sheet width</label><div class="uin"><input id="xW" type="number" min="1" step="any" inputmode="decimal"><select id="xUnit" aria-label="Units"><option value="mm">mm</option><option value="cm">cm</option><option value="in">in</option></select></div></div></div>
+  <div class="row" id="xRollBox"><div id="xPreBox"><label for="xRoll">Common roll sizes</label><select id="xRoll"><option value="228.6">9 in (229 mm)</option><option value="304.8">12 in (305 mm)</option><option value="381">15 in (381 mm)</option><option value="457.2">18 in (457 mm)</option><option value="609.6">24 in (610 mm)</option><option value="762">30 in (762 mm)</option><option value="1219.2">48 in (1219 mm)</option><option value="">Other: type it in</option></select></div><div><label for="xGap" id="xGapLbl">Space between shapes</label><input id="xGap" type="number" min="0" step="any" inputmode="decimal"></div></div>
   <p class="note" id="xNestNote"></p>
-  <div id="xRouter"><div class="row"><div><label for="xDepth" id="xDepthLbl">Pocket depth (mm)</label><input id="xDepth" type="number" min="1" max="300" step="0.5" inputmode="decimal" placeholder="e.g. 25"></div></div><p class="note" id="xDepthNote"></p></div>
+  <div id="xRouter"><div class="row"><div><label for="xDepth" id="xDepthLbl">Pocket depth (mm)</label><input id="xDepth" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 25"></div></div><p class="note" id="xDepthNote"></p></div>
   <div class="row" id="xLaser"><div><label for="gPow">G-code power %</label><input id="gPow" type="number" min="1" max="100"></div><div><label for="gSpd">Speed mm/min</label><input id="gSpd" type="number" min="10"></div><div><label for="gPass">Passes</label><input id="gPass" type="number" min="1" max="20"></div></div>
   <div id="xPdf" style="display:grid;gap:12px">
     <div><label for="pdfPage">Page size</label><select id="pdfPage"><option value="letter">Letter (8.5 × 11 in)</option><option value="legal">Legal (8.5 × 14 in)</option><option value="tabloid">Tabloid (11 × 17 in)</option><option value="a4">A4</option><option value="a3">A3</option><option value="fit">Fit the largest tool (plotter or print shop)</option></select></div>
@@ -526,7 +527,7 @@ function findRef(src,W,H,big){const sc=Math.min(1,900/Math.max(W,H)),w=Math.roun
     if(lft>=0){P.push([lft+best.x0-1,y+best.y0-1]);if(rgt!==lft)P.push([rgt+best.x0-1,y+best.y0-1])}}
   const q=quadFromPoints(P);return q?q.map(([a,b])=>[(a+.5)/sc,(b+.5)/sc]):null}
 function applyH(Hm,[x,y]){const dn=Hm[6]*x+Hm[7]*y+1;return[(Hm[0]*x+Hm[1]*y+Hm[2])/dn,(Hm[3]*x+Hm[4]*y+Hm[5])/dn]}
-function paperLabel(){if(isRef()&&S.refDims){const u=S.units==='in';const f=v=>u?(v/25.4).toFixed(1):v.toFixed(0);return`Sheet measured ${f(S.refDims[0])} × ${f(S.refDims[1])} ${u?'in':'mm'} from the ${S.paper==='ref-a4'?'A4':'Letter'} reference`}
+function paperLabel(){if(isRef()&&S.refDims){const f=v=>fmt(v,S.units==='mm'?1:1);return`Sheet measured ${f(S.refDims[0])} × ${f(S.refDims[1])} ${uLbl()} from the ${S.paper==='ref-a4'?'A4':'Letter'} reference`}
   return PAPERS[S.paper][2]}
 function setPhoto(canvas,corners){if(!PAPERS[S.paper])S.paper='tabloid';const max=1600,sc=Math.min(1,max/Math.max(canvas.width,canvas.height));const c=document.createElement('canvas');
   c.width=Math.round(canvas.width*sc);c.height=Math.round(canvas.height*sc);c.getContext('2d').drawImage(canvas,0,0,c.width,c.height);
@@ -602,8 +603,10 @@ function runFinal(){if(!S.base){S.pts=null;S.outlineMm=null;draw();readout();ret
 
 /* ---------- display ---------- */
 const cv=$('#stage'),cx=cv.getContext('2d');let fit={s:1,ox:0,oy:0};
-function fmt(mm,d){return S.units==='in'?(mm/25.4).toFixed(d??2):mm.toFixed(d==null?1:Math.max(0,d-1))}
-function readout(){if($('#xOpen'))$('#xOpen').disabled=!S.pts;const u=S.units==='in'?'in':'mm';
+const UNITS={mm:[1,'mm',1],cm:[10,'cm',2],in:[25.4,'in',2]},uOf=()=>UNITS[S.units]||UNITS.mm,uLbl=()=>uOf()[1];
+function fmt(mm,d){return S.units==='in'?(mm/25.4).toFixed(d??2):S.units==='cm'?(mm/10).toFixed(d??2):mm.toFixed(d==null?1:Math.max(0,d-1))}
+const fmtU=(mm,d)=>fmt(mm,d)+' '+uLbl();
+function readout(){if($('#xOpen'))$('#xOpen').disabled=!S.pts;const u=uLbl();
   $('#rdLen').innerHTML=S.pts?`${fmt(S.len)} × ${fmt(S.wid)} <small>${u}</small>`:'—';
   $('#rdInfo').textContent=(S.sample?'Sample photo — take your own in step 1 · ':'')+paperLabel()+' · '+(1/S.ppm).toFixed(2)+' mm per pixel'+(S.notches.length?' · '+S.notches.length+' notch'+(S.notches.length>1?'es':''):'');}
 function draw(){const W=cv.clientWidth||600,dpr=devicePixelRatio||1;const src=S.view==='corners'?S.photoCanvas:S.rectCanvas;if(!src)return;
@@ -640,11 +643,12 @@ $('#undoNotch').onclick=()=>{S.notches.pop();runFinal()};
 /* ---------- controls ---------- */
 if(!PAPERS[S.paper])S.paper='tabloid';$('#paper').innerHTML='<optgroup label="Tool on a standard sheet">'+Object.entries(PAPERS).filter(([k])=>!k.startsWith('ref-')).map(([k,v])=>`<option value="${k}">${v[2]}</option>`).join('')+'</optgroup><optgroup label="Any larger sheet, with a reference sheet">'+Object.entries(PAPERS).filter(([k])=>k.startsWith('ref-')).map(([k,v])=>`<option value="${k}">${v[2]}</option>`).join('')+'</optgroup>';$('#paper').value=S.paper;$('#refBox').hidden=!isRef();
 $('#paper').onchange=e=>{S.paper=e.target.value;LS.set('paper',S.paper);S.notches=[];S.pick=null;$('#refBox').hidden=!isRef();if(S.photoCanvas)S.corners=detectPaper();runRect()};
-const sl=[['sens','oSens',v=>(v>0?'+':'')+v],['clr','oClr',v=>S.units==='in'?(v/25.4).toFixed(3)+' in':v+' mm'],['smooth','oSmooth',v=>['Off','Light','Medium','Strong','Max'][v]],['notchD','oNotch',v=>S.units==='in'?(v/25.4).toFixed(2)+' in':v+' mm']];
+const sl=[['sens','oSens',v=>(v>0?'+':'')+v],['clr','oClr',v=>S.units==='in'?(v/25.4).toFixed(3)+' in':S.units==='cm'?(v/10).toFixed(3)+' cm':v+' mm'],['smooth','oSmooth',v=>['Off','Light','Medium','Strong','Max'][v]],['notchD','oNotch',v=>fmtU(v,S.units==='mm'?1:2)]];
 let tm;function sync(){sl.forEach(([id,o,f])=>$('#'+o).textContent=f(+$('#'+id).value))}
 sl.forEach(([id])=>{if(id!=='sens')$('#'+id).value=S[id];$('#'+id).addEventListener('input',e=>{S[id]=+e.target.value;sync();if(id!=='sens')LS.set(id,S[id]);
   clearTimeout(tm);tm=setTimeout(()=>{if(!S.rect)return;id==='sens'?runBase():runFinal()},120)})});
-$('#units').value=S.units;$('#units').onchange=e=>{S.units=e.target.value;LS.set('units',S.units);sync();readout();renderLib()};
+$('#units').value=S.units;$('#units').onchange=e=>setUnits(e.target.value);
+function setUnits(v){if(!UNITS[v])return;S.units=v;LS.set('units',v);$('#units').value=v;if($('#xUnit'))$('#xUnit').value=v;sync();readout();renderLib();if($('#expSheet').classList.contains('on'))xFill()}
 $('#holeSel').value=String(S.keepHoles?1:0);$('#holeSel').onchange=e=>{S.keepHoles=+e.target.value;LS.set('holes',S.keepHoles);if(S.rect)runBase()};
 $('#align').value=String(S.align);$('#align').onchange=e=>{S.align=+e.target.value;LS.set('align',S.align);runFinal()};
 sync();
@@ -752,7 +756,7 @@ const shortUrl=u=>{try{const x=new URL(u);return x.hostname.replace(/^www\./,'')
 /* ---------- library view ---------- */
 function shapeSvg(t){const p=parse(t.pts);if(!p.length)return'';const m=Math.max(t.len,t.wid)*.06;
   return`<svg viewBox="${(-m).toFixed(1)} ${(-m).toFixed(1)} ${(t.len+2*m).toFixed(1)} ${(t.wid+2*m).toFixed(1)}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="${ringsD(rings(t),(x,y)=>x.toFixed(1)+' '+y.toFixed(1))}" fill="#fc6434" fill-rule="evenodd"/></svg>`}
-const dimTxt=t=>`${fmt(+t.len||0)} × ${fmt(+t.wid||0)} ${S.units==='in'?'in':'mm'}`;
+const dimTxt=t=>`${fmt(+t.len||0)} × ${fmt(+t.wid||0)} ${uLbl()}`;
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 const DEFAULT_CATS=['Hand tools / Wrenches','Hand tools / Pliers','Hand tools / Screwdrivers','Hand tools / Sockets & ratchets','Hand tools / Hex keys','Hand tools / Hammers & mallets',
   'Cutting / Snips & cutters','Cutting / Knives & blades','Measuring / Tapes & rules','Measuring / Gauges','Power tools / Cordless','Power tools / Corded',
@@ -1410,7 +1414,7 @@ function pdfRender(plan,o,title){const N=plan.pages.length,canv=[];
   return pdfBytes(canv,title)}
 const pdfOpts=()=>({mode:$('#useFor').value==='catalog'?'cat':'tpl',page:$('#pdfPage').value,big:$('#pdfBig').value,style:$('#pdfStyle').value,labels:$('#pdfLabels').checked,scale:$('#pdfScale').checked,photos:$('#pdfPhotos').checked});
 function pdfUpdate(){const o=pdfOpts(),cat=o.mode==='cat';$('#pdfPage').querySelector('[value=fit]').hidden=cat;if(cat&&o.page==='fit'){$('#pdfPage').value='letter';o.page='letter'}
-  const plan=pdfPlan(xList.map(t=>withDepth(t,0)),o);$('#pdfBigBox').hidden=cat||!plan.over.length;$('#pdfScaleL').hidden=cat;$('#pdfPhotosL').hidden=!cat;$('#pdfLabelsL').hidden=cat;$('#pdfWarn').hidden=cat;
+  const plan=pdfPlan((o.mode==='cat'?xList:copies(xList)).map(t=>withDepth(t,0)),o);$('#pdfBigBox').hidden=cat||!plan.over.length;$('#pdfScaleL').hidden=cat;$('#pdfPhotosL').hidden=!cat;$('#pdfLabelsL').hidden=cat;$('#pdfWarn').hidden=cat;
   $('#pdfFits').textContent=cat?'':plan.over.length?`Bigger than the page: ${plan.over.join(', ')}.`:o.page==='fit'?'Pages are sized to fit the largest tool.':'All tools fit on the page.';
   $('#pdfSum').textContent=plan.summary;return{plan,o}}
 ['pdfPage','pdfBig','pdfStyle','pdfLabels','pdfScale','pdfPhotos'].forEach(k=>$('#'+k).addEventListener('change',()=>{const e=$('#'+k);LS.set(k,e.type==='checkbox'?e.checked:e.value);pdfUpdate()}));
@@ -1422,39 +1426,49 @@ const USES={laser:{note:'Import the SVG in LightBurn, MillMage, xTool Creative S
   hand:{note:'Print the template, glue or tape it to the foam, and cut along the line with a Dremel or knife.',multi:false},
   catalog:{note:'One page per tool with its photo, size and details. Handy for a binder or to share with the team.',multi:false},
   files:{note:'Plain true-scale SVG and DXF files in millimeters, or the full package with photos and READMEs.',multi:true}};
-let xList=[],xOnDepth=null;
+let xList=[],xOnDepth=null,xQty={};
+const uF=()=>uOf()[0],rdMm=id=>(+$('#'+id).value||0)*uF(),wrMm=(id,mm)=>{$('#'+id).value=mm===''||mm==null?'':+(+mm/uF()).toFixed(S.units==='mm'?1:S.units==='cm'?2:3)};
+const qOf=t=>Math.max(1,Math.min(99,xQty[t.id]||1)),copies=l=>l.flatMap(t=>Array(qOf(t)).fill(t)),xTotal=()=>xList.reduce((a,t)=>a+qOf(t),0);
+function xFill(){const u=uLbl();$('#xUnit').value=S.units;wrMm('xW',LS.get('xW',609.6));wrMm('xGap',LS.get('xGap',6));
+  wrMm('xDepth',xList.length===1&&xList[0].depth?xList[0].depth:LS.get('xDepth',''));$('#xDepth').placeholder=S.units==='in'?'e.g. 1':S.units==='cm'?'e.g. 2.5':'e.g. 25';
+  $('#xGapLbl').textContent=`Space between shapes (${u})`;xUpdate()}
+function xQtyRender(){$('#xQty').innerHTML=xList.map((t,i)=>`<div class="qr"><span class="qn">${esc(t.name)}</span><span class="qty${qOf(t)>1?' on':''}"><button type="button" data-qi="${i}" data-qd="-1" aria-label="Fewer ${esc(t.name)}">−</button><span>${qOf(t)}</span><button type="button" data-qi="${i}" data-qd="1" aria-label="More ${esc(t.name)}">+</button></span></div>`).join('');
+  const n=xTotal();$('#xQtySum').textContent=n>xList.length?`${plural(n,'shape')} in total`:''}
+$('#xQty').addEventListener('click',e=>{const b=e.target.closest('[data-qi]');if(!b)return;const t=xList[+b.dataset.qi];xQty[t.id]=Math.max(1,Math.min(99,qOf(t)+(+b.dataset.qd)));xQtyRender();xUpdate()});
 const depthTag=d=>(+d?`${(+d).toFixed(1).replace(/\.0$/,'')}`:'');
 const withDepth=(t,d)=>Object.assign({},t,{depth:+t.depth||+d||0});
 function gcSheetFile(L,pow,spd,passes){const list=L.it,S1=Math.round(Math.max(1,Math.min(100,pow))*10),o=[`; ${plural(list.length,'tool')} on one sheet, ${L.W.toFixed(1)} x ${L.H.toFixed(1)} mm, origin bottom-left`,'G21','G90','M5'];
   for(const i of L.it){const rs=i.rs.filter(q=>q.length>2).map(q=>q.map(([x,y])=>[x+i.x,L.H-(y+i.y)]));o.push(`; ${String(i.t.name).replace(/[\r\n;]/g,' ')}`);
     for(let k=0;k<passes;k++)for(const p of rs.slice(1).concat([rs[0]])){o.push(`G0 X${p[0][0].toFixed(3)} Y${p[0][1].toFixed(3)}`,`M4 S${S1}`);p.slice(1).concat([p[0]]).forEach(([x,y],j)=>o.push(`G1 X${x.toFixed(3)} Y${y.toFixed(3)}`+(j?'':` F${Math.round(spd)}`)));o.push('M5')}}
   o.push('G0 X0 Y0','M2');return o.join('\n')+'\n'}
-function xUpdate(){const u=$('#useFor').value,U=USES[u],multi=xList.length>1,lay=$('#xLay').value;
+function xUpdate(){const u=$('#useFor').value,U=USES[u],cq=['laser','router','vinyl','hand'].includes(u),tot=cq?xTotal():xList.length,multi=tot>1;if(cq&&xList.length===1&&tot>1&&$('#xLay').value==='zip')$('#xLay').value=LS.get('xLay','nest')==='sheet'?'sheet':'nest';const lay=$('#xLay').value;$('#xQtyBox').hidden=!cq;
+  $('#xLay').querySelector('[value=zip]').hidden=xList.length===1;
   $('#xMain').hidden=!u;$('#useNote').textContent=U?U.note:'Pick how you\'ll cut or use the outline. The app remembers your choice.';if(!U)return;
   const one=multi&&U.multi&&lay!=='zip';$('#xLayBox').hidden=!(multi&&U.multi);$('#xWBox').hidden=!one;$('#xRollBox').hidden=!one;$('#xPreBox').hidden=u!=='vinyl';
-  $('#xWLbl').textContent=u==='vinyl'?'Roll width (mm)':'Sheet width (mm)';{const o=[...$('#xRoll').options].find(o=>o.value&&+o.value===+$('#xW').value);$('#xRoll').value=o?o.value:''}
+  $('#xWLbl').textContent=u==='vinyl'?'Roll width':'Sheet width';{const w=rdMm('xW'),o=[...$('#xRoll').options].find(o=>o.value&&Math.abs(+o.value-w)<1.5);$('#xRoll').value=o?o.value:''}
   $('#xNestNote').textContent=!one?'':lay==='nest'?'Shapes are turned and fitted into each other\'s gaps by their real outlines, packed from one end so the file is as short as possible.':'Shapes go in rows by their bounding boxes. Pick "nested" to use less material.';$('#xRouter').hidden=u!=='router';$('#xLaser').hidden=u!=='laser';$('#xPdf').hidden=!(u==='hand'||u==='catalog');
-  if(u==='router'){const own=xList.filter(t=>+t.depth).length;$('#xDepthLbl').textContent=multi?'Pocket depth for tools without one (mm)':'Pocket depth (mm)';
-    $('#xDepthNote').textContent=multi&&own?`${plural(own,'tool')} already ${own>1?'have':'has'} a depth saved and will use ${own>1?'their':'its'} own.`:'Usually the tool\'s thickness plus a few millimeters.'}
+  if(u==='router'){const own=xList.filter(t=>+t.depth).length;$('#xDepthLbl').textContent=(xList.length>1?'Pocket depth for tools without one':'Pocket depth')+` (${uLbl()})`;
+    $('#xDepthNote').textContent=multi&&own?`${plural(own,'tool')} already ${own>1?'have':'has'} a depth saved and will use ${own>1?'their':'its'} own.`:'Usually the tool\'s thickness plus a few millimeters (about 1/8 in).'}
   const B=[];if(u==='laser')B.push(['svg','Download SVG',1],['dxf','DXF'],['gc','Laser G-code']);
   if(u==='router')B.push(['dxf','Download DXF',1],['svg','SVG']);if(u==='vinyl')B.push(['svg','Download SVG',1]);
   if(u==='hand'||u==='catalog')B.push(['pdf','Create PDF',1]);if(u==='files')B.push(['svg','SVG',1],['dxf','DXF'],['pkg','Full package (photos, READMEs)']);
   const bh=B.map(([k,l,p])=>`<button data-x="${k}"${p?' class="pri"':''}>${l}</button>`).join('');if($('#xBtns').dataset.h!==bh){$('#xBtns').innerHTML=bh;$('#xBtns').dataset.h=bh}
   if(u==='hand'||u==='catalog')pdfUpdate()}
 function openExport(list,opt={}){list=list.filter(t=>t&&parse(t.pts).length>2);if(!list.length)return;xList=list.map(t=>Object.assign({},t,{len:+t.len,wid:+t.wid,depth:+t.depth||0}));xOnDepth=opt.onDepth||null;
-  $('#useFor').value=LS.get('useFor','');$('#xLay').value=LS.get('xLay','zip');$('#xW').value=LS.get('xW',610);$('#xGap').value=LS.get('xGap',6);
-  $('#xDepth').value=xList.length===1&&xList[0].depth?xList[0].depth:LS.get('xDepth','');$('#gPow').value=LS.get('gPow',80);$('#gSpd').value=LS.get('gSpd',600);$('#gPass').value=LS.get('gPass',2);
+  $('#useFor').value=LS.get('useFor','');$('#xLay').value=LS.get('xLay','zip');xQty={};xQtyRender();
+  $('#gPow').value=LS.get('gPow',80);$('#gSpd').value=LS.get('gSpd',600);$('#gPass').value=LS.get('gPass',2);
   const d={pdfPage:'letter',pdfBig:'tile',pdfStyle:'line'};for(const k in d)$('#'+k).value=LS.get(k,d[k]);['pdfLabels','pdfScale','pdfPhotos'].forEach(k=>$('#'+k).checked=LS.get(k,true));
-  $('#expFor').textContent=xList.length===1?xList[0].name:plural(xList.length,'tool')+' selected';$('#xMsg').textContent='';xUpdate();$('#expSheet').classList.add('on')}
-$('#xRoll').addEventListener('change',()=>{const v=$('#xRoll').value;if(v){$('#xW').value=v;LS.set('xW',v)}else $('#xW').focus();xUpdate()});
-['useFor','xLay','xW','xGap','xDepth','gPow','gSpd','gPass'].forEach(k=>$('#'+k).addEventListener('change',()=>{LS.set(k,$('#'+k).value);
-  if(k==='xDepth'&&xList.length===1){const v=Math.max(0,+$('#xDepth').value||0);xList[0].depth=v;if(xOnDepth)xOnDepth(v)}xUpdate()}));
+  $('#expFor').textContent=xList.length===1?xList[0].name:plural(xList.length,'tool')+' selected';$('#xMsg').textContent='';xFill();$('#expSheet').classList.add('on')}
+$('#xRoll').addEventListener('change',()=>{const v=$('#xRoll').value;if(v){LS.set('xW',+v);wrMm('xW',+v)}else $('#xW').focus();xUpdate()});
+$('#xUnit').addEventListener('change',()=>setUnits($('#xUnit').value));
+['useFor','xLay','xW','xGap','xDepth','gPow','gSpd','gPass'].forEach(k=>$('#'+k).addEventListener('change',()=>{LS.set(k,['xW','xGap','xDepth'].includes(k)?($('#'+k).value===''?'':+rdMm(k).toFixed(2)):$('#'+k).value);
+  if(k==='xDepth'&&xList.length===1){const v=Math.max(0,rdMm('xDepth'));xList[0].depth=v;if(xOnDepth)xOnDepth(v)}xUpdate()}));
 $('#xClose').onclick=()=>$('#expSheet').classList.remove('on');
-$('#xBtns').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const k=b.dataset.x,u=$('#useFor').value,n=xList.length,multi=n>1,lay=$('#xLay').value,sheet=multi&&lay!=='zip',W=Math.max(100,+$('#xW').value||610),gap=Math.max(0,Math.min(50,+$('#xGap').value||0));let LY=null;const lay1=l=>LY||(LY=sheetLayout(l,W,lay,gap));
+$('#xBtns').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const k=b.dataset.x,u=$('#useFor').value,cq=['laser','router','vinyl','hand'].includes(u),n=cq?xTotal():xList.length,multi=n>1,lay=$('#xLay').value,sheet=multi&&lay!=='zip',W=Math.max(50,rdMm('xW')||610),gap=Math.max(0,Math.min(50,rdMm('xGap')));let LY=null;const lay1=l=>LY||(LY=sheetLayout(l,W,lay,gap));
   if(sheet&&lay==='nest'&&k!=='pdf'&&k!=='pkg'&&!b.dataset.go){b.dataset.go=1;$('#xMsg').textContent=`Nesting ${plural(n,'shape')}…`;setTimeout(()=>b.click(),40);return}delete b.dataset.go;
-  const dDef=u==='router'?+$('#xDepth').value||0:0,list=xList.map(t=>withDepth(t,dDef)),tag=multi?`shadow_board_${n}_tools_${stamp()}`:slug(list[0].name);
-  if(u==='router'&&list.some(t=>!+t.depth)){$('#xMsg').textContent='Enter a pocket depth first.';$('#xDepth').focus();return}
-  const dn=t=>u==='router'&&+t.depth?`_${depthTag(t.depth)}mm_deep`:'';let msg='';
+  const dDef=u==='router'?rdMm('xDepth'):0,uniq=xList.map(t=>withDepth(t,dDef)),list=sheet||k==='pdf'&&cq?copies(uniq):uniq,tag=multi?`shadow_board_${n}_tools_${stamp()}`:slug(list[0].name);
+  if(u==='router'&&uniq.some(t=>!+t.depth)){$('#xMsg').textContent='Enter a pocket depth first.';$('#xDepth').focus();return}
+  const dn=t=>u==='router'&&+t.depth?`_${depthTag(t.depth)}mm_deep`:'',cpN=n>xList.length&&!sheet?' Copies only apply when everything goes on one sheet.':'';let msg='';
   if(k==='pdf'){$('#xPdf').hidden=false;const{plan,o}=pdfUpdate();const title=multi?plural(n,'tool'):list[0].name;
     saveFile(`${multi?'shadow_board_'+n+'_tools':slug(list[0].name)}_${o.mode==='cat'?'catalog':'templates'}_${stamp()}.pdf`,new Blob([pdfRender(plan,o,title+(o.mode==='cat'?' · catalog':' · cutting templates'))],{type:'application/pdf'}),'application/pdf');
     msg=`Saved a PDF: ${plan.summary}`+(o.mode==='cat'?'':' Print at Actual size (100%).')}
@@ -1467,9 +1481,9 @@ $('#xBtns').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if
     if(!multi){const fn=`${tag}_shadow${dn(list[0])}.${ext}`;saveFile(fn,mk(list[0]),ext==='dxf'?'application/dxf':'image/svg+xml');msg=`Saved ${fn}. `}
     else if(sheet){const L=lay1(list),nm=lay==='nest'?(u==='vinyl'?'roll':'nested'):'sheet';saveFile(`${tag}_${nm}.${ext}`,ext==='dxf'?sheetDxf(L,u==='router'):sheetSvg(L),ext==='dxf'?'application/dxf':'image/svg+xml');
       const area=L.it.reduce((s2,i)=>s2+polyArea(i.rs[0]),0),use=Math.round(100*area/(L.W*L.H));
-      msg=`Saved one ${u==='vinyl'&&lay==='nest'?'file for a '+L.W.toFixed(0)+' mm roll':'sheet'}: ${plural(L.it.length,'tool')} in ${L.W.toFixed(0)} × ${L.H.toFixed(0)} mm (${(L.H/25.4).toFixed(1)} in long), ${gap} mm apart, about ${use}% of the material used. `+(L.skip&&L.skip.length?`Too wide for this width, left out: ${L.skip.map(t=>t.name).join(', ')}. `:'')}
+      msg=`Saved one ${u==='vinyl'&&lay==='nest'?'file for a '+fmtU(L.W)+' roll':'sheet'}: ${plural(L.it.length,'shape')} in ${fmt(L.W)} × ${fmtU(L.H)}${S.units==='in'?'':' ('+(L.H/25.4).toFixed(1)+' in long)'}, ${fmtU(gap)} apart, about ${use}% of the material used. `+(L.skip&&L.skip.length?`Too wide for this width, left out: ${L.skip.map(t=>t.name).join(', ')}. `:'')}
     else{const used={};saveFile(`${tag}_${ext}.zip`,makeZip(list.map(t=>{let b=slug(t.name);b=used[b]?b+'_'+(++used[b]):(used[b]=1,b);return{name:`${b}_shadow${dn(t)}.${ext}`,data:mk(t)}})),'application/zip');msg=`Saved a ZIP with ${plural(n,'file')}. `}
-    msg+=USES[u].note}
+    msg+=USES[u].note+cpN}
   $('#xMsg').textContent=msg;if($('#selMsg'))$('#selMsg').textContent=msg});
 $('#selGo').onclick=()=>{const sel=tools.filter(t=>selSet.has(t.id)).sort(byName);if(sel.length)openExport(sel)};
 
