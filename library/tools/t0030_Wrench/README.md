@@ -8,7 +8,7 @@
 | Model / part no. |  |
 | Category | Hand tools / Wrenches |
 | Board / location |  |
-| Outline | 281.4 x 33.2 mm (11.08 x 1.31 in) |
+| Outline | 281.4 x 33.3 mm (11.08 x 1.31 in) |
 | Clearance | 0 mm |
 | Finger notches | 0 |
 

@@ -6,7 +6,7 @@
 |---|---|
 | Brand |  |
 | Model / part no. |  |
-| Category | Hand tools / Hammers |
+| Category | Cutting / Knives & blades |
 | Board / location |  |
 | Outline | 176.4 x 65.0 mm (6.95 x 2.56 in) |
 | Clearance | 0 mm |

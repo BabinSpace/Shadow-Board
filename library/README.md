@@ -31,19 +31,19 @@
 | [t0018 Adjustable wrench](tools/t0018_Adjustable_wrench/README.md) |  |  | Hand tools / Wrenches |  | 204.8 x 58.9 |
 | [t0021 Cordless drill](tools/t0021_Cordless_drill/README.md) |  |  | Power tools / Drills |  | 215.2 x 178.2 |
 | [t0022 Adjustable wrench](tools/t0022_Adjustable_wrench/README.md) |  |  | Hand tools / Wrenches |  | 153.2 x 48.1 |
-| [t0023 Hammer](tools/t0023_Hammer/README.md) |  |  | Hand tools / Hammers |  | 176.4 x 65.0 |
+| [t0023 Hammer](tools/t0023_Hammer/README.md) |  |  | Cutting / Knives & blades |  | 176.4 x 65.0 |
 | [t0024 Needle-nose pliers](tools/t0024_Needle_nose_pliers/README.md) |  |  | Hand tools / Pliers |  | 215.7 x 61.9 |
 | [t0025 File](tools/t0025_File/README.md) |  |  | Hand tools / Files |  | 329.5 x 29.3 |
 | [t0026 Wrench](tools/t0026_Wrench/README.md) |  |  | Hand tools / Wrenches |  | 179.1 x 28.0 |
 | [t0027 Wrench](tools/t0027_Wrench/README.md) |  |  | Hand tools / Wrenches |  | 252.1 x 40.4 |
 | [t0028 Wrench](tools/t0028_Wrench/README.md) |  |  | Hand tools / Wrenches |  | 193.6 x 30.7 |
 | [t0029 Wrench](tools/t0029_Wrench/README.md) |  |  | Hand tools / Wrenches |  | 167.7 x 24.2 |
-| [t0030 Wrench](tools/t0030_Wrench/README.md) |  |  | Hand tools / Wrenches |  | 281.4 x 33.2 |
+| [t0030 Wrench](tools/t0030_Wrench/README.md) |  |  | Hand tools / Wrenches |  | 281.4 x 33.3 |
 | [t0031 Wrench](tools/t0031_Wrench/README.md) |  |  | Hand tools / Wrenches |  | 163.9 x 50.3 |
 | [t0037B Unidentified tool](tools/t0037B_Unidentified_tool/README.md) |  |  |  |  | 269.6 x 122.3 |
 | [t0038 Stubby screwdriver](tools/t0038_Stubby_screwdriver/README.md) |  |  | Hand tools / Screwdrivers |  | 106.1 x 27.5 |
 | [t0039 Pliers](tools/t0039_Pliers/README.md) |  |  | Hand tools / Pliers |  | 260.4 x 81.2 |
-| [t0049 Driver 1](tools/t0049_Driver_1/README.md) |  |  | Hand tools / Screwdrivers |  | 193.4 x 37.2 |
+| [t0049 Driver 1](tools/t0049_Driver_1/README.md) |  |  | Hand tools / Screwdrivers |  | 193.4 x 37.3 |
 | [t0049 Driver 2](tools/t0049_Driver_2/README.md) |  |  | Hand tools / Screwdrivers |  | 193.2 x 37.2 |
 | [t0049 Driver 3](tools/t0049_Driver_3/README.md) |  |  | Hand tools / Screwdrivers |  | 184.3 x 34.6 |
 | [t0049 Driver 4](tools/t0049_Driver_4/README.md) |  |  | Hand tools / Screwdrivers |  | 184.1 x 34.2 |

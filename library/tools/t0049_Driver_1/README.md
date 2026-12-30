@@ -8,7 +8,7 @@
 | Model / part no. |  |
 | Category | Hand tools / Screwdrivers |
 | Board / location |  |
-| Outline | 193.4 x 37.2 mm (7.61 x 1.47 in) |
+| Outline | 193.4 x 37.3 mm (7.61 x 1.47 in) |
 | Clearance | 0 mm |
 | Finger notches | 0 |
 
