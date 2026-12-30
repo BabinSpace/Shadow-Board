@@ -44,7 +44,7 @@ main{max-width:1240px;margin:0 auto;padding:12px 16px 60px}
 .ver{align-self:flex-end;margin:0 4px 3px -4px;font-size:11px;line-height:1;color:#8b8f94;text-decoration:none;letter-spacing:.02em;white-space:nowrap}.ver:hover{color:#fff}@media(max-width:420px){.ver{font-size:10px}}
 </style>
 <header>
-  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 19V6h13M45 6h13v13M58 45v13H45M19 58H6V45" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="square"/><g transform="rotate(40 32 32)"><rect x="28" y="26" width="8" height="26" rx="4" fill="#fc6434"/><circle cx="32" cy="20" r="12" fill="#fc6434"/><rect x="27.5" y="4" width="9" height="15" fill="#141516"/></g></svg><h1>Shadow<b>5S</b></h1><a class="ver" id="appVer" href="https://github.com/BabinSpace/Shadow-Board/blob/main/CHANGELOG.md" target="_blank" rel="noopener" title="Version and what's new">v0.9.0</a>
+  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 19V6h13M45 6h13v13M58 45v13H45M19 58H6V45" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="square"/><g transform="rotate(40 32 32)"><rect x="28" y="26" width="8" height="26" rx="4" fill="#fc6434"/><circle cx="32" cy="20" r="12" fill="#fc6434"/><rect x="27.5" y="4" width="9" height="15" fill="#141516"/></g></svg><h1>Shadow<b>5S</b></h1><a class="ver" id="appVer" href="versions.html" target="_blank" rel="noopener" title="Version notes: what's new">v0.10.0</a>
   <button id="btnDemo" class="demo" aria-label="Watch the demo video"><span class="play" aria-hidden="true"></span><span class="dl">Demo</span></button>
   <button class="demo" data-share aria-label="Share the app"><svg class="shico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3" fill="none" stroke-width="2"/></svg><span class="dl">Share</span></button>
   <div class="seg" role="tablist">
@@ -268,8 +268,8 @@ details[open]>summary .fold{transform:rotate(90deg)}
   <div id="cartBar" hidden><div class="selin"><b id="cartN"></b><button id="cartClear">Clear</button><button id="cartGo" class="pri">Add to Amazon cart</button></div><p class="msg" id="cartMsg"></p></div>
 </section>
 <footer class="appfoot">
-  <p><b>Free web app</b> for Android, iPhone, iPad and computers. <a href="#" data-install>How to install</a> · <a href="guide.html" target="_blank" rel="noopener">Getting-started guide</a> · <a href="#" data-share>Share the app</a></p>
-  <p>&copy; 2026 BABIN.SPACE. All rights reserved. Shadow5S&trade;, a place for every tool. A BABIN.SPACE product, in beta (version 0.9.0). As an Amazon Associate I earn from qualifying purchases. · <a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a> · Contact <a href="mailto:shadow5s@babin.space">shadow5s@babin.space</a></p>
+  <p><b>Free web app</b> for Android, iPhone, iPad and computers. <a href="#" data-install>How to install</a> · <a href="guide.html" target="_blank" rel="noopener">Getting-started guide</a> · <a href="#" data-share>Share the app</a> · <a href="versions.html" target="_blank" rel="noopener">Version notes (v0.10.0)</a></p>
+  <p>&copy; 2026 BABIN.SPACE. All rights reserved. Shadow5S&trade;, a place for every tool. A BABIN.SPACE product, in beta. As an Amazon Associate I earn from qualifying purchases. · <a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a> · Contact <a href="mailto:shadow5s@babin.space">shadow5s@babin.space</a></p>
 </footer>
 </main>
 
@@ -445,7 +445,7 @@ details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[o
 
 <script>
 {
-const APP_VERSION='0.9.0'; // 0.minor.patch: features bump minor, fixes bump patch. Keep sw.js VERSION in step and add a line to CHANGELOG.md.
+const APP_VERSION='0.10.0'; // 0.minor.patch: features bump minor, fixes bump patch. Keep sw.js VERSION in step and add a line to CHANGELOG.md.
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAPERS={tabloid:[279.4,431.8,'Tabloid 11 × 17 in'],letter:[215.9,279.4,'Letter 8.5 × 11 in'],legal:[215.9,355.6,'Legal 8.5 × 14 in'],a3:[297,420,'A3 297 × 420 mm'],a4:[210,297,'A4 210 × 297 mm']};PAPERS['ref-letter']=[215.9,279.4,'Larger sheet + Letter reference'];PAPERS['ref-a4']=[210,297,'Larger sheet + A4 reference'];

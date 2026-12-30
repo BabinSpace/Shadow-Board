@@ -2,7 +2,10 @@
 
 Shadow5S is in beta, so versions start with 0. A new feature raises the middle
 number (0.8 → 0.9). A small fix raises the last number (0.8.0 → 0.8.1).
-The version shows next to the Shadow5S name at the top of the app; tap it to open this page.
+The version shows next to the Shadow5S name at the top of the app. The detailed notes are at https://shadow5s.babin.space/versions.html.
+
+## 0.10.0 (Dec 30, 2026)
+- Version notes page (versions.html) with the full development history, linked from the footer and the version number.
 
 ## 0.9.0 (Dec 30, 2026)
 - Getting-started guide (shadow5s.babin.space/guide.html): install, trace, export, your library vs the shared library, backups, sharing tools. Linked from Share, Install and the footer; the share message includes it.

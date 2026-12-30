@@ -1,6 +1,6 @@
 // Shadow5S offline cache. VERSION follows APP_VERSION in index.html (see CHANGELOG.md).
-const VERSION = 'sb-0.9.0';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './terms.html', './privacy.html', './legal.css', './qrcode.js', './guide.html'];
+const VERSION = 'sb-0.10.0';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './terms.html', './privacy.html', './legal.css', './qrcode.js', './guide.html', './versions.html'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Version notes · Shadow5S</title>
+<meta name="description" content="Every Shadow5S version, what changed and why: the development history of the shadow board tracing app.">
+<meta name="theme-color" content="#141516">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="legal.css">
+<style>
+.v{border-left:3px solid #d5d8dc;padding:2px 0 6px 18px;margin:26px 0 30px}
+.v.now{border-left-color:#fc6434}
+.v h2{margin:0 0 2px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.v h2 .tag{font:600 12px Inter,sans-serif;background:#fc6434;color:#141516;border-radius:999px;padding:3px 9px}
+.v h2 .tag.k{background:#e8eaec;color:#3a3d41}
+.v .when{color:#6b6f74;font-size:14px;margin:0 0 10px}
+.v .why{background:#f6f7f8;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px}
+.v h3{font-size:15px;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.04em;color:#6b6f74}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
+.stats div{background:#fff;border:1px solid #d5d8dc;border-radius:12px;padding:12px}.stats b{display:block;font:700 26px 'Inter Tight',sans-serif}
+.stats span{color:#6b6f74;font-size:13px}
+.legend{font-size:14px;color:#6b6f74}
+</style>
+</head>
+<body>
+<header><a href="./">Shadow<b>5S</b></a> <small>A BABIN.SPACE product</small></header>
+<main>
+<h1>Version notes</h1>
+<p class="meta">The full history of Shadow5S, newest first: what changed in each version, and why.</p>
+
+<div class="box"><p><b>How versions work.</b> Shadow5S is in beta, so versions start with 0. A new feature raises the middle number (0.9 → 0.10). A small fix raises the last number (0.6.0 → 0.6.1). The version your device is running shows next to the Shadow5S name at the top of the app. To update, close and reopen the app twice.</p></div>
+
+<div class="stats">
+<div><b>11</b><span>versions in two weeks</span></div>
+<div><b>65</b><span>tools in the shared library</span></div>
+<div><b>6</b><span>ways to export (laser, router, vinyl, PDF, catalog, files)</span></div>
+<div><b>Dec 16</b><span>first version, 2026</span></div>
+</div>
+
+<p class="legend">Jump to: <a href="#v0.10.0">0.10</a> · <a href="#v0.9.0">0.9</a> · <a href="#v0.8.0">0.8</a> · <a href="#v0.7.0">0.7</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6</a> · <a href="#v0.5.0">0.5</a> · <a href="#v0.4.0">0.4</a> · <a href="#v0.3.0">0.3</a> · <a href="#v0.2.0">0.2</a> · <a href="#v0.1.0">0.1</a> · <a href="#next">What's next</a></p>
+
+<section class="v now" id="v0.10.0">
+<h2>0.10.0 <span class="tag">Latest</span></h2>
+<p class="when">December 30, 2026</p>
+<ul>
+<li>This page: detailed version notes and development history, linked from the footer and from the version number at the top of the app.</li>
+</ul>
+</section>
+
+<section class="v" id="v0.9.0">
+<h2>0.9.0 · Getting-started guide</h2>
+<p class="when">December 30, 2026</p>
+<div class="why">People were being sent a link with no explanation of how to install the app, or of the difference between their own tools and the shared library.</div>
+<ul>
+<li>New <a href="guide.html">getting-started guide</a>: installing on every platform, tracing a first tool, exporting, your library vs the shared library, moving tools between devices, sharing tools with everyone, updates and troubleshooting.</li>
+<li>The Share message now includes the guide link, and the guide is linked from the Install screen and the footer.</li>
+</ul>
+</section>
+
+<section class="v" id="v0.8.0">
+<h2>0.8.0 · Units, quantities, version numbers</h2>
+<p class="when">December 30, 2026</p>
+<div class="why">Shops work in different units, and a real job is rarely one of each tool: "3 screwdrivers and 2 hammers" is the normal case.</div>
+<h3>Added</h3>
+<ul>
+<li><b>Millimeters, centimeters or inches</b> everywhere: trace measurements, clearance, finger notches, sheet and roll width, spacing, pocket depth and the saved-file message. Changing units in the export sheet or on the Trace screen changes both.</li>
+<li><b>How many of each:</b> a counter next to every tool in the export sheet, with a running total. Copies are nested together on one sheet and repeated on print-and-cut PDF templates. Asking for more than one of a single tool switches to a one-sheet layout on its own.</li>
+<li><b>Version number</b> beside the Shadow5S name, so it's always clear which version a device is running.</li>
+</ul>
+<h3>Changed</h3>
+<ul><li>Vinyl roll presets are now exact inch sizes (a 12 in roll is exactly 304.8 mm).</li></ul>
+</section>
+
+<section class="v" id="v0.7.0">
+<h2>0.7.0 · Nesting and vinyl rolls</h2>
+<p class="when">December 30, 2026</p>
+<div class="why">Laying shapes out in rows by their bounding boxes wastes a lot of vinyl and foam. Cutting software users asked for one efficient file for a given roll width.</div>
+<ul>
+<li><b>One sheet, nested:</b> every selected shape is tried at four turns and dropped into the lowest spot it fits, using its real outline, so shapes tuck into each other's gaps. In testing, 30 tools on a 12 in roll took about 18% less material than rows.</li>
+<li><b>Roll width presets</b> for vinyl cutters (9, 12, 15, 18, 24, 30 and 48 in) or any custom width.</li>
+<li><b>Space between shapes</b> setting. Holes inside a tool stay with it, and a tool wider than the roll is left out and named in the message.</li>
+<li>Works for laser and router sheets too, and for SVG, DXF and laser G-code.</li>
+</ul>
+</section>
+
+<section class="v" id="v0.6.1">
+<h2>0.6.1 <span class="tag k">Fix</span></h2>
+<p class="when">December 30, 2026</p>
+<ul><li>Library owner settings: the message under <b>Save token</b> now shows the sync result instead of staying on "Syncing now…".</li></ul>
+</section>
+
+<section class="v" id="v0.6.0">
+<h2>0.6.0 · Holes become foam islands</h2>
+<p class="when">December 23, 2026</p>
+<div class="why">Tracing a clevis gave either the outer shape or the inner hole, never the part with its hole. A real shadow board keeps the foam inside a wrench ring or scissor loop, which also holds the tool in place.</div>
+<ul>
+<li>Openings inside a tool are kept as islands, both in photos of real tools and in drawn outlines (a closed shape drawn inside another becomes the hole).</li>
+<li>Islands too small to survive in foam (under about 9 mm across after clearance) are filled in automatically.</li>
+<li>Holes appear in every export: SVG, DXF, laser G-code (holes cut first, then the outside), PDF templates and library thumbnails.</li>
+<li>New setting: <b>Holes inside the tool</b>, keep as islands or fill in.</li>
+</ul>
+</section>
+
+<section class="v" id="v0.5.0">
+<h2>0.5.0 · Community library and Lean Store</h2>
+<p class="when">December 17, 2026</p>
+<div class="why">The library only grows if sharing a tool is easy, and the person running it needs a simple way to review what comes in. Many tools in the library are sold on Amazon, which gives the project a way to pay for itself.</div>
+<h3>Community sharing</h3>
+<ul>
+<li>One-tap <b>Share to the community library</b> on any tool, or <b>Share my tools</b> for several at once.</li>
+<li>Submissions go to the owner's inbox with an email alert; the owner approves or rejects each tool, and contributors see <b>Approved ✓</b> on their tools.</li>
+</ul>
+<h3>Shadow5S Lean Store</h3>
+<ul>
+<li>A Store tab with 5S and lean picks, every library tool sold on Amazon, and Shop projects (coming soon).</li>
+<li><b>On Amazon</b> badges in the library, and a one-tap button that puts several items in your Amazon cart.</li>
+<li>Amazon Associates disclosure added everywhere links appear.</li>
+</ul>
+<h3>Also</h3>
+<ul>
+<li>Export button moved right under the trace preview, so a first-time user goes straight from "that looks right" to a file.</li>
+<li>Contact address: <a href="mailto:shadow5s@babin.space">shadow5s@babin.space</a>.</li>
+</ul>
+</section>
+
+<section class="v" id="v0.4.0">
+<h2>0.4.0 · One Export button and PDF templates</h2>
+<p class="when">December 17, 2026</p>
+<div class="why">Separate buttons for LightBurn, MillMage and other programs produced nearly identical files and confused people. Shops without a laser or router cut foam by hand, so they need printable templates.</div>
+<ul>
+<li><b>One Export button</b> that asks how you'll use the outline: laser cutter, CNC router, vinyl or craft cutter, print and cut by hand, handout or catalog, or plain files.</li>
+<li><b>CNC router pocket depth</b>, saved with each tool and written into the DXF layer and file name.</li>
+<li><b>PDF export:</b> true-scale templates with a scale bar; tools bigger than the page are tiled across pages with alignment marks, or printed on a page sized to fit. Catalog pages with photos, specs and where to buy.</li>
+<li><b>39 outlines imported</b> from an existing set of true-scale tool scans, giving the shared library a head start.</li>
+</ul>
+</section>
+
+<section class="v" id="v0.3.0">
+<h2>0.3.0 · Shadow5S is born</h2>
+<p class="when">December 16, 2026</p>
+<div class="why">The working tool needed a name, a home and an explanation, to see whether other shops want it too.</div>
+<ul>
+<li>Renamed <b>Shadow5S</b>, a BABIN.SPACE product, with its own address: <b>shadow5s.babin.space</b>.</li>
+<li>A narrated 2½-minute tutorial video that opens on first visit.</li>
+<li>Product page with a short survey, to learn who uses shadow boards and how.</li>
+<li>Terms of Use and Privacy Policy, and preparation for the Microsoft Store.</li>
+<li><b>Trace tools bigger than paper:</b> lay a standard sheet with darkened edges beside the tool on any larger sheet and the app uses it as the ruler.</li>
+<li>Custom paper sizes and a Share screen with a QR code.</li>
+</ul>
+</section>
+
+<section class="v" id="v0.2.0">
+<h2>0.2.0 · Webcam capture and multi-tool export</h2>
+<p class="when">December 16, 2026</p>
+<ul>
+<li><b>Webcam capture on computers</b> with a paper guide frame, a countdown timer, and auto-capture once the sheet is lined up and steady. Photos are cropped to the frame.</li>
+<li>Select several tools and export them together.</li>
+<li>Library organized as a folder tree by category.</li>
+<li>Photo collections, product links and an online lookup for tool details.</li>
+<li>Tool submissions with owner approval (the first version of community sharing).</li>
+<li>Sync now merges with the shared library before saving, so two devices can never wipe out each other's changes.</li>
+</ul>
+</section>
+
+<section class="v" id="v0.1.0">
+<h2>0.1.0 · First version</h2>
+<p class="when">December 16, 2026</p>
+<div class="why">The starting point: tracing tool outlines for foam shadow boards by hand, or through a scanner and laser software, takes a long time. The goal was one photo on standard paper to a cut-ready, true-scale outline.</div>
+<ul>
+<li>Take or choose a photo of a tool on Letter, Legal, A4, A3 or Tabloid paper. The app finds the sheet, corrects the perspective and measures the tool at true scale.</li>
+<li>Adjustable clearance, smoothing, sensitivity and finger notches.</li>
+<li>A tool library saved on the device, with a shared library synced to GitHub.</li>
+<li>Works offline and installs like an app on phones and computers.</li>
+</ul>
+</section>
+
+<section class="v" id="next">
+<h2>What's next <span class="tag k">Planned</span></h2>
+<p class="when">Ideas being worked on. Not promises, and the order may change.</p>
+<ul>
+<li>Submissions inbox fully switched on for everyone.</li>
+<li>Pocketing G-code for CNC routers.</li>
+<li>Shop projects in the Lean Store.</li>
+<li>A gallery of finished shadow boards from users.</li>
+<li>Microsoft Store listing.</li>
+</ul>
+<p>Have an idea or found a problem? Email <a href="mailto:shadow5s@babin.space">shadow5s@babin.space</a> and mention the version number you're on.</p>
+</section>
+
+<p><a href="./">Open Shadow5S</a> · <a href="guide.html">Getting-started guide</a></p>
+<p class="meta">&copy; 2026 BABIN.SPACE. All rights reserved. Shadow5S&trade; is a trademark of BABIN.SPACE. <a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a></p>
+</main>
+</body>
+</html>
