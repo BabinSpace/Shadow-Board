@@ -1,6 +1,6 @@
 # Tool shadow board library
 
-51 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
+55 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
 
 | Tool | Brand | Model | Category | Board | Outline (mm) |
 |---|---|---|---|---|---|
@@ -10,7 +10,11 @@
 | [3 lb mini sledge hammer](tools/3_lb_mini_sledge_hammer/README.md) | Gear wrench | 69-700G | Hand tools / Hammers & mallets |  | 279.1 x 136.8 |
 | [6" adjustable wrench](tools/6_adjustable_wrench/README.md) | Craftsman |  | Hand tools / Wrenches |  | 159.2 x 53.3 |
 | [Adjustable wrench](tools/Adjustable_wrench/README.md) | Craftsman | CMMT81622 | Hand tools / Wrenches |  | 211.6 x 67.7 |
+| [Can opener](tools/Can_opener/README.md) | KitchenAid |  |  |  | 221.7 x 112.5 |
+| [Glass](tools/Glass/README.md) |  |  |  |  | 441.6 x 325.5 |
 | [Ratchet](tools/Ratchet/README.md) |  |  | Hand tools / Sockets & ratchets |  | 209.7 x 35.1 |
+| [Remote control dish network](tools/Remote_control_dish_network/README.md) |  |  |  |  | 304.2 x 253.7 |
+| [screw pin anchor shackle](tools/screw_pin_anchor_shackle/README.md) |  |  | Shackles |  | 192.6 x 170.7 |
 | [Screwdriver set, piece 1](tools/Screwdriver_set_piece_1/README.md) |  |  | Hand tools / Screwdrivers |  | 111.0 x 15.3 |
 | [Screwdriver set, piece 2](tools/Screwdriver_set_piece_2/README.md) |  |  | Hand tools / Screwdrivers |  | 91.5 x 15.4 |
 | [Screwdriver set, piece 3](tools/Screwdriver_set_piece_3/README.md) |  |  | Hand tools / Screwdrivers |  | 77.9 x 13.3 |
@@ -50,7 +54,7 @@
 | [t0049 Driver 5](tools/t0049_Driver_5/README.md) |  |  | Hand tools / Screwdrivers |  | 183.9 x 34.3 |
 | [t0049 Driver 6](tools/t0049_Driver_6/README.md) |  |  | Hand tools / Screwdrivers |  | 183.9 x 34.3 |
 | [t0049 Driver 7](tools/t0049_Driver_7/README.md) |  |  | Hand tools / Screwdrivers |  | 183.8 x 34.4 |
-| [Tape measure](tools/Tape_measure/README.md) |  |  | Measuring |  | 84.2 x 79.6 |
+| [Tape measure](tools/Tape_measure/README.md) | Stanley | 33-725 | Measuring |  | 84.2 x 79.6 |
 | [Thing](tools/Thing/README.md) |  |  |  |  | 236.5 x 152.8 |
 | [Thing](tools/Thing_2/README.md) |  |  |  |  | 271.3 x 50.5 |
 | [Wiremans pliers](tools/Wiremans_pliers/README.md) | Rock river | 2112077 |  |  | 233.7 x 72.0 |
