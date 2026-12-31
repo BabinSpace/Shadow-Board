@@ -43,7 +43,7 @@
 | [Slotted screwdriver 5/16 in x 6 in](tools/Slotted_screwdriver_5_16_in_x_6_in/README.md) | Milwaukee | 48-22-2718 | Hand tools / Screwdrivers |  | 274.7 x 42.0 |
 | [Small dead blow hammer](tools/Small_dead_blow_hammer/README.md) | Gear Wrench | 69-501G | Hand tools / Hammers & mallets |  | 306.3 x 123.1 |
 | [Spreader scraper](tools/Spreader_scraper/README.md) | Hyde |  |  |  | 192.6 x 72.5 |
-| [Square #1 screwdriver 4"](tools/Square_1_screwdriver_4/README.md) |  |  |  |  | 224.9 x 39.4 |
+| [Square #1 screwdriver 4"](tools/Square_1_screwdriver_4/README.md) |  | 48-2- | Hand tools / Screwdrivers |  | 224.9 x 39.4 |
 | [Square #2 Screwdriver 4 in](tools/Square_2_Screwdriver_4_in/README.md) | Milwaukee | 48-22-2718 | Hand tools / Screwdrivers |  | 226.6 x 39.9 |
 | [Star-shaped object](tools/Star_shaped_object/README.md) |  |  | Other |  | 21.4 x 20.0 |
 | [t0001 Pliers](tools/t0001_Pliers/README.md) |  |  | Hand tools / Pliers |  | 159.0 x 106.2 |
