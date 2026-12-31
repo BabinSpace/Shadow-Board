@@ -1,6 +1,6 @@
 # Tool shadow board library
 
-65 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
+66 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
 
 | Tool | Brand | Model | Category | Board | Outline (mm) |
 |---|---|---|---|---|---|
@@ -14,6 +14,7 @@
 | [Adjustable wrench](tools/Adjustable_wrench/README.md) | Craftsman | CMMT81622 | Hand tools / Wrenches |  | 211.6 x 67.7 |
 | [Beam anchoe](tools/Beam_anchoe/README.md) | Fall tech | C000120606 |  | Station 1 | 386.3 x 185.9 |
 | [Can opener](tools/Can_opener/README.md) | KitchenAid |  |  |  | 221.7 x 112.5 |
+| [Filler shape 001](tools/Filler_shape_001/README.md) |  |  |  |  | 54.3 x 26.8 |
 | [Hackzall reciprocating saw M18](tools/Hackzall_reciprocating_saw_M18/README.md) | Milwaukee | M18 Hackzall | Power tools / Saws |  | 469.4 x 189.6 |
 | [Hand Pryor 1](tools/Hand_Pryor_1/README.md) |  |  |  |  | 254.6 x 38.1 |
 | [Hand Pryor 1](tools/Hand_Pryor_1_2/README.md) |  |  |  |  | 254.6 x 38.1 |
