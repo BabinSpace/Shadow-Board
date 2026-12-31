@@ -1,6 +1,6 @@
 # Tool shadow board library
 
-64 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
+65 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
 
 | Tool | Brand | Model | Category | Board | Outline (mm) |
 |---|---|---|---|---|---|
@@ -23,6 +23,7 @@
 | [Milwaukee M18 rivet tool](tools/Milwaukee_M18_rivet_tool/README.md) | Milwaukee | M18 | Power tools / Saws |  | 316.1 x 239.8 |
 | [Needle nose pliers](tools/Needle_nose_pliers/README.md) | Rock river | 2112079 |  | Station 1 | 228.0 x 66.1 |
 | [Ratchet](tools/Ratchet/README.md) |  |  | Hand tools / Sockets & ratchets |  | 209.7 x 35.1 |
+| [Rubber Mallet](tools/Rubber_Mallet/README.md) | GEARWRENCH | 82259 (also listed as GWHWRM16) | Hand tools / Hammers & Mallets |  | 346.6 x 104.6 |
 | [screw pin anchor shackle](tools/screw_pin_anchor_shackle/README.md) |  |  | Shackles |  | 192.6 x 170.7 |
 | [Screwdriver set, piece 1](tools/Screwdriver_set_piece_1/README.md) |  |  | Hand tools / Screwdrivers |  | 111.0 x 15.3 |
 | [Screwdriver set, piece 2](tools/Screwdriver_set_piece_2/README.md) |  |  | Hand tools / Screwdrivers |  | 91.5 x 15.4 |
