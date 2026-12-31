@@ -1,6 +1,6 @@
 # Tool shadow board library
 
-62 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
+63 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
 
 | Tool | Brand | Model | Category | Board | Outline (mm) |
 |---|---|---|---|---|---|
@@ -20,6 +20,7 @@
 | [Hand Pryor 2](tools/Hand_Pryor_2/README.md) |  |  |  |  | 166.6 x 32.8 |
 | [Insulation knife](tools/Insulation_knife/README.md) |  |  |  |  | 330.7 x 45.1 |
 | [M18 hackzall](tools/M18_hackzall/README.md) | Milwaukee | 2719-20 | Power tools | Station 3 | 472.5 x 189.4 |
+| [Milwaukee M18 rivet tool](tools/Milwaukee_M18_rivet_tool/README.md) | Milwaukee | M18 | Power tools / Saws |  | 316.1 x 239.8 |
 | [Needle nose pliers](tools/Needle_nose_pliers/README.md) | Rock river | 2112079 |  | Station 1 | 228.0 x 66.1 |
 | [Ratchet](tools/Ratchet/README.md) |  |  | Hand tools / Sockets & ratchets |  | 209.7 x 35.1 |
 | [screw pin anchor shackle](tools/screw_pin_anchor_shackle/README.md) |  |  | Shackles |  | 192.6 x 170.7 |
