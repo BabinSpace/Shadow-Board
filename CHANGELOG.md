@@ -4,6 +4,10 @@ Shadow5S is in beta, so versions start with 0. A new feature raises the middle
 number (0.8 → 0.9). A small fix raises the last number (0.8.0 → 0.8.1).
 The version shows next to the Shadow5S name at the top of the app. The detailed notes are at https://shadow5s.babin.space/versions.html.
 
+## 0.13.0 (Dec 30, 2026)
+- Close gaps in drawn outlines: when a pen outline on the paper has a gap, the app bridges just the gap and fills the shape, instead of tracing the thin pen line. Setting: "Gaps in drawn outlines" (close automatically / leave open). Works in several-tools mode too.
+- Saved tools that look like an open line get a "Close the outline" button in their details, with Undo.
+
 ## 0.12.0 (Dec 30, 2026)
 - Several tools on one sheet: pick "Several tools: trace them all" and every separate tool on the paper becomes its own outline (shapes inside a tool stay as its holes). Tap a tool to leave it out, name each one, then save or export them all at once.
 - Read labels with AI: Claude reads the names written on the paper next to each tool and fills in name, brand, model and category (uses your Claude API key; runs automatically after each photo unless turned off).

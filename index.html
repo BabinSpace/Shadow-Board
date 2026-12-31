@@ -44,7 +44,7 @@ main{max-width:1240px;margin:0 auto;padding:12px 16px 60px}
 .ver{align-self:flex-end;margin:0 4px 3px -4px;font-size:11px;line-height:1;color:#8b8f94;text-decoration:none;letter-spacing:.02em;white-space:nowrap}.ver:hover{color:#fff}@media(max-width:420px){.ver{font-size:10px}}
 </style>
 <header>
-  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 19V6h13M45 6h13v13M58 45v13H45M19 58H6V45" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="square"/><g transform="rotate(40 32 32)"><rect x="28" y="26" width="8" height="26" rx="4" fill="#fc6434"/><circle cx="32" cy="20" r="12" fill="#fc6434"/><rect x="27.5" y="4" width="9" height="15" fill="#141516"/></g></svg><h1>Shadow<b>5S</b></h1><a class="ver" id="appVer" href="versions.html" target="_blank" rel="noopener" title="Version notes: what's new">v0.12.0</a>
+  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 19V6h13M45 6h13v13M58 45v13H45M19 58H6V45" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="square"/><g transform="rotate(40 32 32)"><rect x="28" y="26" width="8" height="26" rx="4" fill="#fc6434"/><circle cx="32" cy="20" r="12" fill="#fc6434"/><rect x="27.5" y="4" width="9" height="15" fill="#141516"/></g></svg><h1>Shadow<b>5S</b></h1><a class="ver" id="appVer" href="versions.html" target="_blank" rel="noopener" title="Version notes: what's new">v0.13.0</a>
   <button id="btnDemo" class="demo" aria-label="Watch the demo video"><span class="play" aria-hidden="true"></span><span class="dl">Demo</span></button>
   <button class="demo" data-share aria-label="Share the app"><svg class="shico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3" fill="none" stroke-width="2"/></svg><span class="dl">Share</span></button>
   <div class="seg" role="tablist">
@@ -141,6 +141,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
         <div><label for="units">Units</label><select id="units"><option value="mm">Millimeters</option><option value="cm">Centimeters</option><option value="in">Inches</option></select></div>
         <div><label for="align">Orientation</label><select id="align"><option value="1">Square to long axis</option><option value="0">As photographed</option></select></div>
       </div>
+      <div><label for="gapSel">Gaps in drawn outlines</label><select id="gapSel"><option value="1">Close them automatically</option><option value="0">Leave open (trace the line as drawn)</option></select></div>
       <div><label for="holeSel">Holes inside the tool</label><select id="holeSel"><option value="1">Keep as islands (e.g. a wrench ring)</option><option value="0">Fill in, cut one solid pocket</option></select></div>
     </div>
 
@@ -273,7 +274,7 @@ details[open]>summary .fold{transform:rotate(90deg)}
   <div id="cartBar" hidden><div class="selin"><b id="cartN"></b><button id="cartClear">Clear</button><button id="cartGo" class="pri">Add to Amazon cart</button></div><p class="msg" id="cartMsg"></p></div>
 </section>
 <footer class="appfoot">
-  <p><b>Free web app</b> for Android, iPhone, iPad and computers. <a href="#" data-install>How to install</a> · <a href="guide.html" target="_blank" rel="noopener">Getting-started guide</a> · <a href="#" data-share>Share the app</a> · <a href="versions.html" target="_blank" rel="noopener">Version notes (v0.12.0)</a></p>
+  <p><b>Free web app</b> for Android, iPhone, iPad and computers. <a href="#" data-install>How to install</a> · <a href="guide.html" target="_blank" rel="noopener">Getting-started guide</a> · <a href="#" data-share>Share the app</a> · <a href="versions.html" target="_blank" rel="noopener">Version notes (v0.13.0)</a></p>
   <p>&copy; 2026 BABIN.SPACE. All rights reserved. Shadow5S&trade;, a place for every tool. A BABIN.SPACE product, in beta. As an Amazon Associate I earn from qualifying purchases. · <a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a> · Contact <a href="mailto:shadow5s@babin.space">shadow5s@babin.space</a></p>
 </footer>
 </main>
@@ -451,14 +452,14 @@ details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[o
 
 <script>
 {
-const APP_VERSION='0.12.0'; // 0.minor.patch: features bump minor, fixes bump patch. Keep sw.js VERSION in step and add a line to CHANGELOG.md.
+const APP_VERSION='0.13.0'; // 0.minor.patch: features bump minor, fixes bump patch. Keep sw.js VERSION in step and add a line to CHANGELOG.md.
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAPERS={tabloid:[279.4,431.8,'Tabloid 11 × 17 in'],letter:[215.9,279.4,'Letter 8.5 × 11 in'],legal:[215.9,355.6,'Legal 8.5 × 14 in'],a3:[297,420,'A3 297 × 420 mm'],a4:[210,297,'A4 210 × 297 mm']};PAPERS['ref-letter']=[215.9,279.4,'Larger sheet + Letter reference'];PAPERS['ref-a4']=[210,297,'Larger sheet + A4 reference'];
 const LS={get(k,d){try{const v=localStorage.getItem('sb_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sb_'+k,JSON.stringify(v))}catch(e){}}};
 
 const S={photo:null,pw:0,ph:0,corners:null,paper:LS.get('paper','tabloid'),rect:null,rw:0,rh:0,ppm:4,Wmm:0,Hmm:0,
-  sens:0,clr:LS.get('clr',1.5),smooth:LS.get('smooth',2),notchD:LS.get('notchD',25),units:LS.get('units','mm'),align:LS.get('align',1),keepHoles:LS.get('holes',1),multiOn:LS.get('multi',0),multi:[],aiDone:false,
+  sens:0,clr:LS.get('clr',1.5),smooth:LS.get('smooth',2),notchD:LS.get('notchD',25),units:LS.get('units','mm'),align:LS.get('align',1),keepHoles:LS.get('holes',1),multiOn:LS.get('multi',0),closeGaps:LS.get('closeGaps',1),gapMsg:'',multi:[],aiDone:false,
   notches:[],pick:null,mode:'tool',view:'outline',base:null,bbox:null,outlineMm:null,holesMm:[],pts:null,holesPts:[],len:0,wid:0,sample:true};
 
 /* ---------- image helpers ---------- */
@@ -586,7 +587,9 @@ function runBase(){const w=S.rw,h=S.rh,d=S.rect.data,ppm=S.ppm,n=w*h;
     for(let y=Math.max(0,py-R);y<Math.min(h,py+R);y++)for(let x=Math.max(0,px-R);x<Math.min(w,px+R);x++){const l=lab[y*w+x];if(l){const dd=(x-px)**2+(y-py)**2;if(dd<bd){bd=dd;id=l}}}}
   if(!id)id=largest(sizes);
   if(!id||sizes[id]<n*.0015){S.base=null;$('#msg').textContent=S.sample?'':'No tool found on the paper. Try raising sensitivity or retaking the photo.';runFinal();return}
-  const comp=keep(lab,id),F=fillHoles(comp,w,h);S.base=F;
+  const comp=keep(lab,id);let F=fillHoles(comp,w,h);S.gapMsg='';
+  if(S.closeGaps&&openLine(comp,F,w,h,ppm)){const c=closeGaps(comp,w,h,ppm);if(c){F=c.mask;S.gapMsg=`Closed a ${c.gap} mm gap in the drawn outline.`}else S.gapMsg='This outline has a gap too wide to close automatically. Close it on the paper with a pen and retake the photo.'}
+  S.base=F;
   if(S.keepHoles){let fa=0;for(let i=0;i<n;i++)fa+=F[i];const minH=12*ppm*ppm;let H0=null;
     if(sizes[id]<fa*.3){// line drawing: rings drawn inside the outline are holes
       const out=new Uint8Array(sizes.length);for(let i=0;i<n;i++){const l=lab[i];if(l&&!F[i])out[l]=1}
@@ -610,6 +613,15 @@ function runFinal(){if(S.multiOn){multiFinalAll();return}if(!S.base){S.pts=null;
   let bx0=w,by0=h,bx1=0,by1=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(S.base[y*w+x]){if(x<bx0)bx0=x;if(x>bx1)bx1=x;if(y<by0)by0=y;if(y>by1)by1=y}S.bbox=[bx0,by0,bx1,by1];
   draw();readout();autoRead()}
 
+/* ---------- close gaps in drawn outlines ---------- */
+// A pen outline with a gap can't be filled, so the trace follows the line itself. Find the smallest closing that seals it,
+// fill the inside, then shrink back, so only the gap is bridged and every curve is kept. Returns null if not an open outline.
+function openLine(comp,F,w,h,ppm){let ink=0,fa=0,x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(comp[i]){ink++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}if(F[i])fa++}
+  if(x1<0)return false;const box=(x1-x0+1)*(y1-y0+1);if(!(fa<ink*1.5&&ink<box*.2&&(x1-x0)>15*ppm&&(y1-y0)>8*ppm))return false;
+  const e=erode(comp,w,h,1.6*ppm);for(let i=0;i<e.length;i++)if(e[i])return false;return true}// a pen line is thin everywhere; a real tool is not
+function closeGaps(comp,w,h,ppm,maxMm=20){let ink=0;for(let i=0;i<comp.length;i++)ink+=comp[i];
+  for(let g=1;g<=maxMm;g+=g<6?1:2){const r=g/2*ppm,D=dilate(comp,w,h,r),F=fillHoles(D,w,h);let dA=0,fA=0;for(let i=0;i<F.length;i++){dA+=D[i];fA+=F[i]}
+    if(fA-dA>ink*1.2){const E=erode(F,w,h,r);for(let i=0;i<E.length;i++)if(comp[i])E[i]=1;return{mask:fillHoles(E,w,h),gap:g}}}return null}
 /* ---------- several tools on one sheet ---------- */
 // every separate shape big enough to be a tool becomes its own outline; shapes inside another shape stay as its holes
 function multiDetect(lab,sizes,w,h,ppm){const L=sizes.length,x0=new Int32Array(L).fill(w),y0=new Int32Array(L).fill(h),x1=new Int32Array(L).fill(-1),y1=new Int32Array(L).fill(-1);
@@ -617,8 +629,8 @@ function multiDetect(lab,sizes,w,h,ppm){const L=sizes.length,x0=new Int32Array(L
   const M=Math.ceil(32*ppm),minA=150*ppm*ppm,minInk=15*ppm*ppm,cands=[];
   for(let l=1;l<L;l++){if(sizes[l]<minInk||x1[l]<0)continue;const ox=Math.max(0,x0[l]-M),oy=Math.max(0,y0[l]-M),cw=Math.min(w,x1[l]+M+1)-ox,ch=Math.min(h,y1[l]+M+1)-oy,sub=new Int32Array(cw*ch);
     for(let y=0;y<ch;y++){const st=(y+oy)*w+ox;sub.set(lab.subarray(st,st+cw),y*cw)}
-    const comp=new Uint8Array(cw*ch);for(let i=0;i<comp.length;i++)comp[i]=sub[i]===l?1:0;const F=fillHoles(comp,cw,ch);let fa=0;for(let i=0;i<F.length;i++)fa+=F[i];
-    if(fa<minA)continue;cands.push({l,ox,oy,cw,ch,sub,comp,F,fa,ink:sizes[l],bb:[x0[l],y0[l],x1[l],y1[l]]})}
+    const comp=new Uint8Array(cw*ch);for(let i=0;i<comp.length;i++)comp[i]=sub[i]===l?1:0;let F=fillHoles(comp,cw,ch),gap=0;if(S.closeGaps&&sizes[l]>=150*ppm*ppm*.15&&openLine(comp,F,cw,ch,ppm)){const cg=closeGaps(comp,cw,ch,ppm);if(cg){F=cg.mask;gap=cg.gap}}let fa=0;for(let i=0;i<F.length;i++)fa+=F[i];
+    if(fa<minA)continue;cands.push({l,ox,oy,cw,ch,sub,comp,F,fa,gap,ink:sizes[l],bb:[x0[l],y0[l],x1[l],y1[l]]})}
   cands.sort((a,b)=>b.fa-a.fa);const top=[];
   for(const c of cands){let inside=false;const[bx0,by0,bx1,by1]=c.bb;
     for(const A of top){const[ax0,ay0,ax1,ay1]=A.bb;if(bx0<ax0||by0<ay0||bx1>ax1||by1>ay1)continue;let px=-1,py=-1;
@@ -628,7 +640,7 @@ function multiDetect(lab,sizes,w,h,ppm){const L=sizes.length,x0=new Int32Array(L
   // keep paper order: top to bottom, then left to right
   top.sort((a,b)=>Math.abs(a.bb[1]-b.bb[1])<20*ppm?a.bb[0]-b.bb[0]:a.bb[1]-b.bb[1]);
   const old=S.multi||[];
-  return top.map((c,i)=>{const T={n:i+1,ox:c.ox,oy:c.oy,cw:c.cw,ch:c.ch,base:multiBase(c,ppm),include:true,name:'',brand:'',model:'',label:''};
+  return top.map((c,i)=>{const T={n:i+1,ox:c.ox,oy:c.oy,cw:c.cw,ch:c.ch,base:multiBase(c,ppm),gap:c.gap,include:true,name:'',brand:'',model:'',label:''};
     const prev=old.find(o=>Math.abs(o.ox-c.ox)<4*ppm&&Math.abs(o.oy-c.oy)<4*ppm);if(prev){['include','name','brand','model','label'].forEach(k=>T[k]=prev[k])}return T})}
 function multiBase(c,ppm){const{cw,ch,sub,comp,F,l}=c,n=cw*ch;if(!S.keepHoles)return F;const minH=12*ppm*ppm;let H0=null;
   if(c.ink<c.fa*.3){const cnt=new Map(),out=new Set();for(let i=0;i<n;i++){const v=sub[i];if(v&&v!==l){cnt.set(v,(cnt.get(v)||0)+1);if(!F[i])out.add(v)}}
@@ -655,7 +667,7 @@ function renderMulti(){const on=!!S.multiOn;document.querySelectorAll('#trace .o
   if(!on){$('#btnSave').textContent='Save tool';return}const n=multiSel().length;$('#btnSave').textContent=n?`Save ${plural(n,'tool')}`:'Save tools';
   $('#multiNote').textContent=!S.rect?'Take a photo of several tools on one sheet. Leave a finger\'s width between tools.':S.multi.length?`Found ${plural(S.multi.length,'tool')}. Tap a tool on the photo (or untick it here) to leave it out. Name each one, or let the AI read the labels written next to them.`:'No tools found yet.';
   $('#multiList').innerHTML=S.multi.map((T,i)=>`<div class="mrow${T.include?'':' off'}" data-mi="${i}"><span class="mn">${T.n}</span><div class="mf"><input data-mk="name" placeholder="Tool ${T.n} name" value="${esc(T.name)}" aria-label="Tool ${T.n} name"><input data-mk="brand" placeholder="Brand" value="${esc(T.brand)}" aria-label="Tool ${T.n} brand"><input data-mk="model" placeholder="Model" value="${esc(T.model)}" aria-label="Tool ${T.n} model"></div>
-    <div class="mi"><span>${T.pts?`${fmt(T.len)} × ${fmtU(T.wid)}`:''}${T.label?` · label: “${esc(T.label)}”`:''}</span><label><input type="checkbox" data-mc ${T.include?'checked':''}> Include</label></div></div>`).join('')}
+    <div class="mi"><span>${T.pts?`${fmt(T.len)} × ${fmtU(T.wid)}`:''}${T.gap?` · closed a ${T.gap} mm gap`:''}${T.label?` · label: “${esc(T.label)}”`:''}</span><label><input type="checkbox" data-mc ${T.include?'checked':''}> Include</label></div></div>`).join('')}
 $('#multiList').addEventListener('input',e=>{const k=e.target.dataset.mk,row=e.target.closest('[data-mi]');if(!k||!row)return;S.multi[+row.dataset.mi][k]=e.target.value});
 $('#multiList').addEventListener('change',e=>{if(!e.target.hasAttribute('data-mc'))return;const T=S.multi[+e.target.closest('[data-mi]').dataset.mi];T.include=e.target.checked;renderMulti();draw();readout()});
 $('#multiSel').value=String(S.multiOn?1:0);
@@ -694,7 +706,7 @@ function fmt(mm,d){return S.units==='in'?(mm/25.4).toFixed(d??2):S.units==='cm'?
 const fmtU=(mm,d)=>fmt(mm,d)+' '+uLbl();
 function readout(){const u=uLbl(),ms=S.multiOn?multiSel():null;if($('#xOpen'))$('#xOpen').disabled=S.multiOn?!ms.length:!S.pts;
   $('#rdLen').innerHTML=S.multiOn?(S.multi.length?`${S.multi.length} <small>tools found · ${ms.length} included</small>`:'—'):S.pts?`${fmt(S.len)} × ${fmt(S.wid)} <small>${u}</small>`:'—';
-  $('#rdInfo').textContent=(S.sample?'Sample photo — take your own in step 1 · ':'')+paperLabel()+' · '+(1/S.ppm).toFixed(2)+' mm per pixel'+(S.notches.length?' · '+S.notches.length+' notch'+(S.notches.length>1?'es':''):'');}
+  $('#rdInfo').textContent=(S.sample?'Sample photo — take your own in step 1 · ':'')+paperLabel()+' · '+(1/S.ppm).toFixed(2)+' mm per pixel'+(S.notches.length?' · '+S.notches.length+' notch'+(S.notches.length>1?'es':''):'')+(!S.multiOn&&S.gapMsg?' · '+S.gapMsg:'');}
 function draw(){const W=cv.clientWidth||600,dpr=devicePixelRatio||1;const src=S.view==='corners'?S.photoCanvas:S.rectCanvas;if(!src)return;
   const maxH=Math.min(innerHeight*.62,760),s=Math.min(W/src.width,maxH/src.height),H=Math.round(src.height*s);
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+'px';cx.setTransform(dpr,0,0,dpr,0,0);
@@ -742,6 +754,7 @@ sl.forEach(([id])=>{if(id!=='sens')$('#'+id).value=S[id];$('#'+id).addEventListe
   clearTimeout(tm);tm=setTimeout(()=>{if(!S.rect)return;id==='sens'?runBase():runFinal()},120)})});
 $('#units').value=S.units;$('#units').onchange=e=>setUnits(e.target.value);
 function setUnits(v){if(!UNITS[v])return;S.units=v;LS.set('units',v);$('#units').value=v;if($('#xUnit'))$('#xUnit').value=v;sync();readout();renderLib();if($('#expSheet').classList.contains('on'))xFill()}
+$('#gapSel').value=String(S.closeGaps?1:0);$('#gapSel').onchange=e=>{S.closeGaps=+e.target.value;LS.set('closeGaps',S.closeGaps);if(S.rect)runBase()};
 $('#holeSel').value=String(S.keepHoles?1:0);$('#holeSel').onchange=e=>{S.keepHoles=+e.target.value;LS.set('holes',S.keepHoles);if(S.rect)runBase()};
 $('#align').value=String(S.align);$('#align').onchange=e=>{S.align=+e.target.value;LS.set('align',S.align);runFinal()};
 sync();
@@ -926,6 +939,7 @@ function openDetail(id,note){const t=tools.find(x=>x.id===id);if(!t)return;W=JSO
   <div><label for="d_specs">Specs and part numbers (one per line)</label><textarea id="d_specs" data-k="specs" rows="4" placeholder="Length: 10 in&#10;Drive: 3/8 in&#10;Grainger: 55WR56"></textarea></div>
   <p class="note" id="dSaved">Changes save automatically.</p>
   ${!W.fromRepo||shareState(W)==='approved'?`<h3>Community library</h3><p class="shst${shareState(W)==='approved'?' ok':''}">${esc(SHARE_TXT[shareState(W)])}</p>${W.fromRepo?'':`<div class="row"><button id="dShare">${shareState(W)==='pending'?'Share again':'Share to the community library'}</button></div>`}`:''}
+  ${W.prevPts||looksOpen(W)?`<h3>Outline</h3><p class="note" id="dCloseNote">${W.prevPts?'The outline was closed. Undo puts back the line as it was traced.':'This outline looks like a drawn line that never closed, so it would cut as a thin line instead of a pocket.'}</p><div class="row">${W.prevPts?'<button id="dUnclose">Undo close</button>':'<button id="dClose" class="pri">Close the outline</button>'}</div>`:''}
   <h3>Export</h3><div class="row"><button id="dExport" class="pri">Export…</button></div><p class="note">Laser, CNC router, vinyl cutter, print-and-cut PDF or catalog.</p>
   <div class="row"><button id="dDel" style="color:var(--redink)">Delete tool</button></div>`;
   fillFields();renderPhotos();renderLinks();
@@ -943,8 +957,16 @@ function openDetail(id,note){const t=tools.find(x=>x.id===id);if(!t)return;W=JSO
   if($('#dShare'))$('#dShare').onclick=()=>openContribute(W.id);
   $('#dCart').onclick=()=>{const a=toolAsin(W);if(!a)return;const c=cart();cartSet(a,[W.brand,W.model].filter(Boolean).join(' ')||W.name,((c[a]||{}).q||0)+1);$('#dMsg').textContent='Added to your Amazon cart list. Open the Store tab to send it to Amazon.'};
   $('#dExport').onclick=()=>openExport([rec()],{onDepth:v=>{W.depth=v;$('#d_depth').value=v||'';$('#dSaved').textContent='Saving…';persist()}});
+  if($('#dClose'))$('#dClose').onclick=async()=>{const r=closeSaved(W);if(!r){$('#dCloseNote').textContent="Couldn't find a gap small enough to close. Retrace it with the gap closed on the paper.";return}
+    W.prevPts={pts:W.pts,len:W.len,wid:W.wid,holes:W.holes||''};Object.assign(W,r.t);await persist();openDetail(W.id,`Closed a ${r.gap} mm gap. The outline is now a solid pocket.`)};
+  if($('#dUnclose'))$('#dUnclose').onclick=async()=>{const p=W.prevPts;Object.assign(W,{pts:p.pts,len:p.len,wid:p.wid,holes:p.holes});if(!W.holes)delete W.holes;delete W.prevPts;await persist();openDetail(W.id,'Put back the outline as it was traced.')};
   let arm=false;$('#dDel').onclick=async()=>{if(!arm){arm=true;$('#dDel').textContent='Tap again to delete for good';return}
     try{await saving;tomb(W.id);await store.del(W.id);await reload();markDirty();close()}catch(e){$('#dMsg').textContent='Not deleted: '+(e&&e.message||'try again.')}}}
+function looksOpen(t){const p=parse(t.pts||'');if(p.length<20||t.holes)return false;const a=Math.abs(polyArea(p)),b=(+t.len||1)*(+t.wid||1);return a<b*.12&&+t.len>15&&+t.wid>8}
+function closeSaved(t){const k=4,p=parse(t.pts),m=8,w=Math.ceil((+t.len+2*m)*k),h=Math.ceil((+t.wid+2*m)*k),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});
+  g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo((x+m)*k,(y+m)*k):g.moveTo((x+m)*k,(y+m)*k));g.closePath();g.fill();const d=g.getImageData(0,0,w,h).data,comp=new Uint8Array(w*h);for(let i=0;i<comp.length;i++)comp[i]=d[i*4+3]>100?1:0;
+  const r=closeGaps(comp,w,h,k,30);if(!r)return null;const{lab,sizes}=label(r.mask,w,h);let q=trace(keep(lab,largest(sizes)),w,h);if(q.length<3)return null;q=rdp(q,.8).map(([x,y])=>[x/k-m,y/k-m]);
+  const mx=Math.min(...q.map(v=>v[0])),my=Math.min(...q.map(v=>v[1]));q=q.map(([x,y])=>[x-mx,y-my]);return{gap:r.gap,t:{pts:ser(q),len:+Math.max(...q.map(v=>v[0])).toFixed(2),wid:+Math.max(...q.map(v=>v[1])).toFixed(2)}}}
 function fillFields(){DF.forEach(([k])=>$('#d_'+k).value=W[k]||'');$('#d_depth').value=+W.depth||'';$('#d_desc').value=W.desc||'';$('#d_specs').value=W.specs||''}
 function renderPhotos(){const g=$('#gal');if(!W.photos.length){g.innerHTML='<p class="note">No photos yet. Add a product photo, the tool in use, its label or markings.</p>';return}
   g.innerHTML=W.photos.map((p,i)=>JPEG.test(p.src)?`<figure><button class="ph" data-v="${i}" aria-label="View ${esc(p.role)} photo"><img src="${p.src}" alt=""></button>

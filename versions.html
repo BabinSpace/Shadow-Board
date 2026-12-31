@@ -33,16 +33,27 @@
 <div class="box"><p><b>How versions work.</b> Shadow5S is in beta, so versions start with 0. A new feature raises the middle number (0.9 → 0.10). A small fix raises the last number (0.6.0 → 0.6.1). The version your device is running shows next to the Shadow5S name at the top of the app. To update, close and reopen the app twice.</p></div>
 
 <div class="stats">
-<div><b>13</b><span>versions in two weeks</span></div>
+<div><b>14</b><span>versions in two weeks</span></div>
 <div><b>65</b><span>tools in the shared library</span></div>
 <div><b>6</b><span>ways to export (laser, router, vinyl, PDF, catalog, files)</span></div>
 <div><b>Dec 16</b><span>first version, 2026</span></div>
 </div>
 
-<p class="legend">Jump to: <a href="#v0.12.0">0.12</a> · <a href="#v0.11.0">0.11</a> · <a href="#v0.10.0">0.10</a> · <a href="#v0.9.0">0.9</a> · <a href="#v0.8.0">0.8</a> · <a href="#v0.7.0">0.7</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6</a> · <a href="#v0.5.0">0.5</a> · <a href="#v0.4.0">0.4</a> · <a href="#v0.3.0">0.3</a> · <a href="#v0.2.0">0.2</a> · <a href="#v0.1.0">0.1</a> · <a href="#next">What's next</a></p>
+<p class="legend">Jump to: <a href="#v0.13.0">0.13</a> · <a href="#v0.12.0">0.12</a> · <a href="#v0.11.0">0.11</a> · <a href="#v0.10.0">0.10</a> · <a href="#v0.9.0">0.9</a> · <a href="#v0.8.0">0.8</a> · <a href="#v0.7.0">0.7</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6</a> · <a href="#v0.5.0">0.5</a> · <a href="#v0.4.0">0.4</a> · <a href="#v0.3.0">0.3</a> · <a href="#v0.2.0">0.2</a> · <a href="#v0.1.0">0.1</a> · <a href="#next">What's next</a></p>
 
-<section class="v now" id="v0.12.0">
-<h2>0.12.0 · Several tools per photo, AI label reading <span class="tag">Latest</span></h2>
+<section class="v now" id="v0.13.0">
+<h2>0.13.0 · Closing gaps in drawn outlines <span class="tag">Latest</span></h2>
+<p class="when">December 30, 2026</p>
+<div class="why">Two tools traced from pen outlines (a beam anchor and an insulation knife) came out as thin lines instead of pockets, because the drawn line had a small gap. A plain "shrink wrap" would have erased details like the beam anchor's hooks.</div>
+<ul>
+<li><b>Automatic gap closing:</b> when an outline drawn on the paper doesn't close, the app finds the smallest bridge that seals it, fills the shape, and keeps every curve. It tells you the gap size ("Closed a 6 mm gap"). Real tools are never touched; only thin pen lines qualify.</li>
+<li>New setting <b>Gaps in drawn outlines</b>: close automatically, or leave open to trace the line exactly as drawn.</li>
+<li><b>Close the outline</b> for saved tools: tools that look like an open line show this button in their details, with <b>Undo</b> to put the original back.</li>
+</ul>
+</section>
+
+<section class="v" id="v0.12.0">
+<h2>0.12.0 · Several tools per photo, AI label reading</h2>
 <p class="when">December 30, 2026</p>
 <div class="why">Small tools like bits, keys and sockets are slow to trace one photo at a time, and people already write each tool's name on the paper. "Look up online" had also stopped working for some photos.</div>
 <h3>Added</h3>
