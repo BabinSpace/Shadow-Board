@@ -1,6 +1,6 @@
 # Tool shadow board library
 
-66 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
+68 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
 
 | Tool | Brand | Model | Category | Board | Outline (mm) |
 |---|---|---|---|---|---|
@@ -15,6 +15,7 @@
 | [Beam anchoe](tools/Beam_anchoe/README.md) | Fall tech | C000120606 |  | Station 1 | 386.3 x 185.9 |
 | [Can opener](tools/Can_opener/README.md) | KitchenAid |  |  |  | 221.7 x 112.5 |
 | [Filler shape 001](tools/Filler_shape_001/README.md) |  |  |  |  | 54.3 x 26.8 |
+| [Fishbone arrow symbol marker](tools/Fishbone_arrow_symbol_marker/README.md) |  |  | Hand tools / Marking tools |  | 55.1 x 26.7 |
 | [Hackzall reciprocating saw M18](tools/Hackzall_reciprocating_saw_M18/README.md) | Milwaukee | M18 Hackzall | Power tools / Saws |  | 469.4 x 189.6 |
 | [Hand Pryor 1](tools/Hand_Pryor_1/README.md) |  |  |  |  | 254.6 x 38.1 |
 | [Hand Pryor 1](tools/Hand_Pryor_1_2/README.md) |  |  |  |  | 254.6 x 38.1 |
@@ -66,6 +67,7 @@
 | [t0049 Driver 7](tools/t0049_Driver_7/README.md) |  |  | Hand tools / Screwdrivers |  | 183.8 x 34.4 |
 | [Tape measure](tools/Tape_measure/README.md) | Stanley | 33-725 | Measuring |  | 84.2 x 79.6 |
 | [Thing](tools/Thing/README.md) |  |  |  |  | 271.3 x 50.5 |
+| [Unidentified tool (only a shadow is visible)](tools/Unidentified_tool_only_a_shadow_is_visible/README.md) |  |  |  |  | 53.5 x 26.2 |
 | [Wire cutters (diagonal cutting pliers)](tools/Wire_cutters_diagonal_cutting_pliers/README.md) | Rock River |  | Hand tools / Pliers |  | 435.0 x 375.3 |
 | [wire cutters 412073](tools/wire_cutters_412073/README.md) | Rock River | 412073 | Hand tools / Pliers | Station 1 | 199.5 x 70.3 |
 | [Wiremans pliers](tools/Wiremans_pliers/README.md) | Rock river | 2112077 |  |  | 233.7 x 72.0 |
