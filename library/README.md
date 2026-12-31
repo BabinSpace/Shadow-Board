@@ -1,6 +1,6 @@
 # Tool shadow board library
 
-69 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
+77 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
 
 | Tool | Brand | Model | Category | Board | Outline (mm) |
 |---|---|---|---|---|---|
@@ -24,6 +24,9 @@
 | [M18 hackzall](tools/M18_hackzall/README.md) | Milwaukee | 2719-20 | Power tools | Station 3 | 472.5 x 189.4 |
 | [Milwaukee M18 rivet tool](tools/Milwaukee_M18_rivet_tool/README.md) | Milwaukee | M18 | Power tools / Saws |  | 316.1 x 239.8 |
 | [Needle nose pliers](tools/Needle_nose_pliers/README.md) | Rock river | 2112079 |  | Station 1 | 228.0 x 66.1 |
+| [Phillips screwdriver #1 x 6 in](tools/Phillips_screwdriver_1_x_6_in/README.md) | Milwaukee | 48-22-2718 | Hand tools / Screwdrivers |  | 284.5 x 37.2 |
+| [Phillips screwdriver #2 x 3 in](tools/Phillips_screwdriver_2_x_3_in/README.md) | Milwaukee | 48-22-2718 | Hand tools / Screwdrivers |  | 202.2 x 35.4 |
+| [Phillips screwdriver #2 x 4 in](tools/Phillips_screwdriver_2_x_4_in/README.md) | Milwaukee | 48-22-2718 | Hand tools / Screwdrivers |  | 231.5 x 37.0 |
 | [Ratchet](tools/Ratchet/README.md) |  |  | Hand tools / Sockets & ratchets |  | 209.7 x 35.1 |
 | [Rubber Mallet](tools/Rubber_Mallet/README.md) | GEARWRENCH | 82259 (also listed as GWHWRM16) | Hand tools / Hammers & Mallets |  | 346.6 x 104.6 |
 | [screw pin anchor shackle](tools/screw_pin_anchor_shackle/README.md) |  |  | Shackles |  | 192.6 x 170.7 |
@@ -35,8 +38,13 @@
 | [Screwdriver set, piece 6](tools/Screwdriver_set_piece_6/README.md) |  |  | Hand tools / Screwdrivers |  | 108.4 x 13.0 |
 | [Screwdriver set, piece 7](tools/Screwdriver_set_piece_7/README.md) |  |  | Hand tools / Screwdrivers |  | 92.6 x 15.4 |
 | [Screwdriver set, piece 8](tools/Screwdriver_set_piece_8/README.md) |  |  | Hand tools / Screwdrivers |  | 92.9 x 15.3 |
+| [Slotted screwdriver 1/4 in x 4 in](tools/Slotted_screwdriver_1_4_in_x_4_in/README.md) | Milwaukee | 48-22-2718 | Hand tools / Screwdrivers |  | 225.2 x 37.1 |
+| [Slotted screwdriver 3/16 in x 6 in](tools/Slotted_screwdriver_3_16_in_x_6_in/README.md) | Milwaukee | 48-22-2718 | Hand tools / Screwdrivers |  | 268.8 x 36.3 |
+| [Slotted screwdriver 5/16 in x 6 in](tools/Slotted_screwdriver_5_16_in_x_6_in/README.md) | Milwaukee | 48-22-2718 | Hand tools / Screwdrivers |  | 274.7 x 42.0 |
 | [Small dead blow hammer](tools/Small_dead_blow_hammer/README.md) | Gear Wrench | 69-501G | Hand tools / Hammers & mallets |  | 306.3 x 123.1 |
 | [Spreader scraper](tools/Spreader_scraper/README.md) | Hyde |  |  |  | 192.6 x 72.5 |
+| [Square #1 screwdriver 4"](tools/Square_1_screwdriver_4/README.md) |  |  |  |  | 224.9 x 39.4 |
+| [Square #2 Screwdriver 4 in](tools/Square_2_Screwdriver_4_in/README.md) | Milwaukee | 48-22-2718 | Hand tools / Screwdrivers |  | 226.6 x 39.9 |
 | [Star-shaped object](tools/Star_shaped_object/README.md) |  |  | Other |  | 21.4 x 20.0 |
 | [t0001 Pliers](tools/t0001_Pliers/README.md) |  |  | Hand tools / Pliers |  | 159.0 x 106.2 |
 | [t0006 Unidentified tool](tools/t0006_Unidentified_tool/README.md) |  |  |  |  | 291.5 x 129.7 |
