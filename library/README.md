@@ -19,7 +19,7 @@
 | [Hackzall reciprocating saw M18](tools/Hackzall_reciprocating_saw_M18/README.md) | Milwaukee | M18 Hackzall | Power tools / Saws |  | 469.4 x 189.6 |
 | [Hand Pryor 1](tools/Hand_Pryor_1/README.md) |  |  |  |  | 254.6 x 38.1 |
 | [Hand Pryor 1](tools/Hand_Pryor_1_2/README.md) |  |  |  |  | 254.6 x 38.1 |
-| [Hand Pryor 2](tools/Hand_Pryor_2/README.md) |  |  |  |  | 166.6 x 32.8 |
+| [Hand Pryor 2](tools/Hand_Pryor_2/README.md) |  |  | Hand tools / Pry bars |  | 166.6 x 32.8 |
 | [Insulation knife](tools/Insulation_knife/README.md) |  |  |  |  | 330.7 x 45.1 |
 | [M18 hackzall](tools/M18_hackzall/README.md) | Milwaukee | 2719-20 | Power tools | Station 3 | 472.5 x 189.4 |
 | [Milwaukee M18 rivet tool](tools/Milwaukee_M18_rivet_tool/README.md) | Milwaukee | M18 | Power tools / Saws |  | 316.1 x 239.8 |
