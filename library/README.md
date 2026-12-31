@@ -1,6 +1,6 @@
 # Tool shadow board library
 
-77 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
+81 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
 
 | Tool | Brand | Model | Category | Board | Outline (mm) |
 |---|---|---|---|---|---|
@@ -11,15 +11,18 @@
 | [16 Oz Ball Peen Hammer](tools/16_Oz_Ball_Peen_Hammer/README.md) | Gear wrench | 82251 | Hand tools / Hammers & mallets |  | 338.8 x 136.8 |
 | [3 lb mini sledge hammer](tools/3_lb_mini_sledge_hammer/README.md) | Gear wrench | 69-700G | Hand tools / Hammers & mallets |  | 279.1 x 136.8 |
 | [6" adjustable wrench](tools/6_adjustable_wrench/README.md) | Craftsman |  | Hand tools / Wrenches |  | 159.2 x 53.3 |
+| [90 Degree Pick](tools/90_Degree_Pick/README.md) | Milwaukee | 45-74-9203 | Hand tools / Picks |  | 192.6 x 30.6 |
 | [Adjustable wrench](tools/Adjustable_wrench/README.md) | Craftsman | CMMT81622 | Hand tools / Wrenches |  | 211.6 x 67.7 |
 | [Beam anchoe](tools/Beam_anchoe/README.md) | Fall tech | C000120606 |  | Station 1 | 386.3 x 185.9 |
 | [Can opener](tools/Can_opener/README.md) | KitchenAid |  |  |  | 221.7 x 112.5 |
+| [Complex pick](tools/Complex_pick/README.md) | Milwaukee | 45-71-9204 | Hand tools / Picks |  | 191.5 x 29.2 |
 | [Filler shape 001](tools/Filler_shape_001/README.md) |  |  |  |  | 54.3 x 26.8 |
 | [Fishbone arrow symbol marker](tools/Fishbone_arrow_symbol_marker/README.md) |  |  | Hand tools / Marking tools |  | 55.1 x 26.7 |
 | [Hackzall reciprocating saw M18](tools/Hackzall_reciprocating_saw_M18/README.md) | Milwaukee | M18 Hackzall | Power tools / Saws |  | 469.4 x 189.6 |
 | [Hand Pryor 1](tools/Hand_Pryor_1/README.md) |  |  |  |  | 254.6 x 38.1 |
 | [Hand Pryor 1](tools/Hand_Pryor_1_2/README.md) |  |  |  |  | 254.6 x 38.1 |
 | [Hand Pryor 2](tools/Hand_Pryor_2/README.md) |  |  | Hand tools / Pry bars |  | 166.6 x 32.8 |
+| [Hook Pick](tools/Hook_Pick/README.md) | Milwaukee | 45-74-9202 | Hand tools / Picks |  | 186.2 x 30.4 |
 | [Insulation knife](tools/Insulation_knife/README.md) |  |  |  |  | 330.7 x 45.1 |
 | [M18 hackzall](tools/M18_hackzall/README.md) | Milwaukee | 2719-20 | Power tools | Station 3 | 472.5 x 189.4 |
 | [Milwaukee M18 rivet tool](tools/Milwaukee_M18_rivet_tool/README.md) | Milwaukee | M18 | Power tools / Saws |  | 316.1 x 239.8 |
@@ -46,6 +49,7 @@
 | [Square #1 screwdriver 4"](tools/Square_1_screwdriver_4/README.md) |  | 48-2- | Hand tools / Screwdrivers |  | 224.9 x 39.4 |
 | [Square #2 Screwdriver 4 in](tools/Square_2_Screwdriver_4_in/README.md) | Milwaukee | 48-22-2718 | Hand tools / Screwdrivers |  | 226.6 x 39.9 |
 | [Star-shaped object](tools/Star_shaped_object/README.md) |  |  | Other |  | 21.4 x 20.0 |
+| [Straight Pick](tools/Straight_Pick/README.md) | Milwaukee | 45-74-9201 | Hand tools / Picks |  | 195.3 x 31.2 |
 | [t0001 Pliers](tools/t0001_Pliers/README.md) |  |  | Hand tools / Pliers |  | 159.0 x 106.2 |
 | [t0006 Unidentified tool](tools/t0006_Unidentified_tool/README.md) |  |  |  |  | 291.5 x 129.7 |
 | [t0007 Screwdriver](tools/t0007_Screwdriver/README.md) |  |  | Hand tools / Screwdrivers |  | 221.4 x 34.6 |
