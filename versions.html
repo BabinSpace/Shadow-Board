@@ -33,16 +33,28 @@
 <div class="box"><p><b>How versions work.</b> Shadow5S is in beta, so versions start with 0. A new feature raises the middle number (0.9 → 0.10). A small fix raises the last number (0.6.0 → 0.6.1). The version your device is running shows next to the Shadow5S name at the top of the app. To update, close and reopen the app twice.</p></div>
 
 <div class="stats">
-<div><b>17</b><span>versions in two weeks</span></div>
+<div><b>18</b><span>versions in two weeks</span></div>
 <div><b>65</b><span>tools in the shared library</span></div>
 <div><b>6</b><span>ways to export (laser, router, vinyl, PDF, catalog, files)</span></div>
 <div><b>Dec 16</b><span>first version, 2026</span></div>
 </div>
 
-<p class="legend">Jump to: <a href="#v0.15.0">0.15</a> · <a href="#v0.14.1">0.14.1</a> · <a href="#v0.14.0">0.14</a> · <a href="#v0.13.0">0.13</a> · <a href="#v0.12.0">0.12</a> · <a href="#v0.11.0">0.11</a> · <a href="#v0.10.0">0.10</a> · <a href="#v0.9.0">0.9</a> · <a href="#v0.8.0">0.8</a> · <a href="#v0.7.0">0.7</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6</a> · <a href="#v0.5.0">0.5</a> · <a href="#v0.4.0">0.4</a> · <a href="#v0.3.0">0.3</a> · <a href="#v0.2.0">0.2</a> · <a href="#v0.1.0">0.1</a> · <a href="#next">What's next</a></p>
+<p class="legend">Jump to: <a href="#v0.16.0">0.16</a> · <a href="#v0.15.0">0.15</a> · <a href="#v0.14.1">0.14.1</a> · <a href="#v0.14.0">0.14</a> · <a href="#v0.13.0">0.13</a> · <a href="#v0.12.0">0.12</a> · <a href="#v0.11.0">0.11</a> · <a href="#v0.10.0">0.10</a> · <a href="#v0.9.0">0.9</a> · <a href="#v0.8.0">0.8</a> · <a href="#v0.7.0">0.7</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6</a> · <a href="#v0.5.0">0.5</a> · <a href="#v0.4.0">0.4</a> · <a href="#v0.3.0">0.3</a> · <a href="#v0.2.0">0.2</a> · <a href="#v0.1.0">0.1</a> · <a href="#next">What's next</a></p>
 
-<section class="v now" id="v0.15.0">
-<h2>0.15.0 · Mirror tools when exporting <span class="tag">Latest</span></h2>
+<section class="v now" id="v0.16.0">
+<h2>0.16.0 · Edit saved outlines <span class="tag">Latest</span></h2>
+<p class="when">December 31, 2026</p>
+<div class="why">Smoothing and clearance could only be set while tracing. Changing a tool's fit afterwards meant tracing it again.</div>
+<ul>
+<li><b>Edit outline</b> in every tool's details, with two sliders: <b>Smoother</b> (rounds off jagged edges and small bumps, from light to strongest) and <b>Clearance</b> (from 3 mm tighter to 6 mm looser).</li>
+<li>A live preview shows the current outline in gray and the new one in orange, with the new size. Nothing changes until you tap <b>Apply changes</b>.</li>
+<li><b>Undo last outline change</b> puts back the previous outline. Holes inside the tool are kept, and the saved clearance is updated.</li>
+<li>Smoothing can only add smoothness: detail that was smoothed away isn't stored, so it can't come back.</li>
+</ul>
+</section>
+
+<section class="v" id="v0.15.0">
+<h2>0.15.0 · Mirror tools when exporting</h2>
 <p class="when">December 31, 2026</p>
 <div class="why">Some jobs need a tool's outline reversed, such as a tool that sits face-down in the foam, or vinyl cut from the back, and it should be a choice made per tool right where the quantities are set.</div>
 <ul>
