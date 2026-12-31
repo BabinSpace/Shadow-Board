@@ -1,6 +1,6 @@
 # Tool shadow board library
 
-63 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
+60 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
 
 | Tool | Brand | Model | Category | Board | Outline (mm) |
 |---|---|---|---|---|---|
@@ -31,7 +31,6 @@
 | [Screwdriver set, piece 8](tools/Screwdriver_set_piece_8/README.md) |  |  | Hand tools / Screwdrivers |  | 92.9 x 15.3 |
 | [Small dead blow hammer](tools/Small_dead_blow_hammer/README.md) | Gear Wrench | 69-501G | Hand tools / Hammers & mallets |  | 306.3 x 123.1 |
 | [Spreader scraper](tools/Spreader_scraper/README.md) | Hyde |  |  |  | 192.6 x 72.5 |
-| [Square](tools/Square/README.md) |  |  |  |  | 350.7 x 251.2 |
 | [t0001 Pliers](tools/t0001_Pliers/README.md) |  |  | Hand tools / Pliers |  | 159.0 x 106.2 |
 | [t0006 Unidentified tool](tools/t0006_Unidentified_tool/README.md) |  |  |  |  | 291.5 x 129.7 |
 | [t0007 Screwdriver](tools/t0007_Screwdriver/README.md) |  |  | Hand tools / Screwdrivers |  | 221.4 x 34.6 |
@@ -51,7 +50,6 @@
 | [t0029 Wrench](tools/t0029_Wrench/README.md) |  |  | Hand tools / Wrenches |  | 167.7 x 24.2 |
 | [t0030 Wrench](tools/t0030_Wrench/README.md) |  |  | Hand tools / Wrenches |  | 281.4 x 33.3 |
 | [t0031 Wrench](tools/t0031_Wrench/README.md) |  |  | Hand tools / Wrenches |  | 163.9 x 50.3 |
-| [t0037B Unidentified tool](tools/t0037B_Unidentified_tool/README.md) |  |  |  |  | 269.6 x 122.3 |
 | [t0038 Stubby screwdriver](tools/t0038_Stubby_screwdriver/README.md) |  |  | Hand tools / Screwdrivers |  | 106.1 x 27.5 |
 | [t0039 Pliers](tools/t0039_Pliers/README.md) |  |  | Hand tools / Pliers |  | 260.4 x 81.2 |
 | [t0049 Driver 1](tools/t0049_Driver_1/README.md) |  |  | Hand tools / Screwdrivers |  | 193.4 x 37.3 |
@@ -62,8 +60,7 @@
 | [t0049 Driver 6](tools/t0049_Driver_6/README.md) |  |  | Hand tools / Screwdrivers |  | 183.9 x 34.3 |
 | [t0049 Driver 7](tools/t0049_Driver_7/README.md) |  |  | Hand tools / Screwdrivers |  | 183.8 x 34.4 |
 | [Tape measure](tools/Tape_measure/README.md) | Stanley | 33-725 | Measuring |  | 84.2 x 79.6 |
-| [Thing](tools/Thing/README.md) |  |  |  |  | 236.5 x 152.8 |
-| [Thing](tools/Thing_2/README.md) |  |  |  |  | 271.3 x 50.5 |
+| [Thing](tools/Thing/README.md) |  |  |  |  | 271.3 x 50.5 |
 | [wire cutters 412073](tools/wire_cutters_412073/README.md) | Rock River | 412073 |  | Station 1 | 199.5 x 70.3 |
 | [Wiremans pliers](tools/Wiremans_pliers/README.md) | Rock river | 2112077 |  |  | 233.7 x 72.0 |
 | [Wiremans pliers](tools/Wiremans_pliers_2/README.md) | Rock river | 2112077 | Pliers |  | 233.7 x 71.9 |
