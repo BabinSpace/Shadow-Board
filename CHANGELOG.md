@@ -4,6 +4,9 @@ Shadow5S is in beta, so versions start with 0. A new feature raises the middle
 number (0.8 → 0.9). A small fix raises the last number (0.8.0 → 0.8.1).
 The version shows next to the Shadow5S name at the top of the app. The detailed notes are at https://shadow5s.babin.space/versions.html.
 
+## 0.15.0 (Dec 31, 2026)
+- Mirror tools in the Export sheet: a flip button (⇋) on each row of the quantity list flips that tool left to right in the file, and "Flip all" flips every tool. Mirrored tools are named "(mirrored)" in files and in the File Cabinet.
+
 ## 0.14.1 (Dec 30, 2026)
 - Export quantities can go down to 0 to leave a tool out (it's crossed out and skipped), and you can type a number straight into the box. The total shows how many tools are left out.
 
