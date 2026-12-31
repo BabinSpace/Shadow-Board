@@ -33,16 +33,32 @@
 <div class="box"><p><b>How versions work.</b> Shadow5S is in beta, so versions start with 0. A new feature raises the middle number (0.9 → 0.10). A small fix raises the last number (0.6.0 → 0.6.1). The version your device is running shows next to the Shadow5S name at the top of the app. To update, close and reopen the app twice.</p></div>
 
 <div class="stats">
-<div><b>12</b><span>versions in two weeks</span></div>
+<div><b>13</b><span>versions in two weeks</span></div>
 <div><b>65</b><span>tools in the shared library</span></div>
 <div><b>6</b><span>ways to export (laser, router, vinyl, PDF, catalog, files)</span></div>
 <div><b>Dec 16</b><span>first version, 2026</span></div>
 </div>
 
-<p class="legend">Jump to: <a href="#v0.11.0">0.11</a> · <a href="#v0.10.0">0.10</a> · <a href="#v0.9.0">0.9</a> · <a href="#v0.8.0">0.8</a> · <a href="#v0.7.0">0.7</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6</a> · <a href="#v0.5.0">0.5</a> · <a href="#v0.4.0">0.4</a> · <a href="#v0.3.0">0.3</a> · <a href="#v0.2.0">0.2</a> · <a href="#v0.1.0">0.1</a> · <a href="#next">What's next</a></p>
+<p class="legend">Jump to: <a href="#v0.12.0">0.12</a> · <a href="#v0.11.0">0.11</a> · <a href="#v0.10.0">0.10</a> · <a href="#v0.9.0">0.9</a> · <a href="#v0.8.0">0.8</a> · <a href="#v0.7.0">0.7</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6</a> · <a href="#v0.5.0">0.5</a> · <a href="#v0.4.0">0.4</a> · <a href="#v0.3.0">0.3</a> · <a href="#v0.2.0">0.2</a> · <a href="#v0.1.0">0.1</a> · <a href="#next">What's next</a></p>
 
-<section class="v now" id="v0.11.0">
-<h2>0.11.0 · Tighter nesting, fixed roll lengths <span class="tag">Latest</span></h2>
+<section class="v now" id="v0.12.0">
+<h2>0.12.0 · Several tools per photo, AI label reading <span class="tag">Latest</span></h2>
+<p class="when">December 30, 2026</p>
+<div class="why">Small tools like bits, keys and sockets are slow to trace one photo at a time, and people already write each tool's name on the paper. "Look up online" had also stopped working for some photos.</div>
+<h3>Added</h3>
+<ul>
+<li><b>Several tools on one sheet:</b> under "What's on the paper", pick <b>Several tools: trace them all</b>. Every separate tool becomes its own numbered outline; shapes inside a tool stay as its holes, and writing on the paper is ignored. Tap a tool to leave it out, name each one, then <b>Save</b> or <b>Export</b> them all together (straight into quantities and nesting).</li>
+<li><b>Read labels with AI:</b> Claude reads the handwriting next to each tool and fills in its name, brand, model and category. It runs after each photo when a Claude API key is saved (about a cent per photo; can be turned off), or on demand with the <b>Read labels with AI</b> button. Works for single tools too.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><b>Look up online</b> failed when a product photo wasn't a JPEG (for example a PNG screenshot): photos are now converted before they're sent.</li>
+<li>Clear messages for a rejected key, an empty API account, an unavailable model, or no connection, plus a <b>Test key</b> button under Web lookup settings.</li>
+</ul>
+</section>
+
+<section class="v" id="v0.11.0">
+<h2>0.11.0 · Tighter nesting, fixed roll lengths</h2>
 <p class="when">December 30, 2026</p>
 <div class="why">Vinyl users wanted the tightest possible layout with a small, consistent gap, and the choice between letting the file grow as long as needed or cutting from a set length of vinyl.</div>
 <ul>

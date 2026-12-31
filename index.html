@@ -44,7 +44,7 @@ main{max-width:1240px;margin:0 auto;padding:12px 16px 60px}
 .ver{align-self:flex-end;margin:0 4px 3px -4px;font-size:11px;line-height:1;color:#8b8f94;text-decoration:none;letter-spacing:.02em;white-space:nowrap}.ver:hover{color:#fff}@media(max-width:420px){.ver{font-size:10px}}
 </style>
 <header>
-  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 19V6h13M45 6h13v13M58 45v13H45M19 58H6V45" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="square"/><g transform="rotate(40 32 32)"><rect x="28" y="26" width="8" height="26" rx="4" fill="#fc6434"/><circle cx="32" cy="20" r="12" fill="#fc6434"/><rect x="27.5" y="4" width="9" height="15" fill="#141516"/></g></svg><h1>Shadow<b>5S</b></h1><a class="ver" id="appVer" href="versions.html" target="_blank" rel="noopener" title="Version notes: what's new">v0.11.0</a>
+  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 19V6h13M45 6h13v13M58 45v13H45M19 58H6V45" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="square"/><g transform="rotate(40 32 32)"><rect x="28" y="26" width="8" height="26" rx="4" fill="#fc6434"/><circle cx="32" cy="20" r="12" fill="#fc6434"/><rect x="27.5" y="4" width="9" height="15" fill="#141516"/></g></svg><h1>Shadow<b>5S</b></h1><a class="ver" id="appVer" href="versions.html" target="_blank" rel="noopener" title="Version notes: what's new">v0.12.0</a>
   <button id="btnDemo" class="demo" aria-label="Watch the demo video"><span class="play" aria-hidden="true"></span><span class="dl">Demo</span></button>
   <button class="demo" data-share aria-label="Share the app"><svg class="shico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3" fill="none" stroke-width="2"/></svg><span class="dl">Share</span></button>
   <div class="seg" role="tablist">
@@ -116,6 +116,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
       <div>
         <label for="paper">Paper under the tool</label>
         <select id="paper"></select>
+        <label for="multiSel" style="margin-top:10px">What's on the paper</label><select id="multiSel"><option value="0">One tool</option><option value="1">Several tools: trace them all</option></select>
       </div>
       <div id="refBox" class="refbox" hidden>
         <p><b>For tools bigger than a standard sheet.</b> Lay the tool on any larger white sheet, like butcher paper or a white board.</p>
@@ -145,10 +146,12 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 
     <div class="panel">
       <h2>3 · Save to library</h2>
-      <div class="row">
+      <div id="aiRow" class="row" style="align-items:center"><button id="aiRead" type="button">Read labels with AI</button><p class="note" id="aiMsg" style="margin:0"></p></div>
+      <div id="multiBox" hidden><p class="note" id="multiNote"></p><div id="multiList" class="mlist"></div></div>
+      <div class="row one">
         <div><label for="fName">Tool name</label><input id="fName" placeholder="e.g. Combination wrench 19 mm"></div>
       </div>
-      <div class="row">
+      <div class="row one">
         <div><label for="fBrand">Brand</label><input id="fBrand"></div>
         <div><label for="fModel">Model / part no.</label><input id="fModel"></div>
       </div>
@@ -156,11 +159,12 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
         <div><label for="fCat">Category (use / for subfolders)</label><input id="fCat" list="cats" placeholder="Hand tools / Pliers"></div>
         <div><label for="fBoard">Board / location</label><input id="fBoard" list="boards" placeholder="Station 3"></div>
       </div>
-      <div><label for="fDesc">Description</label><textarea id="fDesc" rows="3"></textarea></div>
+      <div class="one"><label for="fDesc">Description</label><textarea id="fDesc" rows="3"></textarea></div>
       <div class="row"><div><label for="fDepth">Pocket depth in mm (optional, for CNC routers)</label><input id="fDepth" type="number" min="0" max="300" step="0.5" inputmode="decimal" placeholder="e.g. 25"></div></div>
       <div class="row">
         <button id="btnSave" class="pri">Save tool</button>
       </div>
+      <p class="note" id="multiCatNote" hidden>Category, board and pocket depth above apply to every tool you save from this sheet.</p>
       <p class="msg" id="saveMsg"></p>
     </div>
   </div>
@@ -247,7 +251,8 @@ details[open]>summary .fold{transform:rotate(90deg)}
     <p class="note">"Look up online" asks Claude to search the web and read a tool's product pages, then fills in its details. It uses your own Claude API key from console.anthropic.com. The key stays on this device only, and each lookup is billed to your API account, usually a few cents. Links you paste are always read for part numbers and brand for free, with or without a key.</p>
     <div><label for="apiKey">Claude API key</label><input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..."></div>
     <div><label for="apiModel">Model</label><input id="apiModel" autocomplete="off" spellcheck="false"></div>
-    <div class="row"><button id="apiSave" class="pri">Save</button><button id="apiClear">Remove key</button></div><p class="msg" id="apiMsg"></p>
+    <label class="chk"><input type="checkbox" id="autoRead"> Read labels written on the paper automatically after each photo (about a cent each)</label>
+    <div class="row"><button id="apiSave" class="pri">Save</button><button id="apiTest">Test key</button><button id="apiClear">Remove key</button></div><p class="msg" id="apiMsg"></p>
   </details>
   <div id="selBar" hidden><div class="selin">
     <b id="selCount">0 tools selected</b>
@@ -268,7 +273,7 @@ details[open]>summary .fold{transform:rotate(90deg)}
   <div id="cartBar" hidden><div class="selin"><b id="cartN"></b><button id="cartClear">Clear</button><button id="cartGo" class="pri">Add to Amazon cart</button></div><p class="msg" id="cartMsg"></p></div>
 </section>
 <footer class="appfoot">
-  <p><b>Free web app</b> for Android, iPhone, iPad and computers. <a href="#" data-install>How to install</a> · <a href="guide.html" target="_blank" rel="noopener">Getting-started guide</a> · <a href="#" data-share>Share the app</a> · <a href="versions.html" target="_blank" rel="noopener">Version notes (v0.11.0)</a></p>
+  <p><b>Free web app</b> for Android, iPhone, iPad and computers. <a href="#" data-install>How to install</a> · <a href="guide.html" target="_blank" rel="noopener">Getting-started guide</a> · <a href="#" data-share>Share the app</a> · <a href="versions.html" target="_blank" rel="noopener">Version notes (v0.12.0)</a></p>
   <p>&copy; 2026 BABIN.SPACE. All rights reserved. Shadow5S&trade;, a place for every tool. A BABIN.SPACE product, in beta. As an Amazon Associate I earn from qualifying purchases. · <a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a> · Contact <a href="mailto:shadow5s@babin.space">shadow5s@babin.space</a></p>
 </footer>
 </main>
@@ -294,7 +299,7 @@ textarea.code{font:13px/1.4 ui-monospace,monospace;min-height:160px}
 .sthumb svg{width:100%;height:100%}.sitem h3{margin:0 0 4px;font-size:16px;line-height:1.25}.sitem p{margin:0 0 6px;font-size:14px;color:var(--mute)}
 .sact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.sact a{font-weight:600;font-size:14px}
 .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}.qty button{min-height:36px;min-width:40px;border:0;border-radius:0;padding:0}.qty span{min-width:30px;text-align:center;font-weight:700}
-.qty.on{border-color:var(--red)}.xqh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.xqty{max-height:210px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:10px}.xqty .qr{display:flex;align-items:center;gap:8px;padding:4px 8px;border-bottom:1px solid var(--line)}.xqty .qr:last-child{border-bottom:0}.xqty .qn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.xqty .qty span{min-width:34px}.uin{display:flex;gap:6px}.uin input{flex:1;min-width:0}.uin select{width:auto;flex:0 0 auto}.sown{display:flex;gap:6px;margin-top:6px}.sown button{min-height:32px;font-size:13px;padding:0 10px}
+.qty.on{border-color:var(--red)}.mlist{display:grid;gap:8px;margin:8px 0}.mrow{border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center}.mrow.off{opacity:.5}.mrow .mn{font:700 15px 'Inter Tight',sans-serif;background:var(--red);color:#141516;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center}.mrow.off .mn{background:#888}.mrow .mf{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px}.mrow .mf input{min-width:0}.mrow .mi{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}.mrow .mi label{display:flex;gap:6px;align-items:center;margin:0;font-size:13px}@media(max-width:560px){.mrow .mf{grid-template-columns:1fr 1fr}.mrow .mf input:first-child{grid-column:1/-1}}label.chk{display:flex;gap:8px;align-items:center;font-weight:400;margin:8px 0}label.chk input{width:auto}.xqh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.xqty{max-height:210px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:10px}.xqty .qr{display:flex;align-items:center;gap:8px;padding:4px 8px;border-bottom:1px solid var(--line)}.xqty .qr:last-child{border-bottom:0}.xqty .qn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.xqty .qty span{min-width:34px}.uin{display:flex;gap:6px}.uin input{flex:1;min-width:0}.uin select{width:auto;flex:0 0 auto}.sown{display:flex;gap:6px;margin-top:6px}.sown button{min-height:32px;font-size:13px;padding:0 10px}
 .soon{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:18px}.soon h3{margin:0 0 6px}.soon p{margin:0;color:var(--mute)}
 #cartBar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--panel);border-top:2px solid var(--red);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 #cartBar .selin{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1100px;margin:0 auto}#cartBar b{margin-right:auto}#cartBar .msg{max-width:1100px;margin:6px auto 0}
@@ -446,14 +451,14 @@ details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[o
 
 <script>
 {
-const APP_VERSION='0.11.0'; // 0.minor.patch: features bump minor, fixes bump patch. Keep sw.js VERSION in step and add a line to CHANGELOG.md.
+const APP_VERSION='0.12.0'; // 0.minor.patch: features bump minor, fixes bump patch. Keep sw.js VERSION in step and add a line to CHANGELOG.md.
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAPERS={tabloid:[279.4,431.8,'Tabloid 11 × 17 in'],letter:[215.9,279.4,'Letter 8.5 × 11 in'],legal:[215.9,355.6,'Legal 8.5 × 14 in'],a3:[297,420,'A3 297 × 420 mm'],a4:[210,297,'A4 210 × 297 mm']};PAPERS['ref-letter']=[215.9,279.4,'Larger sheet + Letter reference'];PAPERS['ref-a4']=[210,297,'Larger sheet + A4 reference'];
 const LS={get(k,d){try{const v=localStorage.getItem('sb_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sb_'+k,JSON.stringify(v))}catch(e){}}};
 
 const S={photo:null,pw:0,ph:0,corners:null,paper:LS.get('paper','tabloid'),rect:null,rw:0,rh:0,ppm:4,Wmm:0,Hmm:0,
-  sens:0,clr:LS.get('clr',1.5),smooth:LS.get('smooth',2),notchD:LS.get('notchD',25),units:LS.get('units','mm'),align:LS.get('align',1),keepHoles:LS.get('holes',1),
+  sens:0,clr:LS.get('clr',1.5),smooth:LS.get('smooth',2),notchD:LS.get('notchD',25),units:LS.get('units','mm'),align:LS.get('align',1),keepHoles:LS.get('holes',1),multiOn:LS.get('multi',0),multi:[],aiDone:false,
   notches:[],pick:null,mode:'tool',view:'outline',base:null,bbox:null,outlineMm:null,holesMm:[],pts:null,holesPts:[],len:0,wid:0,sample:true};
 
 /* ---------- image helpers ---------- */
@@ -534,7 +539,7 @@ function paperLabel(){if(isRef()&&S.refDims){const f=v=>fmt(v,S.units==='mm'?1:1
   return PAPERS[S.paper][2]}
 function setPhoto(canvas,corners){if(!PAPERS[S.paper])S.paper='tabloid';const max=1600,sc=Math.min(1,max/Math.max(canvas.width,canvas.height));const c=document.createElement('canvas');
   c.width=Math.round(canvas.width*sc);c.height=Math.round(canvas.height*sc);c.getContext('2d').drawImage(canvas,0,0,c.width,c.height);
-  S.photoCanvas=c;S.photo=c.getContext('2d').getImageData(0,0,c.width,c.height);S.pw=c.width;S.ph=c.height;S.notches=[];S.pick=null;
+  S.photoCanvas=c;S.photo=c.getContext('2d').getImageData(0,0,c.width,c.height);S.pw=c.width;S.ph=c.height;S.notches=[];S.pick=null;S.aiDone=false;S.multi=[];$('#aiMsg').textContent='';
   if(corners){$('#msg').textContent='';S.corners=corners.map(([a,b])=>[a*sc,b*sc])}else S.corners=detectPaper();runRect();}
 function findQuad(src,W,H,maxDim){const sc=Math.min(1,maxDim/Math.max(W,H)),w=Math.round(W*sc),h=Math.round(H*sc);
   const c=findQuad.c||(findQuad.c=document.createElement('canvas'));c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0,w,h);const d=x.getImageData(0,0,w,h).data;
@@ -576,6 +581,7 @@ function runBase(){const w=S.rw,h=S.rh,d=S.rect.data,ppm=S.ppm,n=w*h;
   if(S.refMm){const R=S.refMm,cx=R.reduce((t,p)=>t+p[0],0)/4,cy=R.reduce((t,p)=>t+p[1],0)/4,E=R.map(([a,b])=>{const dx=a-cx,dy=b-cy,Ln=Math.hypot(dx,dy)||1;return[(a+dx/Ln*7)*ppm,(b+dy/Ln*7)*ppm]});
     const xs=E.map(p=>p[0]),ys=E.map(p=>p[1]);for(let y=Math.max(0,Math.floor(Math.min(...ys)));y<Math.min(h,Math.ceil(Math.max(...ys)));y++)for(let x=Math.max(0,Math.floor(Math.min(...xs)));x<Math.min(w,Math.ceil(Math.max(...xs)));x++){let ok=true;for(let k=0;k<4;k++){const[a1,b1]=E[k],[a2,b2]=E[(k+1)%4];if((a2-a1)*(y-b1)-(b2-b1)*(x-a1)<0){ok=false;break}}if(ok)m[y*w+x]=0}}
   m=erode(dilate(m,w,h,2),w,h,2);const{lab,sizes}=label(m,w,h);let id=0;
+  if(S.multiOn){S.base=null;S.pts=null;S.outlineMm=null;S.multi=multiDetect(lab,sizes,w,h,ppm);multiFinalAll();$('#msg').textContent=S.multi.length?'':S.sample?'':'No tools found on the paper. Try raising sensitivity or retaking the photo.';return}
   if(S.pick){const px=Math.round(S.pick[0]*ppm),py=Math.round(S.pick[1]*ppm);let bd=1e9;const R=Math.round(10*ppm);
     for(let y=Math.max(0,py-R);y<Math.min(h,py+R);y++)for(let x=Math.max(0,px-R);x<Math.min(w,px+R);x++){const l=lab[y*w+x];if(l){const dd=(x-px)**2+(y-py)**2;if(dd<bd){bd=dd;id=l}}}}
   if(!id)id=largest(sizes);
@@ -589,7 +595,7 @@ function runBase(){const w=S.rw,h=S.rh,d=S.rect.data,ppm=S.ppm,n=w*h;
     else{H0=new Uint8Array(n);for(let i=0;i<n;i++)H0[i]=F[i]&&!comp[i]?1:0}
     if(H0){const hl=label(H0,w,h),b=new Uint8Array(n);for(let i=0;i<n;i++){const l=hl.lab[i];b[i]=F[i]&&!(l&&hl.sizes[l]>=minH)?1:0}S.base=b}}
   runFinal()}
-function runFinal(){if(!S.base){S.pts=null;S.outlineMm=null;draw();readout();return}
+function runFinal(){if(S.multiOn){multiFinalAll();return}if(!S.base){S.pts=null;S.outlineMm=null;draw();readout();return}
   const w=S.rw,h=S.rh,ppm=S.ppm;let m=dilate(S.base,w,h,S.clr*ppm);const r=S.notchD/2*ppm;
   for(const[nx,ny]of S.notches){const cx=nx*ppm,cy=ny*ppm;for(let y=Math.max(0,Math.floor(cy-r));y<Math.min(h,Math.ceil(cy+r));y++)for(let x=Math.max(0,Math.floor(cx-r));x<Math.min(w,Math.ceil(cx+r));x++)if((x-cx)**2+(y-cy)**2<=r*r)m[y*w+x]=1}
   const{lab,sizes}=label(m,w,h);m=keep(lab,largest(sizes));
@@ -602,15 +608,92 @@ function runFinal(){if(!S.base){S.pts=null;S.outlineMm=null;draw();readout();ret
   const rot=r=>r.map(([x,y])=>[x*co-y*si,x*si+y*co]);let q=rot(mm);const minx=Math.min(...q.map(v=>v[0])),miny=Math.min(...q.map(v=>v[1]));q=q.map(([x,y])=>[x-minx,y-miny]);
   S.holesPts=hm.map(r=>rot(r).map(([x,y])=>[x-minx,y-miny]));S.pts=q;S.len=Math.max(...q.map(v=>v[0]));S.wid=Math.max(...q.map(v=>v[1]));
   let bx0=w,by0=h,bx1=0,by1=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(S.base[y*w+x]){if(x<bx0)bx0=x;if(x>bx1)bx1=x;if(y<by0)by0=y;if(y>by1)by1=y}S.bbox=[bx0,by0,bx1,by1];
-  draw();readout()}
+  draw();readout();autoRead()}
+
+/* ---------- several tools on one sheet ---------- */
+// every separate shape big enough to be a tool becomes its own outline; shapes inside another shape stay as its holes
+function multiDetect(lab,sizes,w,h,ppm){const L=sizes.length,x0=new Int32Array(L).fill(w),y0=new Int32Array(L).fill(h),x1=new Int32Array(L).fill(-1),y1=new Int32Array(L).fill(-1);
+  for(let y=0;y<h;y++){const r=y*w;for(let x=0;x<w;x++){const l=lab[r+x];if(l){if(x<x0[l])x0[l]=x;if(x>x1[l])x1[l]=x;if(y<y0[l])y0[l]=y;if(y>y1[l])y1[l]=y}}}
+  const M=Math.ceil(32*ppm),minA=150*ppm*ppm,minInk=15*ppm*ppm,cands=[];
+  for(let l=1;l<L;l++){if(sizes[l]<minInk||x1[l]<0)continue;const ox=Math.max(0,x0[l]-M),oy=Math.max(0,y0[l]-M),cw=Math.min(w,x1[l]+M+1)-ox,ch=Math.min(h,y1[l]+M+1)-oy,sub=new Int32Array(cw*ch);
+    for(let y=0;y<ch;y++){const st=(y+oy)*w+ox;sub.set(lab.subarray(st,st+cw),y*cw)}
+    const comp=new Uint8Array(cw*ch);for(let i=0;i<comp.length;i++)comp[i]=sub[i]===l?1:0;const F=fillHoles(comp,cw,ch);let fa=0;for(let i=0;i<F.length;i++)fa+=F[i];
+    if(fa<minA)continue;cands.push({l,ox,oy,cw,ch,sub,comp,F,fa,ink:sizes[l],bb:[x0[l],y0[l],x1[l],y1[l]]})}
+  cands.sort((a,b)=>b.fa-a.fa);const top=[];
+  for(const c of cands){let inside=false;const[bx0,by0,bx1,by1]=c.bb;
+    for(const A of top){const[ax0,ay0,ax1,ay1]=A.bb;if(bx0<ax0||by0<ay0||bx1>ax1||by1>ay1)continue;let px=-1,py=-1;
+      for(let y=by0;y<=by1&&px<0;y++)for(let x=bx0;x<=bx1;x++)if(lab[y*w+x]===c.l){px=x;py=y;break}
+      if(px>=0&&A.F[(py-A.oy)*A.cw+(px-A.ox)]){inside=true;break}}
+    if(!inside)top.push(c);if(top.length>=40)break}
+  // keep paper order: top to bottom, then left to right
+  top.sort((a,b)=>Math.abs(a.bb[1]-b.bb[1])<20*ppm?a.bb[0]-b.bb[0]:a.bb[1]-b.bb[1]);
+  const old=S.multi||[];
+  return top.map((c,i)=>{const T={n:i+1,ox:c.ox,oy:c.oy,cw:c.cw,ch:c.ch,base:multiBase(c,ppm),include:true,name:'',brand:'',model:'',label:''};
+    const prev=old.find(o=>Math.abs(o.ox-c.ox)<4*ppm&&Math.abs(o.oy-c.oy)<4*ppm);if(prev){['include','name','brand','model','label'].forEach(k=>T[k]=prev[k])}return T})}
+function multiBase(c,ppm){const{cw,ch,sub,comp,F,l}=c,n=cw*ch;if(!S.keepHoles)return F;const minH=12*ppm*ppm;let H0=null;
+  if(c.ink<c.fa*.3){const cnt=new Map(),out=new Set();for(let i=0;i<n;i++){const v=sub[i];if(v&&v!==l){cnt.set(v,(cnt.get(v)||0)+1);if(!F[i])out.add(v)}}
+    const u=new Uint8Array(n);let any=0;for(let i=0;i<n;i++){const v=sub[i];if(v&&v!==l&&!out.has(v)&&cnt.get(v)>=minH*.05){u[i]=1;any=1}}
+    if(any){H0=fillHoles(u,cw,ch);for(let i=0;i<n;i++)if(u[i])H0[i]=0}}
+  else{H0=new Uint8Array(n);for(let i=0;i<n;i++)H0[i]=F[i]&&!comp[i]?1:0}
+  if(!H0)return F;const hl=label(H0,cw,ch),b=new Uint8Array(n);for(let i=0;i<n;i++){const v=hl.lab[i];b[i]=F[i]&&!(v&&hl.sizes[v]>=minH)?1:0}return b}
+function multiFinal(T){const ppm=S.ppm,{cw,ch,ox,oy}=T;let m=dilate(T.base,cw,ch,S.clr*ppm);const r=S.notchD/2*ppm;
+  for(const[nx,ny]of S.notches){const cx=nx*ppm-ox,cy=ny*ppm-oy;if(cx<-r||cy<-r||cx>cw+r||cy>ch+r)continue;
+    for(let y=Math.max(0,Math.floor(cy-r));y<Math.min(ch,Math.ceil(cy+r));y++)for(let x=Math.max(0,Math.floor(cx-r));x<Math.min(cw,Math.ceil(cx+r));x++)if((x-cx)**2+(y-cy)**2<=r*r)m[y*cw+x]=1}
+  const{lab,sizes}=label(m,cw,ch);m=keep(lab,largest(sizes));let p=trace(m,cw,ch);if(p.length<3)return false;p=chaikin(rdp(p,.8),S.smooth);
+  const toMm=([x,y])=>[(x+ox)/ppm,(y+oy)/ppm],mm=p.map(toMm),hm=[];
+  {const F=fillHoles(m,cw,ch),E=new Uint8Array(cw*ch);for(let i=0;i<E.length;i++)E[i]=F[i]&&!m[i]?1:0;const hl=label(E,cw,ch);
+    for(let l=1;l<hl.sizes.length&&hm.length<40;l++){if(hl.sizes[l]<60*ppm*ppm)continue;let q=trace(keep(hl.lab,l),cw,ch);if(q.length<3)continue;hm.push(chaikin(rdp(q,.8),S.smooth).map(toMm))}}
+  const H=hull(mm);let md=0,A=H[0],B=H[0];for(let i=0;i<H.length;i++)for(let j=i+1;j<H.length;j++){const d=(H[i][0]-H[j][0])**2+(H[i][1]-H[j][1])**2;if(d>md){md=d;A=H[i];B=H[j]}}
+  const ang=S.align?Math.atan2(B[1]-A[1],B[0]-A[0]):0,co=Math.cos(-ang),si=Math.sin(-ang),rot=q=>q.map(([x,y])=>[x*co-y*si,x*si+y*co]);
+  let q=rot(mm);const minx=Math.min(...q.map(v=>v[0])),miny=Math.min(...q.map(v=>v[1]));q=q.map(([x,y])=>[x-minx,y-miny]);
+  let bx0=cw,by0=ch,bx1=0,by1=0;for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)if(T.base[y*cw+x]){if(x<bx0)bx0=x;if(x>bx1)bx1=x;if(y<by0)by0=y;if(y>by1)by1=y}
+  Object.assign(T,{outlineMm:mm,holesMm:hm,pts:q,holesPts:hm.map(r=>rot(r).map(([x,y])=>[x-minx,y-miny])),len:Math.max(...q.map(v=>v[0])),wid:Math.max(...q.map(v=>v[1])),bbox:[bx0+ox,by0+oy,bx1+ox,by1+oy]});return true}
+function multiFinalAll(){S.multi=S.multi.filter(multiFinal);S.multi.forEach((T,i)=>T.n=i+1);draw();readout();renderMulti();autoRead()}
+const multiSel=()=>S.multi.filter(T=>T.include&&T.pts);
+const multiTool=T=>({id:'m'+T.n,name:T.name||('Tool '+T.n),pts:ser(T.pts),holes:serHoles(T.holesPts),len:T.len,wid:T.wid,depth:+$('#fDepth').value||0,category:$('#fCat').value,brand:T.brand,model:T.model});
+function renderMulti(){const on=!!S.multiOn;document.querySelectorAll('#trace .one').forEach(e=>e.hidden=on);$('#multiBox').hidden=!on;$('#multiCatNote').hidden=!on;
+  if(!on){$('#btnSave').textContent='Save tool';return}const n=multiSel().length;$('#btnSave').textContent=n?`Save ${plural(n,'tool')}`:'Save tools';
+  $('#multiNote').textContent=!S.rect?'Take a photo of several tools on one sheet. Leave a finger\'s width between tools.':S.multi.length?`Found ${plural(S.multi.length,'tool')}. Tap a tool on the photo (or untick it here) to leave it out. Name each one, or let the AI read the labels written next to them.`:'No tools found yet.';
+  $('#multiList').innerHTML=S.multi.map((T,i)=>`<div class="mrow${T.include?'':' off'}" data-mi="${i}"><span class="mn">${T.n}</span><div class="mf"><input data-mk="name" placeholder="Tool ${T.n} name" value="${esc(T.name)}" aria-label="Tool ${T.n} name"><input data-mk="brand" placeholder="Brand" value="${esc(T.brand)}" aria-label="Tool ${T.n} brand"><input data-mk="model" placeholder="Model" value="${esc(T.model)}" aria-label="Tool ${T.n} model"></div>
+    <div class="mi"><span>${T.pts?`${fmt(T.len)} × ${fmtU(T.wid)}`:''}${T.label?` · label: “${esc(T.label)}”`:''}</span><label><input type="checkbox" data-mc ${T.include?'checked':''}> Include</label></div></div>`).join('')}
+$('#multiList').addEventListener('input',e=>{const k=e.target.dataset.mk,row=e.target.closest('[data-mi]');if(!k||!row)return;S.multi[+row.dataset.mi][k]=e.target.value});
+$('#multiList').addEventListener('change',e=>{if(!e.target.hasAttribute('data-mc'))return;const T=S.multi[+e.target.closest('[data-mi]').dataset.mi];T.include=e.target.checked;renderMulti();draw();readout()});
+$('#multiSel').value=String(S.multiOn?1:0);
+$('#multiSel').onchange=e=>{S.multiOn=+e.target.value;LS.set('multi',S.multiOn);S.multi=[];S.notches=[];S.pick=null;S.aiDone=false;renderMulti();setView(S.view);if(S.rect)runBase();else{draw();readout()}};
+renderMulti();
+
+/* ---------- read labels written on the paper (Claude vision, your API key) ---------- */
+function autoRead(){if(S.aiDone||S.sample||!LS.get('apiKey','')||!LS.get('autoRead',true))return;if(S.multiOn?!S.multi.length:!S.pts)return;S.aiDone=true;aiRead(true)}
+async function aiRead(auto){const boxes=S.multiOn?S.multi.map(T=>({n:T.n,b:T.bbox})):S.bbox?[{n:1,b:S.bbox}]:[];
+  if(!boxes.length){$('#aiMsg').textContent='Trace a tool first.';return}
+  if(!LS.get('apiKey','')){$('#aiMsg').textContent='Add your Claude API key under Web lookup settings (bottom of the Library) to read labels automatically.';return}
+  const b=$('#aiRead');b.disabled=true;$('#aiMsg').textContent='Reading the labels on the paper…';const shot=S.photoCanvas;
+  try{const src=S.rectCanvas,sc=Math.min(1,1568/Math.max(src.width,src.height)),k=document.createElement('canvas');k.width=Math.round(src.width*sc);k.height=Math.round(src.height*sc);
+    const g=k.getContext('2d');g.drawImage(src,0,0,k.width,k.height);g.lineWidth=Math.max(2,k.width/400);g.font=`bold ${Math.round(k.width/28)}px sans-serif`;
+    boxes.forEach(({n,b:[a,c,d,e]})=>{g.strokeStyle='#e00000';g.strokeRect(a*sc,c*sc,(d-a)*sc,(e-c)*sc);const tx=a*sc,ty=Math.max(k.width/28,c*sc-4);g.fillStyle='#e00000';g.fillRect(tx-2,ty-k.width/28,k.width/28*(String(n).length*.7+.6),k.width/28+4);g.fillStyle='#fff';g.fillText(String(n),tx+2,ty)});
+    const prompt=`This photo shows a sheet of paper with ${boxes.length>1?boxes.length+' tools or tool outlines, each':'a tool or tool outline'} marked by a numbered red box. People often write the tool's name, size, brand or part number on the paper next to or inside the tool.
+For each numbered box, read any handwritten or printed text that belongs to that tool (usually the nearest writing), and identify the tool from its shape and that text.
+Reply with ONLY a JSON array, one object per box, no other text:
+[{"n":1,"label":"the text exactly as written, or empty","name":"short tool name with size, e.g. Clevis 1/2 in","brand":"","model":"","category":"folder path joined with ' / ', e.g. Hand tools / Wrenches"}]
+Only fill brand and model when they are written on the paper or printed on the tool. Use "" when unsure.`;
+    const j=await callClaude([{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:k.toDataURL('image/jpeg',.85).split(',')[1]}},{type:'text',text:prompt}]}],false,true);
+    if(S.photoCanvas!==shot)return;const text=(j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n'),m=text.match(/\[[\s\S]*\]/);if(!m)throw new Error("Claude didn't return labels this time.");
+    const arr=JSON.parse(m[0]),str=v=>typeof v==='string'?v.trim().slice(0,200):'';let got=0;
+    if(S.multiOn){arr.forEach(o=>{const T=S.multi.find(t=>t.n===+o.n);if(!T)return;T.label=str(o.label);['name','brand','model'].forEach(f=>{const v=str(o[f]);if(v&&!T[f]){T[f]=v;got++}})});
+      const cat=arr.map(o=>str(o.category)).find(Boolean);if(cat&&!$('#fCat').value)$('#fCat').value=cat;renderMulti()}
+    else{const o=arr[0]||{};[['name','#fName'],['brand','#fBrand'],['model','#fModel'],['category','#fCat']].forEach(([f,id])=>{const v=str(o[f]);if(v&&!$(id).value){$(id).value=v;got++}});if(str(o.label)&&!$('#fDesc').value)$('#fDesc').value='Label on trace sheet: '+str(o.label)}
+    $('#aiMsg').textContent=got?`Filled ${plural(got,'field')} from the labels. Check them before saving.`:'No new details found on the paper.'}
+  catch(e){$('#aiMsg').textContent=apiErr(e)}
+  b.disabled=false}
+$('#aiRead').onclick=()=>aiRead(false);
 
 /* ---------- display ---------- */
 const cv=$('#stage'),cx=cv.getContext('2d');let fit={s:1,ox:0,oy:0};
 const UNITS={mm:[1,'mm',1],cm:[10,'cm',2],in:[25.4,'in',2]},uOf=()=>UNITS[S.units]||UNITS.mm,uLbl=()=>uOf()[1];
 function fmt(mm,d){return S.units==='in'?(mm/25.4).toFixed(d??2):S.units==='cm'?(mm/10).toFixed(d??2):mm.toFixed(d==null?1:Math.max(0,d-1))}
 const fmtU=(mm,d)=>fmt(mm,d)+' '+uLbl();
-function readout(){if($('#xOpen'))$('#xOpen').disabled=!S.pts;const u=uLbl();
-  $('#rdLen').innerHTML=S.pts?`${fmt(S.len)} × ${fmt(S.wid)} <small>${u}</small>`:'—';
+function readout(){const u=uLbl(),ms=S.multiOn?multiSel():null;if($('#xOpen'))$('#xOpen').disabled=S.multiOn?!ms.length:!S.pts;
+  $('#rdLen').innerHTML=S.multiOn?(S.multi.length?`${S.multi.length} <small>tools found · ${ms.length} included</small>`:'—'):S.pts?`${fmt(S.len)} × ${fmt(S.wid)} <small>${u}</small>`:'—';
   $('#rdInfo').textContent=(S.sample?'Sample photo — take your own in step 1 · ':'')+paperLabel()+' · '+(1/S.ppm).toFixed(2)+' mm per pixel'+(S.notches.length?' · '+S.notches.length+' notch'+(S.notches.length>1?'es':''):'');}
 function draw(){const W=cv.clientWidth||600,dpr=devicePixelRatio||1;const src=S.view==='corners'?S.photoCanvas:S.rectCanvas;if(!src)return;
   const maxH=Math.min(innerHeight*.62,760),s=Math.min(W/src.width,maxH/src.height),H=Math.round(src.height*s);
@@ -622,6 +705,10 @@ function draw(){const W=cv.clientWidth||600,dpr=devicePixelRatio||1;const src=S.
   cx.fillStyle='rgba(20,21,22,.12)';cx.fillRect(ox,0,src.width*s,src.height*s);
   if(S.outlineMm){const k=S.ppm*s;cx.beginPath();[S.outlineMm,...(S.holesMm||[])].forEach(r=>{r.forEach(([x,y],i)=>i?cx.lineTo(ox+x*k,y*k):cx.moveTo(ox+x*k,y*k));cx.closePath()});
     cx.fillStyle='rgba(252,100,52,.30)';cx.fill('evenodd');cx.lineWidth=2.5;cx.strokeStyle='#fc6434';cx.lineJoin='round';cx.stroke();
+    S.notches.forEach(([x,y])=>{cx.beginPath();cx.arc(ox+x*k,y*k,4,0,7);cx.fillStyle='#fff';cx.fill()})}
+  if(S.multiOn&&S.multi.length){const k=S.ppm*s;S.multi.forEach(T=>{if(!T.outlineMm)return;cx.beginPath();[T.outlineMm,...T.holesMm].forEach(r=>{r.forEach(([x,y],i)=>i?cx.lineTo(ox+x*k,y*k):cx.moveTo(ox+x*k,y*k));cx.closePath()});
+      cx.fillStyle=T.include?'rgba(252,100,52,.30)':'rgba(140,140,140,.18)';cx.fill('evenodd');cx.lineWidth=T.include?2.5:1.5;cx.setLineDash(T.include?[]:[6,5]);cx.strokeStyle=T.include?'#fc6434':'#8b8f94';cx.lineJoin='round';cx.stroke();cx.setLineDash([]);
+      const[a,b]=T.outlineMm.reduce(([p,q],[x,y])=>[Math.min(p,x),Math.min(q,y)],[1e9,1e9]),R2=11,px=ox+a*k+R2,py=Math.max(R2,b*k+R2);cx.beginPath();cx.arc(px,py,R2,0,7);cx.fillStyle=T.include?'#fc6434':'#8b8f94';cx.fill();cx.fillStyle='#141516';cx.font='bold 13px Inter,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(String(T.n),px,py+1);cx.textAlign='start';cx.textBaseline='alphabetic'});
     S.notches.forEach(([x,y])=>{cx.beginPath();cx.arc(ox+x*k,y*k,4,0,7);cx.fillStyle='#fff';cx.fill()})}}
 const ro=new ResizeObserver(()=>draw());ro.observe(cv);
 
@@ -630,14 +717,17 @@ function evPt(e){const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.cl
 cv.addEventListener('pointerdown',e=>{const[x,y]=evPt(e);
   if(S.view==='corners'){let bi=-1,bd=40;S.corners.forEach(([a,b],i)=>{const d=Math.hypot(fit.ox+a*fit.s-x,b*fit.s-y);if(d<bd){bd=d;bi=i}});if(bi>=0){drag=bi;cv.setPointerCapture(e.pointerId)}return}
   const k=S.ppm*fit.s,mx=(x-fit.ox)/k,my=y/k;if(mx<0||my<0||mx>S.Wmm||my>S.Hmm)return;
+  if(S.multiOn){if(S.mode==='notch'){if(!S.multi.length)return;S.notches.push([mx,my]);runFinal();return}
+    const T=S.multi.find(T=>T.outlineMm&&inPoly([mx,my],T.outlineMm));if(T){T.include=!T.include;renderMulti();draw();readout()}return}
   if(S.mode==='notch'){if(!S.base)return;S.notches.push([mx,my]);runFinal()}else{S.pick=[mx,my];runBase()}});
+function inPoly([x,y],p){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[a,b]=p[i],[d,e]=p[j];if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c}
 cv.addEventListener('pointermove',e=>{if(drag<0)return;const[x,y]=evPt(e);S.corners[drag]=[Math.max(0,Math.min(S.pw,(x-fit.ox)/fit.s)),Math.max(0,Math.min(S.ph,y/fit.s))];draw()});
 const endDrag=()=>{if(drag<0)return;drag=-1;S.pick=null;S.notches=[];runRect();draw()};
 cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
 
 function setView(v){S.view=v;$('#vOutline').setAttribute('aria-pressed',v==='outline');$('#vCorners').setAttribute('aria-pressed',v==='corners');
   $('#tapSeg').style.display=$('#undoNotch').style.display=v==='outline'?'':'none';
-  $('#hint').textContent=v==='corners'?'Drag each handle onto a corner of the sheet. The outline updates when you let go.':'Tap the tool if the wrong shape is picked. Switch to "Add notch" and tap the outline edge where fingers grab.';draw()}
+  $('#hint').textContent=v==='corners'?'Drag each handle onto a corner of the sheet. The outline updates when you let go.':S.multiOn?'Tap a tool to leave it out or bring it back. Switch to "Add notch" and tap an outline edge where fingers grab.':'Tap the tool if the wrong shape is picked. Switch to "Add notch" and tap the outline edge where fingers grab.';draw()}
 $('#vOutline').onclick=()=>setView('outline');$('#vCorners').onclick=()=>setView('corners');
 function setMode(m){S.mode=m;$('#mTool').setAttribute('aria-pressed',m==='tool');$('#mNotch').setAttribute('aria-pressed',m==='notch')}
 $('#mTool').onclick=()=>setMode('tool');$('#mNotch').onclick=()=>setMode('notch');
@@ -694,7 +784,7 @@ function gcFile(t,pow,spd,passes){const rs=rings(t),S1=Math.round(Math.max(1,Mat
 function saveFile(name,data,mime){const blob=data instanceof Blob?data:new Blob([data],{type:mime});const u=URL.createObjectURL(blob);
   const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
 const cur=()=>S.pts?{name:$('#fName').value||'Tool',pts:ser(S.pts),holes:serHoles(S.holesPts),len:S.len,wid:S.wid,depth:+$('#fDepth').value||0,category:$('#fCat').value,brand:$('#fBrand').value,model:$('#fModel').value,desc:$('#fDesc').value}:null;
-$('#xOpen').onclick=()=>{const t=cur();if(t)openExport([t],{onDepth:v=>{$('#fDepth').value=v||''}});else $('#hint').textContent='Take or load a photo of a tool on paper first, then export the outline.'};
+$('#xOpen').onclick=()=>{if(S.multiOn){const l=multiSel().map(multiTool);if(l.length)openExport(l);else $('#hint').textContent='Take a photo of tools on paper first, or include at least one tool.';return}const t=cur();if(t)openExport([t],{onDepth:v=>{$('#fDepth').value=v||''}});else $('#hint').textContent='Take or load a photo of a tool on paper first, then export the outline.'};
 
 /* ---------- library store ---------- */
 let tools=[],editingId=null,filt='All';
@@ -711,7 +801,7 @@ const newId=()=>'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6
 const JPEG=/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
 const ROLES=['Product','Trace sheet','In use','Label / markings','Packaging','Other'];
 const pid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function thumb(){if(!S.bbox)return'';const pad=5*S.ppm,[a,b,c,d]=S.bbox,x0=Math.max(0,a-pad),y0=Math.max(0,b-pad),w=Math.min(S.rw,c+pad)-x0,h=Math.min(S.rh,d+pad)-y0,sc=Math.min(1,360/Math.max(w,h));
+function thumb(bb,max=360){bb=bb||S.bbox;if(!bb)return'';const pad=5*S.ppm,[a,b,c,d]=bb,x0=Math.max(0,a-pad),y0=Math.max(0,b-pad),w=Math.min(S.rw,c+pad)-x0,h=Math.min(S.rh,d+pad)-y0,sc=Math.min(1,max/Math.max(w,h));
   const k=document.createElement('canvas');k.width=Math.round(w*sc);k.height=Math.round(h*sc);k.getContext('2d').drawImage(S.rectCanvas,x0,y0,w,h,0,0,k.width,k.height);return k}
 function canvasJpeg(src,max,q){const sc=Math.min(1,max/Math.max(src.width,src.height)),k=document.createElement('canvas');k.width=Math.round(src.width*sc);k.height=Math.round(src.height*sc);
   k.getContext('2d').drawImage(src,0,0,k.width,k.height);return k.toDataURL('image/jpeg',q)}
@@ -720,7 +810,7 @@ function fileJpeg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(
   im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('That image could not be opened.'))};im.src=u})}
 const photosOf=t=>Array.isArray(t.photos)?t.photos.filter(p=>p&&JPEG.test(p.src||'')):(JPEG.test(t.thumb||'')?[{id:'thumb',role:'Trace sheet',src:t.thumb}]:[]);
 
-$('#btnSave').onclick=async()=>{if(!S.pts){$('#saveMsg').textContent='Trace a tool first.';return}const name=$('#fName').value.trim();if(!name){$('#saveMsg').textContent='Give the tool a name.';$('#fName').focus();return}
+$('#btnSave').onclick=async()=>{if(S.multiOn)return saveMulti();if(!S.pts){$('#saveMsg').textContent='Trace a tool first.';return}const name=$('#fName').value.trim();if(!name){$('#saveMsg').textContent='Give the tool a name.';$('#fName').focus();return}
   const k=thumb(),now=Date.now(),rec={name,brand:$('#fBrand').value.trim(),model:$('#fModel').value.trim(),category:$('#fCat').value.trim(),board:$('#fBoard').value.trim(),desc:$('#fDesc').value.trim(),specs:'',
     pts:ser(S.pts),holes:serHoles(S.holesPts),len:+S.len.toFixed(2),wid:+S.wid.toFixed(2),depth:Math.max(0,+$('#fDepth').value||0),clearance:S.clr,notches:S.notches.length,paper:isRef()&&S.refDims?`${S.paper} ${S.refDims[0].toFixed(1)}x${S.refDims[1].toFixed(1)} mm`:S.paper,thumb:k?k.toDataURL('image/jpeg',.72):'',
     photos:S.photoCanvas?[{id:pid(),role:'Trace sheet',src:canvasJpeg(S.photoCanvas,1400,.8),added:now}]:[],links:[],created:now,updated:now};
@@ -728,6 +818,14 @@ $('#btnSave').onclick=async()=>{if(!S.pts){$('#saveMsg').textContent='Trace a to
     $('#saveMsg').textContent='Saved "'+name+'" to the library.';show('library');openDetail(rec.id,'Saved. Add product photos, links and details here, or share it with the community library below.')}
   catch(e){$('#saveMsg').textContent=e&&e.name==='QuotaExceededError'?'This device is out of storage for the library.':'Not saved: '+((e&&e.message)||'try again.')}
   $('#btnSave').disabled=false};
+async function saveMulti(){const sel=multiSel();if(!sel.length){$('#saveMsg').textContent='Include at least one tool.';return}
+  const now=Date.now(),cat=$('#fCat').value.trim(),board=$('#fBoard').value.trim(),depth=Math.max(0,+$('#fDepth').value||0);$('#btnSave').disabled=true;let n=0;
+  try{for(const T of sel){const k=thumb(T.bbox),big=thumb(T.bbox,1200),rec={id:newId(),name:(T.name||'').trim()||('Tool '+T.n),brand:(T.brand||'').trim(),model:(T.model||'').trim(),category:cat,board,desc:T.label?'Label on trace sheet: '+T.label:'',specs:'',
+      pts:ser(T.pts),holes:serHoles(T.holesPts),len:+T.len.toFixed(2),wid:+T.wid.toFixed(2),depth,clearance:S.clr,notches:0,paper:isRef()&&S.refDims?`${S.paper} ${S.refDims[0].toFixed(1)}x${S.refDims[1].toFixed(1)} mm`:S.paper,thumb:k?k.toDataURL('image/jpeg',.72):'',
+      photos:big?[{id:pid(),role:'Trace sheet',src:big.toDataURL('image/jpeg',.8),added:now}]:[],links:[],created:now,updated:now};await store.put(rec);n++}
+    await reload();markDirty();$('#saveMsg').textContent=`Saved ${plural(n,'tool')} to the library.`;show('library')}
+  catch(e){$('#saveMsg').textContent=(n?`Saved ${n}, then stopped: `:'Not saved: ')+(e&&e.name==='QuotaExceededError'?'this device is out of storage for the library.':((e&&e.message)||'try again.'))}
+  $('#btnSave').disabled=false}
 (async()=>{try{await store.open()}catch(e){$('#libStatus').textContent='This browser is keeping the library in basic storage; back it up often.'}
   try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}
   try{await reload()}catch(e){$('#libStatus').textContent="The library couldn't load."}
@@ -881,11 +979,23 @@ $('#apiKey').value=LS.get('apiKey','')?'••••••••':'';$('#apiMode
 $('#apiSave').onclick=()=>{const k=$('#apiKey').value.trim();if(k&&!/^•+$/.test(k))LS.set('apiKey',k);LS.set('apiModel',$('#apiModel').value.trim()||'claude-sonnet-5-5');
   $('#apiKey').value=LS.get('apiKey','')?'••••••••':'';$('#apiMsg').textContent=LS.get('apiKey','')?'Saved on this device.':'Enter a key first.'};
 $('#apiClear').onclick=()=>{try{localStorage.removeItem('sb_apiKey')}catch(e){}$('#apiKey').value='';$('#apiMsg').textContent='Key removed from this device.'};
-async function callClaude(messages,withFetch){const key=LS.get('apiKey',''),model=LS.get('apiModel','claude-sonnet-5-5')||'claude-sonnet-5-5';
+async function callClaude(messages,withFetch,noTools){const key=LS.get('apiKey',''),model=LS.get('apiModel','claude-sonnet-5-5')||'claude-sonnet-5-5';
   const tools=[{type:'web_search_20250305',name:'web_search',max_uses:5}];if(withFetch)tools.push({type:'web_fetch_20250910',name:'web_fetch',max_uses:4});
-  const h={'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};if(withFetch)h['anthropic-beta']='web-fetch-2025-09-10';
-  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:h,body:JSON.stringify({model,max_tokens:3000,messages,tools})});
-  let j=null;try{j=await r.json()}catch(e){}if(!r.ok){const err=new Error(j&&j.error&&j.error.message||('HTTP '+r.status));err.status=r.status;throw err}return j}
+  const h={'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};
+  const body={model,max_tokens:3000,messages};if(!noTools)body.tools=tools;let r;try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:h,body:JSON.stringify(body)})}catch(e){const err=new Error('offline');err.status=0;throw err}
+  let j=null;try{j=await r.json()}catch(e){}if(!r.ok){const err=new Error(j&&j.error&&j.error.message||('HTTP '+r.status));err.status=r.status;err.type=j&&j.error&&j.error.type;throw err}return j}
+function apiErr(e){const m=String(e&&e.message||'');if(e&&e.status===0)return 'No internet connection, or the browser blocked the request. Try again when online.';
+  if(e.status===401)return 'Your Claude API key was not accepted. Check it under Web lookup settings (it should start with sk-ant-).';
+  if(e.status===403)return 'This API key isn\'t allowed to do that. Check its permissions at console.anthropic.com.';
+  if(/credit balance/i.test(m))return 'Your Claude API account is out of credit. Add credit at console.anthropic.com → Billing, then try again.';
+  if(e.status===404||/model/i.test(m)&&e.status===400)return `The model "${LS.get('apiModel','')}" isn't available to your key. Set Model to claude-sonnet-5-5 under Web lookup settings.`;
+  if(e.status===429)return 'Too many requests at once, or your API rate limit was reached. Wait a minute and try again.';
+  if(e.status===529||e.status>=500)return 'Claude is busy right now. Try again in a minute.';return 'Lookup failed: '+(m||'try again.')}
+// any photo, whatever its real format, becomes a true JPEG before it goes to the API
+function jpegB64(src,max=1568){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,max/Math.max(im.width,im.height)),k=document.createElement('canvas');k.width=Math.round(im.width*sc);k.height=Math.round(im.height*sc);k.getContext('2d').drawImage(im,0,0,k.width,k.height);res(k.toDataURL('image/jpeg',.85).split(',')[1])};im.onerror=()=>rej(new Error('a photo could not be read'));im.src=src})}
+$('#apiTest').onclick=async()=>{const k=$('#apiKey').value.trim();if(k&&!/^•+$/.test(k))LS.set('apiKey',k);if(!LS.get('apiKey','')){$('#apiMsg').textContent='Enter a key first.';return}
+  $('#apiMsg').textContent='Testing…';try{const j=await callClaude([{role:'user',content:'Reply with the single word OK.'}],false,true);$('#apiMsg').textContent=`Key works with ${j.model||LS.get('apiModel','')}. Lookups and label reading are ready on this device.`}catch(e){$('#apiMsg').textContent=apiErr(e)}};
+$('#autoRead').checked=LS.get('autoRead',true);$('#autoRead').onchange=e=>LS.set('autoRead',e.target.checked);
 async function lookup(){if(!W)return;if(!LS.get('apiKey','')){$('#dMsg').textContent='Add your Claude API key under Web lookup settings at the bottom of the Library first.';return}
   const b=$('#dLook');b.disabled=true;b.textContent='Looking up…';$('#dMsg').textContent='Searching the web. This can take up to a minute.';const target=W;
   try{const known={name:W.name,brand:W.brand,model:W.model,category:W.category,description:W.desc,specs:W.specs,outline_mm:`${(+W.len).toFixed(0)} x ${(+W.wid).toFixed(0)} (traced footprint incl. clearance)`};
@@ -897,7 +1007,7 @@ ${W.photos.some(p=>p.role==='Product'||p.role==='Label / markings')?'Attached ph
 Identify the exact product. Open the saved links if you can, otherwise search by brand, model and name. Then reply with ONLY a JSON object, no other text:
 {"name":"short tool name with size","brand":"","model":"model or catalog number","category":"folder path joined with ' / ', e.g. Hand tools / Pliers","description":"2-3 plain sentences: what it is and what it is used for","specs":["Label: value", "..."],"part_numbers":["Vendor: number"],"links":[{"label":"Vendor or site","url":"https://..."}]}
 Specs should cover things useful for storage and identification: overall length, weight, drive or jaw size, material/finish, voltage or battery platform. Use "" or [] for anything you can't confirm. Never invent part numbers or URLs; only include URLs you actually found.`;
-    const content=[];W.photos.filter(p=>p.role==='Product'||p.role==='Label / markings').slice(0,2).forEach(p=>content.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:p.src.split(',')[1]}}));
+    const content=[];for(const p of W.photos.filter(p=>p.role==='Product'||p.role==='Label / markings').slice(0,2)){try{content.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:await jpegB64(p.src)}})}catch(e){}}
     content.push({type:'text',text:prompt});const messages=[{role:'user',content}];let j,withFetch=true;
     for(let turn=0;turn<5;turn++){try{j=await callClaude(messages,withFetch)}catch(e){if(withFetch&&e.status===400&&turn===0){withFetch=false;turn--;continue}throw e}
       if(j.stop_reason==='pause_turn'){messages.push({role:'assistant',content:j.content});continue}break}
@@ -908,7 +1018,7 @@ Specs should cover things useful for storage and identification: overall length,
     let nl=0;(Array.isArray(r.links)?r.links:[]).slice(0,10).forEach(l=>{const u=str(l&&l.url);if(/^https:\/\//i.test(u)&&!W.links.some(x=>x.url===u)){W.links.push({url:u,label:str(l.label).slice(0,80)||vendorOf(u)});nl++}});
     fillFields();renderLinks();$('#dTitle').textContent=W.name;await persist();
     $('#dMsg').textContent=(got.length||ns||nl)?`Filled in ${[got.length?got.join(', '):'',ns?plural(ns,'spec line'):'',nl?plural(nl,'link'):''].filter(Boolean).join(', ')}. Check it over; it's saved and you can edit anything.`:'Nothing new found. Try adding a product link or a photo of the label.'}
-  catch(e){$('#dMsg').textContent=e.status===401?'Your API key was not accepted. Check it under Web lookup settings.':e.status===429?'Too many lookups at once. Wait a minute and try again.':'Lookup failed: '+(e.message||'try again.')}
+  catch(e){$('#dMsg').textContent=apiErr(e)}
   b.disabled=false;b.textContent='Look up online'}
 
 $('#detail').onclick=e=>{if(e.target.id==='detail'){$('#detail').classList.remove('on');W=null}};
