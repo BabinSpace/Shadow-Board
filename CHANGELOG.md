@@ -4,6 +4,9 @@ Shadow5S is in beta, so versions start with 0. A new feature raises the middle
 number (0.8 → 0.9). A small fix raises the last number (0.8.0 → 0.8.1).
 The version shows next to the Shadow5S name at the top of the app. The detailed notes are at https://shadow5s.babin.space/versions.html.
 
+## 0.14.1 (Dec 30, 2026)
+- Export quantities can go down to 0 to leave a tool out (it's crossed out and skipped), and you can type a number straight into the box. The total shows how many tools are left out.
+
 ## 0.14.0 (Dec 30, 2026)
 - File Cabinet (new Files tab): every file made with Export is kept on the device with a summary (tools and quantities, document size, pieces or pages, settings, who made it and when). Download, share or delete it when you choose.
 - Exports no longer download automatically; an "Also download each file right away" box brings that back.
