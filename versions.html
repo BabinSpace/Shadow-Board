@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Version notes · Shadow5S</title>
 <meta name="description" content="Every Shadow5S version, what changed and why: the development history of the shadow board tracing app.">
+<link rel="canonical" href="https://shadow5s.babin.space/versions.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shadow5S">
+<meta property="og:title" content="Version notes · Shadow5S">
+<meta property="og:description" content="Every Shadow5S version, what changed and why: the development history of the shadow board tracing app.">
+<meta property="og:url" content="https://shadow5s.babin.space/versions.html">
+<meta property="og:image" content="https://shadow5s.babin.space/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#141516">
 <link rel="icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -33,16 +43,32 @@
 <div class="box"><p><b>How versions work.</b> Shadow5S is in beta, so versions start with 0. A new feature raises the middle number (0.9 → 0.10). A small fix raises the last number (0.6.0 → 0.6.1). The version your device is running shows next to the Shadow5S name at the top of the app. To update, close and reopen the app twice.</p></div>
 
 <div class="stats">
-<div><b>18</b><span>versions in two weeks</span></div>
+<div><b>19</b><span>versions in two weeks</span></div>
 <div><b>65</b><span>tools in the shared library</span></div>
 <div><b>6</b><span>ways to export (laser, router, vinyl, PDF, catalog, files)</span></div>
 <div><b>Dec 16</b><span>first version, 2026</span></div>
 </div>
 
-<p class="legend">Jump to: <a href="#v0.16.0">0.16</a> · <a href="#v0.15.0">0.15</a> · <a href="#v0.14.1">0.14.1</a> · <a href="#v0.14.0">0.14</a> · <a href="#v0.13.0">0.13</a> · <a href="#v0.12.0">0.12</a> · <a href="#v0.11.0">0.11</a> · <a href="#v0.10.0">0.10</a> · <a href="#v0.9.0">0.9</a> · <a href="#v0.8.0">0.8</a> · <a href="#v0.7.0">0.7</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6</a> · <a href="#v0.5.0">0.5</a> · <a href="#v0.4.0">0.4</a> · <a href="#v0.3.0">0.3</a> · <a href="#v0.2.0">0.2</a> · <a href="#v0.1.0">0.1</a> · <a href="#next">What's next</a></p>
+<p class="legend">Jump to: <a href="#v0.17.0">0.17</a> · <a href="#v0.16.0">0.16</a> · <a href="#v0.15.0">0.15</a> · <a href="#v0.14.1">0.14.1</a> · <a href="#v0.14.0">0.14</a> · <a href="#v0.13.0">0.13</a> · <a href="#v0.12.0">0.12</a> · <a href="#v0.11.0">0.11</a> · <a href="#v0.10.0">0.10</a> · <a href="#v0.9.0">0.9</a> · <a href="#v0.8.0">0.8</a> · <a href="#v0.7.0">0.7</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6</a> · <a href="#v0.5.0">0.5</a> · <a href="#v0.4.0">0.4</a> · <a href="#v0.3.0">0.3</a> · <a href="#v0.2.0">0.2</a> · <a href="#v0.1.0">0.1</a> · <a href="#next">What's next</a></p>
 
-<section class="v now" id="v0.16.0">
-<h2>0.16.0 · Edit saved outlines <span class="tag">Latest</span></h2>
+<section class="v now" id="v0.17.0">
+<h2>0.17.0 · Search pages and a QR tool directory <span class="tag">Latest</span></h2>
+<p class="when">December 31, 2026</p>
+<div class="why">People searching for an outline of a specific tool couldn't find the library, and shops wanted a printed index of their tools that links back to the files.</div>
+<h3>Easier to find</h3>
+<ul>
+<li>Every tool in the shared library has its own web page with its outline, size, brand and model, photos, and SVG and DXF downloads, plus a <a href="library/">library index</a>. They update automatically whenever the library syncs.</li>
+<li>A sitemap and robots.txt for search engines, clearer page titles and descriptions, share previews with an image, and structured data on every page.</li>
+</ul>
+<h3>Tool directory</h3>
+<ul>
+<li><b>Handout or catalog</b> has a new layout: a printable <b>directory</b> with 12 tools per page, each card showing the outline, name, brand and model, size, category and board.</li>
+<li>Each card has a <b>QR code</b> that opens the tool's page with its details and cut files. One-page-per-tool catalog pages get the QR code too. Tools that aren't in the online library yet are marked instead of getting a broken link.</li>
+</ul>
+</section>
+
+<section class="v" id="v0.16.0">
+<h2>0.16.0 · Edit saved outlines</h2>
 <p class="when">December 31, 2026</p>
 <div class="why">Smoothing and clearance could only be set while tracing. Changing a tool's fit afterwards meant tracing it again.</div>
 <ul>

@@ -4,6 +4,10 @@ Shadow5S is in beta, so versions start with 0. A new feature raises the middle
 number (0.8 → 0.9). A small fix raises the last number (0.8.0 → 0.8.1).
 The version shows next to the Shadow5S name at the top of the app. The detailed notes are at https://shadow5s.babin.space/versions.html.
 
+## 0.17.0 (Dec 31, 2026)
+- Search: a page for every library tool (outline, size, details, SVG and DXF downloads), a library index at /library/, a sitemap, robots.txt, better titles and descriptions, share previews and structured data. Tool pages and the sitemap update whenever the owner's library syncs.
+- Tool directory: Handout or catalog has a new layout, a printable directory of thumbnails (12 tools per Letter page) with each tool's outline, details and a QR code to its page. Catalog pages (one tool per page) get the QR code too.
+
 ## 0.16.0 (Dec 31, 2026)
 - Edit outline on saved tools: a Smoother slider (off to strongest) and a Clearance slider (3 mm tighter to 6 mm looser), with a live before/after preview, Apply, and Undo. Holes are kept.
 

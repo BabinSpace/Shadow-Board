@@ -3,8 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Shadow5S</title>
-<meta name="description" content="Trace tools from a photo on standard paper and build a shadow board cut-file library.">
+<title>Shadow5S: free shadow board tool tracer. Photo to SVG and DXF foam insert outlines</title>
+<meta name="description" content="Trace a tool from one photo on standard paper and get a true-scale outline for shadow boards and foam tool inserts. Free web app: SVG, DXF, laser G-code and PDF, nesting, and a shared tool library.">
+<link rel="canonical" href="https://shadow5s.babin.space/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shadow5S">
+<meta property="og:title" content="Shadow5S: free shadow board tool tracer. Photo to SVG and DXF foam insert outlines">
+<meta property="og:description" content="Trace a tool from one photo on standard paper and get a true-scale outline for shadow boards and foam tool inserts. Free web app: SVG, DXF, laser G-code and PDF, nesting, and a shared tool library.">
+<meta property="og:url" content="https://shadow5s.babin.space/">
+<meta property="og:image" content="https://shadow5s.babin.space/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Shadow5S", "url": "https://shadow5s.babin.space/", "applicationCategory": "DesignApplication", "operatingSystem": "Any (web browser): Android, iOS, Windows, macOS", "browserRequirements": "Requires JavaScript and a modern browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://shadow5s.babin.space/og-image.jpg", "screenshot": "https://shadow5s.babin.space/product/desk-trace.jpg", "description": "Free web app that traces a tool from one photo on standard paper into a true-scale outline for shadow boards and foam tool inserts, with SVG, DXF, laser G-code and PDF export.", "featureList": ["Trace tools from a photo on standard paper at true scale", "Several tools per photo", "Clearance, smoothing and finger notches", "SVG, DXF, laser G-code and PDF templates", "Nesting on vinyl rolls and sheets", "Shared community library of tool outlines"], "publisher": {"@type": "Organization", "name": "BABIN.SPACE", "url": "https://babin.space", "email": "shadow5s@babin.space"}, "author": {"@type": "Organization", "name": "BABIN.SPACE", "url": "https://babin.space", "email": "shadow5s@babin.space"}}, {"@type": "WebSite", "name": "Shadow5S", "url": "https://shadow5s.babin.space/", "publisher": {"@type": "Organization", "name": "BABIN.SPACE", "url": "https://babin.space", "email": "shadow5s@babin.space"}}]}</script>
 <meta name="theme-color" content="#141516">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -43,8 +54,9 @@ header h1 b{color:var(--red)}
 main{max-width:1240px;margin:0 auto;padding:12px 16px 60px}
 .ver{align-self:flex-end;margin:0 4px 3px -4px;font-size:11px;line-height:1;color:#8b8f94;text-decoration:none;letter-spacing:.02em;white-space:nowrap}.ver:hover{color:#fff}@media(max-width:420px){.ver{font-size:10px}}
 </style>
+<noscript><div style="max-width:760px;margin:24px auto;padding:0 20px;font:16px/1.6 system-ui,sans-serif;color:#e9ecee"><h1>Shadow5S: free shadow board tool tracer</h1><p>Lay a tool on standard paper, take one photo, and Shadow5S traces a true-scale outline for shadow boards and foam tool inserts. Export SVG or DXF for a laser cutter, CNC router or vinyl cutter, laser G-code, or print-and-cut PDF templates. Trace several tools per photo, nest shapes on a vinyl roll, and share outlines in a free community library.</p><p>Shadow5S needs JavaScript. <a href="guide.html" style="color:#fc6434">Read the getting-started guide</a>, <a href="library/" style="color:#fc6434">browse the free tool outline library</a>, or <a href="product/" style="color:#fc6434">learn more</a>.</p></div></noscript>
 <header>
-  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 19V6h13M45 6h13v13M58 45v13H45M19 58H6V45" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="square"/><g transform="rotate(40 32 32)"><rect x="28" y="26" width="8" height="26" rx="4" fill="#fc6434"/><circle cx="32" cy="20" r="12" fill="#fc6434"/><rect x="27.5" y="4" width="9" height="15" fill="#141516"/></g></svg><h1>Shadow<b>5S</b></h1><a class="ver" id="appVer" href="versions.html" target="_blank" rel="noopener" title="Version notes: what's new">v0.16.0</a>
+  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 19V6h13M45 6h13v13M58 45v13H45M19 58H6V45" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="square"/><g transform="rotate(40 32 32)"><rect x="28" y="26" width="8" height="26" rx="4" fill="#fc6434"/><circle cx="32" cy="20" r="12" fill="#fc6434"/><rect x="27.5" y="4" width="9" height="15" fill="#141516"/></g></svg><h1>Shadow<b>5S</b></h1><a class="ver" id="appVer" href="versions.html" target="_blank" rel="noopener" title="Version notes: what's new">v0.17.0</a>
   <button id="btnDemo" class="demo" aria-label="Watch the demo video"><span class="play" aria-hidden="true"></span><span class="dl">Demo</span></button>
   <button class="demo" data-share aria-label="Share the app"><svg class="shico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3" fill="none" stroke-width="2"/></svg><span class="dl">Share</span></button>
   <div class="seg" role="tablist">
@@ -284,7 +296,7 @@ details[open]>summary .fold{transform:rotate(90deg)}
   <div id="cartBar" hidden><div class="selin"><b id="cartN"></b><button id="cartClear">Clear</button><button id="cartGo" class="pri">Add to Amazon cart</button></div><p class="msg" id="cartMsg"></p></div>
 </section>
 <footer class="appfoot">
-  <p><b>Free web app</b> for Android, iPhone, iPad and computers. <a href="#" data-install>How to install</a> · <a href="guide.html" target="_blank" rel="noopener">Getting-started guide</a> · <a href="#" data-share>Share the app</a> · <a href="versions.html" target="_blank" rel="noopener">Version notes (v0.16.0)</a></p>
+  <p><b>Free web app</b> for Android, iPhone, iPad and computers. <a href="#" data-install>How to install</a> · <a href="guide.html" target="_blank" rel="noopener">Getting-started guide</a> · <a href="library/" target="_blank" rel="noopener">Tool library</a> · <a href="#" data-share>Share the app</a> · <a href="versions.html" target="_blank" rel="noopener">Version notes (v0.17.0)</a></p>
   <p>&copy; 2026 BABIN.SPACE. All rights reserved. Shadow5S&trade;, a place for every tool. A BABIN.SPACE product, in beta. As an Amazon Associate I earn from qualifying purchases. · <a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a> · Contact <a href="mailto:shadow5s@babin.space">shadow5s@babin.space</a></p>
 </footer>
 </main>
@@ -446,6 +458,7 @@ details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[o
   <div id="xRouter"><div class="row"><div><label for="xDepth" id="xDepthLbl">Pocket depth (mm)</label><input id="xDepth" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 25"></div></div><p class="note" id="xDepthNote"></p></div>
   <div class="row" id="xLaser"><div><label for="gPow">G-code power %</label><input id="gPow" type="number" min="1" max="100"></div><div><label for="gSpd">Speed mm/min</label><input id="gSpd" type="number" min="10"></div><div><label for="gPass">Passes</label><input id="gPass" type="number" min="1" max="20"></div></div>
   <div id="xPdf" style="display:grid;gap:12px">
+    <div id="pdfCatBox"><label for="pdfCat">Catalog layout</label><select id="pdfCat"><option value="dir">Directory: 12 tools per page, with QR codes</option><option value="cat">One tool per page, with photo</option></select></div>
     <div><label for="pdfPage">Page size</label><select id="pdfPage"><option value="letter">Letter (8.5 × 11 in)</option><option value="legal">Legal (8.5 × 14 in)</option><option value="tabloid">Tabloid (11 × 17 in)</option><option value="a4">A4</option><option value="a3">A3</option><option value="fit">Fit the largest tool (plotter or print shop)</option></select></div>
     <div id="pdfBigBox"><label for="pdfBig">When a tool is bigger than the page</label><select id="pdfBig"><option value="tile">Tile it across pages (10 mm overlap with alignment marks)</option><option value="enlarge">Make the page bigger (one tool per page)</option></select></div>
     <div><label for="pdfStyle">Outline style</label><select id="pdfStyle"><option value="line">Outline only (saves ink)</option><option value="fill">Filled shadow (paper shadow board)</option></select></div>
@@ -463,7 +476,7 @@ details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[o
 
 <script>
 {
-const APP_VERSION='0.16.0'; // 0.minor.patch: features bump minor, fixes bump patch. Keep sw.js VERSION in step and add a line to CHANGELOG.md.
+const APP_VERSION='0.17.0'; // 0.minor.patch: features bump minor, fixes bump patch. Keep sw.js VERSION in step and add a line to CHANGELOG.md.
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAPERS={tabloid:[279.4,431.8,'Tabloid 11 × 17 in'],letter:[215.9,279.4,'Letter 8.5 × 11 in'],legal:[215.9,355.6,'Legal 8.5 × 14 in'],a3:[297,420,'A3 297 × 420 mm'],a4:[210,297,'A4 210 × 297 mm']};PAPERS['ref-letter']=[215.9,279.4,'Larger sheet + Letter reference'];PAPERS['ref-a4']=[210,297,'Larger sheet + A4 reference'];
@@ -1176,6 +1189,43 @@ function sanitize(r){const clean={id:/^[A-Za-z0-9_-]{1,60}$/.test(r.id||'')?r.id
   clean.links=Array.isArray(r.links)?r.links.filter(l=>l&&/^https?:\/\//i.test(l.url||'')).slice(0,60).map(l=>({url:String(l.url).slice(0,2000),label:String(l.label||'').slice(0,120)})):[];
   return clean}
 const okId=s=>/^[A-Za-z0-9_-]{1,60}$/.test(s||'');
+/* ---------- search-friendly pages: one per library tool, a library index, and a sitemap ---------- */
+const SITE='https://shadow5s.babin.space';
+const hx=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pageHead=(title,desc,url,img,ld)=>`<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>${hx(title)}</title>\n<meta name="description" content="${hx(desc)}">\n<link rel="canonical" href="${url}">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Shadow5S">\n<meta property="og:title" content="${hx(title)}">\n<meta property="og:description" content="${hx(desc)}">\n<meta property="og:url" content="${url}">\n<meta property="og:image" content="${img}">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="theme-color" content="#141516">\n<link rel="icon" href="${SITE}/icon-192.png">\n<link rel="stylesheet" href="${SITE}/legal.css">\n<style>.prev{background:#141516;border-radius:14px;padding:14px;margin:14px 0}.prev svg{width:100%;max-height:340px;display:block}.dl a{display:inline-block;background:#fc6434;color:#141516;font-weight:700;text-decoration:none;padding:11px 16px;border-radius:12px;margin:4px 8px 4px 0}.dl a.alt{background:#fff;border:1px solid #d5d8dc}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e5e8;padding:7px 6px;text-align:left;vertical-align:top}.ph{max-width:100%;border-radius:12px;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;list-style:none;padding:0}.grid a{display:block;border:1px solid #d5d8dc;border-radius:12px;padding:10px;text-decoration:none;color:inherit;background:#fff}.grid svg{width:100%;height:90px;background:#141516;border-radius:8px}.grid b{display:block;margin-top:6px;font-size:14px}.grid small{color:#6b6f74}</style>\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}<\/script>\n</head>\n<body>\n<header><a href="${SITE}/">Shadow<b>5S</b></a> <small>A BABIN.SPACE product</small></header>\n<main>\n`;
+const pageFoot=`<p class="meta">&copy; ${new Date().getFullYear()} BABIN.SPACE. Shadow5S&trade; is a trademark of BABIN.SPACE. Outlines are true scale in millimeters. <a href="${SITE}/terms.html">Terms</a> · <a href="${SITE}/privacy.html">Privacy</a> · <a href="${SITE}/guide.html">Getting started</a></p>\n</main>\n</body>\n</html>\n`;
+const shapeInline=(t,h)=>{const L=+t.len||1,W=+t.wid||1,m=Math.max(L,W)*.04;return`<svg viewBox="${(-m).toFixed(1)} ${(-m).toFixed(1)} ${(L+2*m).toFixed(1)} ${(W+2*m).toFixed(1)}" role="img" aria-label="Outline of ${hx(t.name)}"${h?` height="${h}"`:''}><path d="${ringsD(rings(t),(x,y)=>x.toFixed(1)+' '+y.toFixed(1))}" fill="#fc6434" fill-rule="evenodd"/></svg>`};
+function toolPage(t,base,pics){const r={len:+t.len,wid:+t.wid},url=`${SITE}/library/tools/${base}/`,bm=[t.brand,t.model].filter(Boolean).join(' '),
+  dim=`${r.len.toFixed(1)} × ${r.wid.toFixed(1)} mm (${(r.len/25.4).toFixed(2)} × ${(r.wid/25.4).toFixed(2)} in)`,
+  title=`${t.name}${bm?' · '+bm:''} shadow board outline (SVG, DXF) · Shadow5S`.slice(0,110),
+  desc=`Free true-scale outline of the ${bm?bm+' ':''}${t.name}, ${dim}, for foam shadow boards and tool drawer inserts. Download SVG or DXF for a laser cutter, CNC router or vinyl cutter.`,
+  img=pics.length?`${SITE}/library/photos/${t.id}/${pics[0].fn}`:`${SITE}/og-image.jpg`,specs=String(t.specs||'').split('\n').map(x=>x.trim()).filter(Boolean),
+  links=(t.links||[]).filter(l=>safeUrl(l.url)),amz=links.some(l=>{try{return AMZ_HOST.test(new URL(l.url).hostname)}catch(e){return false}});
+  const ld={'@context':'https://schema.org','@graph':[{'@type':'CreativeWork',name:`${t.name} shadow board outline`,description:desc,url,image:img,encodingFormat:['image/svg+xml','application/dxf'],isAccessibleForFree:true,
+      creator:{'@type':'Organization',name:'BABIN.SPACE'},about:{'@type':'Product',name:t.name,...(t.brand?{brand:{'@type':'Brand',name:t.brand}}:{}),...(t.model?{mpn:t.model}:{}),...(pics.length?{image:img}:{})}},
+    {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Shadow5S',item:SITE+'/'},{'@type':'ListItem',position:2,name:'Tool library',item:SITE+'/library/'},{'@type':'ListItem',position:3,name:t.name,item:url}]}]};
+  const row=(k,v)=>v?`<tr><th>${k}</th><td>${hx(v)}</td></tr>`:'';
+  return pageHead(title,desc,url,img,ld)+`<p class="meta"><a href="${SITE}/library/">Tool library</a>${t.category?' · '+hx(t.category):''}</p>
+<h1>${hx(t.name)}</h1>\n<p>${hx(bm?bm+' · ':'')}True-scale shadow board outline, ${hx(dim)}. Clearance${t.clearance!=null?` of ${hx(t.clearance)} mm`:''} is already included${+t.notches?`, with ${hx(t.notches)} finger notch${+t.notches>1?'es':''}`:''}.</p>
+<div class="prev">${shapeInline(t)}</div>
+<p class="dl"><a href="${base}_shadow.svg" download>Download SVG</a><a class="alt" href="${base}_shadow.dxf" download>Download DXF</a><a class="alt" href="${SITE}/#library">Open in Shadow5S</a></p>
+<table>${row('Brand',t.brand)}${row('Model / part no.',t.model)}${row('Category',t.category)}${row('Outline size',dim)}${+t.depth?row('Pocket depth',t.depth+' mm'):''}</table>
+${t.desc?`<p>${hx(t.desc)}</p>`:''}${specs.length?`<h2>Specs</h2><ul>${specs.map(x=>`<li>${hx(x)}</li>`).join('')}</ul>`:''}
+${links.length?`<h2>Where to buy</h2><ul>${links.map(l=>{let u=l.url,am=false;try{am=AMZ_HOST.test(new URL(u).hostname)}catch(e){}if(am)u=affUrl(u);return`<li><a href="${hx(u)}" rel="${am?'sponsored ':''}noopener" target="_blank">${hx(l.label||vendorOf(l.url))}</a></li>`}).join('')}</ul>${amz?'<p class="meta">As an Amazon Associate I earn from qualifying purchases.</p>':''}`:''}
+${pics.length?`<h2>Photos</h2>${pics.slice(0,4).map(p=>`<img class="ph" loading="lazy" src="../../photos/${t.id}/${p.fn}" alt="${hx(t.name+' · '+(p.role||'photo'))}">`).join('')}`:''}
+<h2>Make your own</h2><p>Shadow5S is a free web app: lay a tool on standard paper, take one photo, and get a true-scale outline like this one, ready for a laser, CNC router or vinyl cutter. <a href="${SITE}/guide.html">See how it works</a> or <a href="${SITE}/">open the app</a>.</p>
+`+pageFoot}
+function libraryPage(items){const url=SITE+'/library/',n=items.length,title=`Free shadow board tool outlines: ${n} tools in SVG and DXF · Shadow5S`,
+  desc=`A free library of ${n} true-scale tool outlines for foam shadow boards and tool drawer inserts: wrenches, pliers, hammers and more. Download SVG or DXF for laser, CNC router or vinyl cutting.`;
+  const ld={'@context':'https://schema.org','@type':'CollectionPage',name:title,description:desc,url,isPartOf:{'@type':'WebSite',name:'Shadow5S',url:SITE+'/'},
+    mainEntity:{'@type':'ItemList',numberOfItems:n,itemListElement:items.map((it,i)=>({'@type':'ListItem',position:i+1,url:`${SITE}/library/tools/${it.base}/`,name:it.t.name}))}};
+  return pageHead(title,desc,url,SITE+'/og-image.jpg',ld)+`<h1>Shadow board tool library</h1>
+<p>${n} true-scale tool outlines, free to download as SVG or DXF for foam shadow boards and tool drawer inserts. Each outline includes clearance, ready for a laser cutter, CNC router or vinyl cutter. Traced with <a href="${SITE}/">Shadow5S</a>.</p>
+<ul class="grid">${items.map(({t,base})=>`<li><a href="tools/${base}/">${shapeInline(t)}<b>${hx(t.name)}</b><small>${hx([t.brand,t.model].filter(Boolean).join(' · '))}${t.brand||t.model?'<br>':''}${(+t.len).toFixed(0)} × ${(+t.wid).toFixed(0)} mm</small></a></li>`).join('')}</ul>
+`+pageFoot}
+function sitemapXml(items){const today=new Date().toISOString().slice(0,10),u=(loc,p,d)=>`<url><loc>${loc}</loc><lastmod>${d||today}</lastmod><priority>${p}</priority></url>`;
+  return`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[u(SITE+'/','1.0'),u(SITE+'/product/','0.9'),u(SITE+'/guide.html','0.8'),u(SITE+'/library/','0.8'),u(SITE+'/versions.html','0.4'),u(SITE+'/terms.html','0.2'),u(SITE+'/privacy.html','0.2'),
+    ...items.map(({t,base})=>u(`${SITE}/library/tools/${base}/`,'0.6',new Date(+t.updated||Date.now()).toISOString().slice(0,10)))].join('\n')}\n</urlset>\n`}
 function toolReadme(t,base,pics,picPrefix){const md=s=>String(s||'').replace(/[|\r\n]/g,' '),r={len:+t.len,wid:+t.wid},NL='\n';
   const specs=String(t.specs||'').split('\n').map(s=>s.trim()).filter(Boolean),links=(t.links||[]).filter(l=>safeUrl(l.url));
   return[`# ${md(t.name)}`,'',...(pics.length?[`![${md(pics[0].role)}](${picPrefix}${pics[0].fn})`,'']:[]),'| | |','|---|---|',`| Brand | ${md(t.brand)} |`,`| Model / part no. | ${md(t.model)} |`,
@@ -1185,7 +1235,7 @@ function toolReadme(t,base,pics,picPrefix){const md=s=>String(s||'').replace(/[|
     ...(links.length?['## Where to buy / references','',...links.map(l=>`- [${md(l.label||vendorOf(l.url))}](${l.url.replace(/[()\s]/g,c=>encodeURIComponent(c))})`),'']:[]),
     ...(pics.length?['## Photos','',...pics.map(p=>`- [${md(p.role)}](${picPrefix}${p.fn})`),'']:[]),
     `Cut files: [SVG](${base}_shadow.svg) · [DXF](${base}_shadow.dxf)`,''].join(NL)}
-function repoFiles(keep=new Set()){const files=new Map(),enc=new TextEncoder(),used={},rows=[],out=[];
+function repoFiles(keep=new Set()){const files=new Map(),enc=new TextEncoder(),used={},rows=[],out=[],pages=[];
   const list=tools.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name)));
   for(const t of list){if(!okId(t.id))continue;let base=slug(t.name);if(used[base])base+='_'+(++used[base]);else used[base]=1;
     const photos=[];for(const p of photosOf(t)){const id=okId(p.id)&&p.id!=='thumb'?p.id:'p'+crc32(enc.encode(p.src.slice(-200))).toString(36);const path=`library/photos/${t.id}/${id}.jpg`;files.set(path,b64(p.src));photos.push({id,role:p.role,added:p.added||0,path,fn:`${id}.jpg`})}
@@ -1193,13 +1243,14 @@ function repoFiles(keep=new Set()){const files=new Map(),enc=new TextEncoder(),u
     let thumbPath='';if(JPEG.test(t.thumb||'')){thumbPath=`library/photos/${t.id}/thumb.jpg`;files.set(thumbPath,b64(t.thumb))}
     const r=Object.assign({},t,{len:+t.len,wid:+t.wid});
     files.set(`library/tools/${base}/${base}_shadow.svg`,enc.encode(svgFile(r)));files.set(`library/tools/${base}/${base}_shadow.dxf`,enc.encode(dxfFile(r)));
-    files.set(`library/tools/${base}/README.md`,enc.encode(toolReadme(t,base,photos,`../../photos/${t.id}/`)));
+    files.set(`library/tools/${base}/README.md`,enc.encode(toolReadme(t,base,photos,`../../photos/${t.id}/`)));files.set(`library/tools/${base}/index.html`,enc.encode(toolPage(t,base,photos)));pages.push({t,base});
     const md=s=>String(s||'').replace(/[|\r\n]/g,' ');rows.push(`| [${md(t.name)}](tools/${base}/README.md) | ${md(t.brand)} | ${md(t.model)} | ${md(t.category)} | ${md(t.board)} | ${r.len.toFixed(1)} x ${r.wid.toFixed(1)} |`);
     const rec=sanitize(t);rec.photos=photos.map(({id,role,added,path})=>({id,role,added,path}));rec.thumbPath=thumbPath;rec.folder=`library/tools/${base}`;out.push(rec)}
   if(storeLoaded)files.set('library/store.json',enc.encode(storeJson()));else keep.add('library/store.json');
   files.set('library/library.json',enc.encode(JSON.stringify({app:'shadow-board',version:2,updated:Math.max(LS.get('lastDel',0),...tools.map(t=>+t.updated||0)),tools:out},null,1)));
   files.set('library/README.md',enc.encode(['# Tool shadow board library','',`${plural(out.length,'tool')}. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.`,'',
     '| Tool | Brand | Model | Category | Board | Outline (mm) |','|---|---|---|---|---|---|',...rows,''].join('\n')));
+  files.set('library/index.html',enc.encode(libraryPage(pages)));files.set('sitemap.xml',enc.encode(sitemapXml(pages)));
   return files}
 async function gitSha(bytes){const head=new TextEncoder().encode('blob '+bytes.length+'\0'),all=new Uint8Array(head.length+bytes.length);all.set(head);all.set(bytes,head.length);
   return[...new Uint8Array(await crypto.subtle.digest('SHA-1',all))].map(b=>b.toString(16).padStart(2,'0')).join('')}
@@ -1534,6 +1585,9 @@ const rotPts=(p,len)=>p.map(([x,y])=>[y,len-x]);
 function contentBox(W,H){return{x:PM,y:PM+PHEAD,w:W-2*PM,h:H-2*PM-PHEAD-PFOOT}}
 function pageFor(dw,dh){return{W:Math.max(150,dw+2*PM),H:Math.max(2*PM+PHEAD+PFOOT+30,dh+2*PM+PHEAD+PFOOT)}}
 function pdfPlan(list,o){const lab=o.labels?PLAB:0,pages=[],stats={packed:0,packPages:0,tiled:[],big:[]};
+  if(o.mode==='dir'){const sz=PDF_PAGES[o.page]||PDF_PAGES.letter,C=contentBox(sz[1],sz[2]),cols=Math.max(2,Math.floor(C.w/62)),rows=Math.max(2,Math.floor(C.h/52)),per=cols*rows;
+    for(let i=0;i<list.length;i+=per)pages.push({kind:'dir',W:sz[1],H:sz[2],cols,rows,items:list.slice(i,i+per)});
+    return{pages,stats,summary:`${plural(pages.length,'page')}: a directory of ${plural(list.length,'tool')}, ${per} per ${sz[0]} page, each with a QR code. Drawings are not to scale.`,over:[]}}
   if(o.mode==='cat'){const sz=PDF_PAGES[o.page]||PDF_PAGES.letter;list.forEach(t=>pages.push({kind:'cat',W:sz[1],H:sz[2],t}));
     return{pages,stats,summary:`${plural(pages.length,'page')}: one catalog page per tool, ${sz[0]}. Drawings on catalog pages are not to scale.`,over:[]}}
   // box size of a tool on a page; labels need some width too
@@ -1587,13 +1641,18 @@ function pdfBytes(pages,title){const enc=new TextEncoder(),parts=[],offs=[];let 
   const x=pos;put(`xref\n0 ${id}\n0000000000 65535 f \n`+Array.from({length:id-1},(_,i)=>String(offs[i+1]||0).padStart(10,'0')+' 00000 n \n').join(''));
   put(`trailer\n<< /Size ${id} /Root 1 0 R /Info ${info} 0 R >>\nstartxref\n${x}\n%%EOF\n`);
   const out=new Uint8Array(pos);let o=0;for(const b of parts){out.set(b,o);o+=b.length}return out}
-function pdfRender(plan,o,title){const N=plan.pages.length,canv=[];
+// each tool's page in the online library (same addresses the sync writes); null for tools that aren't online
+function pageBases(){const used={},m=new Map();for(const t of tools.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name)))){if(!okId(t.id))continue;let b=slug(t.name);if(used[b])b+='_'+(++used[b]);else used[b]=1;m.set(t.id,b)}return m}
+function toolUrl(t,B){const b=(B||pageBases()).get(t.id);return b&&(t.fromRepo||isOwner())?`${SITE}/library/tools/${b}/`:null}
+function pdfQr(c,url,x,y,size){if(!window.qrcode)return false;const q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount(),m=size/(n+2);c.rect(x,y,size,size,{fill:1});
+  for(let r=0;r<n;r++){let s0=-1;for(let k=0;k<=n;k++){const d=k<n&&q.isDark(r,k);if(d&&s0<0)s0=k;if(!d&&s0>=0){c.rect(x+(s0+1)*m,y+(r+1)*m,(k-s0)*m+.01,m+.01,{fill:0});s0=-1}}}return true}
+function pdfRender(plan,o,title){const N=plan.pages.length,canv=[],B=pageBases();
   plan.pages.forEach((pg,i)=>{const c=Canvas(pg.W,pg.H),C=contentBox(pg.W,pg.H),fill=o.style==='fill';
     c.text(PM,PM+5,10,'Shadow5S',{bold:true});c.text(PM+txtW('Shadow5S ',10),PM+5,9,fitTxt(pg.kind==='tile'?`${pg.T.t.name} · tile ${String.fromCharCode(65+pg.iy)}${pg.ix+1} (row ${pg.iy+1} of ${pg.T.ny}, column ${pg.ix+1} of ${pg.T.nx})`:pg.kind==='map'?`${pg.T.t.name} · assembly map`:title,9,pg.W-2*PM-60),{gray:.25});
     c.text(pg.W-PM,PM+5,9,`page ${i+1} of ${N}`,{gray:.35,right:true});c.line(PM,PM+8,pg.W-PM,PM+8,.4,.7);
-    const foot=()=>{const y=pg.H-PM-9;if(o.scale&&pg.kind!=='cat'&&pg.kind!=='map'){c.line(PM,y,PM+100,y,.8);for(let k=0;k<=10;k++)c.line(PM+k*10,y,PM+k*10,y-(k%5?2.5:4.5),.6);c.text(PM+102,y,7,'100 mm',{gray:.2});
+    const foot=()=>{const y=pg.H-PM-9;if(o.scale&&pg.kind!=='cat'&&pg.kind!=='map'&&pg.kind!=='dir'){c.line(PM,y,PM+100,y,.8);for(let k=0;k<=10;k++)c.line(PM+k*10,y,PM+k*10,y-(k%5?2.5:4.5),.6);c.text(PM+102,y,7,'100 mm',{gray:.2});
         const ix=PM+122;if(ix+26<pg.W-PM){c.line(ix,y,ix+25.4,y,.8);c.line(ix,y,ix,y-4.5,.6);c.line(ix+25.4,y,ix+25.4,y-4.5,.6);c.text(ix+27,y,7,'1 in',{gray:.2})}}
-      c.text(PM,pg.H-PM-1.5,7,fitTxt(pg.kind==='cat'||pg.kind==='map'?'Not to scale.':'True scale. Print at "Actual size" or 100%, not "Fit to page", and check the scale bar with a ruler.',7,pg.W-2*PM),{gray:.35})};
+      c.text(PM,pg.H-PM-1.5,7,fitTxt(pg.kind==='cat'||pg.kind==='map'||pg.kind==='dir'?'Not to scale. Scan a QR code to open that tool\'s page with its details and cut files.':'True scale. Print at "Actual size" or 100%, not "Fit to page", and check the scale bar with a ruler.',7,pg.W-2*PM),{gray:.35})};
     if(pg.kind==='pack'){for(const it of pg.items){const rs=rings(it.t).map(q=>it.r?rotPts(q,it.t.len):q),dx=C.x+it.x+(it.bw-it.dw)/2,dy=C.y+it.y;c.style(fill);c.shape(rs,dx,dy,fill);
         if(o.labels){c.text(C.x+it.x,dy+it.dh+3.6,8,fitTxt(it.t.name,8,it.bw),{bold:true});c.text(C.x+it.x,dy+it.dh+7,6.5,fitTxt(fmtMm(it.t.len,it.t.wid)+(+it.t.depth?` · ${depthTag(it.t.depth)} mm deep`:''),6.5,it.bw),{gray:.3})}}foot()}
     else if(pg.kind==='tile'||pg.kind==='map'){const T=pg.T,rs=rings(T.t).map(q=>T.r?rotPts(q,T.t.len):q);
@@ -1609,9 +1668,16 @@ function pdfRender(plan,o,title){const N=plan.pages.length,canv=[];
         for(let k=1;k<T.nx;k++){const gx=k*T.sx+POVER/2;for(let r=0;r<T.ny;r++)for(const f of[.2,.5,.8])mark(gx,r*T.sy+POVER+(C.h-2*POVER)*f)}
         for(let k=1;k<T.ny;k++){const gy=k*T.sy+POVER/2;for(let q=0;q<T.nx;q++)for(const f of[.2,.5,.8])mark(q*T.sx+POVER+(C.w-2*POVER)*f,gy)}
         c.unclip();c.rect(C.x,C.y,C.w,C.h,{stroke:.75,lw:.4,dash:true});foot()}}
-    else if(pg.kind==='cat'){const t=pg.t;let y=C.y+7;c.text(C.x,y,16,fitTxt(t.name,16,C.w),{bold:true});y+=6;
+    else if(pg.kind==='dir'){const cw=C.w/pg.cols,chh=C.h/pg.rows,pad=2.5,qs=16;
+      pg.items.forEach((t,i)=>{const x=C.x+(i%pg.cols)*cw,y=C.y+Math.floor(i/pg.cols)*chh,iw=cw-2*pad;c.rect(x+.8,y+.8,cw-1.6,chh-1.6,{stroke:.75,lw:.5});
+        const bh=chh*.46,s=Math.min((iw-2)/(+t.len||1),(bh-2)/(+t.wid||1));c.rect(x+pad,y+pad,iw,bh,{fill:.95});c.style(fill);c.shape(rings(t).map(q=>q.map(([a,b])=>[a*s,b*s])),x+pad+(iw-t.len*s)/2,y+pad+(bh-t.wid*s)/2,fill);
+        const url=toolUrl(t,B),tw=iw-(url?qs+2:0);let ty=y+pad+bh+4.6;c.text(x+pad,ty,8.5,fitTxt(t.name,8.5,tw),{bold:true});ty+=3.9;
+        for(const ln of[[t.brand,t.model].filter(Boolean).join(' · '),`${fmt(+t.len)} × ${fmtU(+t.wid)}`+(+t.depth?` · ${depthTag(t.depth)} mm deep`:''),t.category,t.board?'Board: '+t.board:''].filter(Boolean)){if(ty>y+chh-3)break;c.text(x+pad,ty,7,fitTxt(ln,7,tw),{gray:.3});ty+=3.3}
+        if(url){pdfQr(c,url,x+cw-pad-qs,y+chh-pad-qs-3,qs);c.text(x+cw-pad-qs/2-txtW('scan for files',4.8)/2,y+chh-pad-.6,4.8,'scan for files',{gray:.4})}
+        else c.text(x+cw-pad,y+chh-pad-.6,5,'not in the online library yet',{gray:.5,right:true})});foot()}
+    else if(pg.kind==='cat'){const t=pg.t;let y=C.y+7;{const url=toolUrl(t,B);if(url&&pdfQr(c,url,C.x+C.w-22,C.y+1,22))c.text(C.x+C.w-11-txtW('scan for files',5.5)/2,C.y+26,5.5,'scan for files',{gray:.4})}c.text(C.x,y,16,fitTxt(t.name,16,C.w-26),{bold:true});y+=6;
       const meta=[t.category,[t.brand,t.model].filter(Boolean).join(' · '),fmtMm(t.len,t.wid)+(+t.clearance?` · clearance ${t.clearance} mm`:'')+(+t.depth?` · pocket ${depthTag(t.depth)} mm deep`:''),t.board?'Board: '+t.board:''].filter(Boolean);
-      for(const m of meta){c.text(C.x,y,9.5,fitTxt(m,9.5,C.w),{gray:.3});y+=4.6}y+=2;
+      for(const m of meta){c.text(C.x,y,9.5,fitTxt(m,9.5,C.w-26),{gray:.3});y+=4.6}y=Math.max(y,C.y+30)+2;
       const ph=o.photos?(photosOf(t).find(p=>p.role==='Product')||photosOf(t)[0]):null,bh=55;
       if(ph){const bytes=b64(ph.src),inf=jpegInfo(bytes);if(inf){const s=Math.min(C.w/inf.w,70/inf.h),w=inf.w*s,h=inf.h*s;c.image(bytes,C.x,y,w,h);y+=h+6}}
       const s=Math.min(C.w/t.len,bh/t.wid,1);c.rect(C.x,y,C.w,bh+8,{fill:.96});c.style(fill);c.shape(rings(t).map(q=>q.map(([a,b])=>[a*s,b*s])),C.x+(C.w-t.len*s)/2,y+4+(bh-t.wid*s)/2,fill);
@@ -1621,9 +1687,9 @@ function pdfRender(plan,o,title){const N=plan.pages.length,canv=[];
       block('Where to buy',(t.links||[]).filter(l=>safeUrl(l.url)).flatMap(l=>wrapTxt(`${l.label||vendorOf(l.url)}: ${l.url}`,8,C.w)),8);foot()}
     canv.push(c)});
   return pdfBytes(canv,title)}
-const pdfOpts=()=>({mode:$('#useFor').value==='catalog'?'cat':'tpl',page:$('#pdfPage').value,big:$('#pdfBig').value,style:$('#pdfStyle').value,labels:$('#pdfLabels').checked,scale:$('#pdfScale').checked,photos:$('#pdfPhotos').checked});
-function pdfUpdate(){const o=pdfOpts(),cat=o.mode==='cat';$('#pdfPage').querySelector('[value=fit]').hidden=cat;if(cat&&o.page==='fit'){$('#pdfPage').value='letter';o.page='letter'}
-  const plan=pdfPlan((o.mode==='cat'?xActive():copies(xList).map(mirT)).map(t=>withDepth(t,0)),o);$('#pdfBigBox').hidden=cat||!plan.over.length;$('#pdfScaleL').hidden=cat;$('#pdfPhotosL').hidden=!cat;$('#pdfLabelsL').hidden=cat;$('#pdfWarn').hidden=cat;
+const pdfOpts=()=>({mode:$('#useFor').value==='catalog'?($('#pdfCat').value==='cat'?'cat':'dir'):'tpl',page:$('#pdfPage').value,big:$('#pdfBig').value,style:$('#pdfStyle').value,labels:$('#pdfLabels').checked,scale:$('#pdfScale').checked,photos:$('#pdfPhotos').checked});
+function pdfUpdate(){const o=pdfOpts(),cat=o.mode!=='tpl';$('#pdfCatBox').hidden=!cat;$('#pdfPage').querySelector('[value=fit]').hidden=cat;if(cat&&o.page==='fit'){$('#pdfPage').value='letter';o.page='letter'}
+  const plan=pdfPlan((cat?xActive():copies(xList).map(mirT)).map(t=>withDepth(t,0)),o);$('#pdfBigBox').hidden=cat||!plan.over.length;$('#pdfScaleL').hidden=cat;$('#pdfPhotosL').hidden=o.mode!=='cat';$('#pdfLabelsL').hidden=cat;$('#pdfWarn').hidden=cat;
   $('#pdfFits').textContent=cat?'':plan.over.length?`Bigger than the page: ${plan.over.join(', ')}.`:o.page==='fit'?'Pages are sized to fit the largest tool.':'All tools fit on the page.';
   $('#pdfSum').textContent=plan.summary;return{plan,o}}
 ['pdfPage','pdfBig','pdfStyle','pdfLabels','pdfScale','pdfPhotos'].forEach(k=>$('#'+k).addEventListener('change',()=>{const e=$('#'+k);LS.set(k,e.type==='checkbox'?e.checked:e.value);pdfUpdate()}));
@@ -1633,7 +1699,7 @@ const USES={laser:{note:'Import the SVG in LightBurn, MillMage, xTool Creative S
   router:{note:'Open the DXF in your CAM software (Fusion, VCarve, Easel, Carbide Create) and add a pocket. The layer name and file name carry the depth. Router pocket G-code is coming soon.',multi:true},
   vinyl:{note:'Import the SVG into your cutter\'s software (Easy Cut Studio, Cricut Design Space, Silhouette Studio). It comes in at true size.',multi:true},
   hand:{note:'Print the template, glue or tape it to the foam, and cut along the line with a Dremel or knife.',multi:false},
-  catalog:{note:'One page per tool with its photo, size and details. Handy for a binder or to share with the team.',multi:false},
+  catalog:{note:'A printable handout: a directory of thumbnails (12 tools per page) or one page per tool with its photo. Each tool has a QR code that opens its page in the online library with its details and cut files.',multi:false},
   files:{note:'Plain true-scale SVG and DXF files in millimeters, or the full package with photos and READMEs.',multi:true}};
 let xList=[],xOnDepth=null,xQty={},xMir={};
 const uF=()=>uOf()[0],rdMm=id=>(+$('#'+id).value||0)*uF(),wrMm=(id,mm)=>{$('#'+id).value=mm===''||mm==null?'':+(+mm/uF()).toFixed(S.units==='mm'?1:S.units==='cm'?2:3)};
@@ -1673,13 +1739,13 @@ function xUpdate(){const u=$('#useFor').value,U=USES[u],cq=['laser','router','vi
   const bh=B.map(([k,l,p])=>`<button data-x="${k}"${p?' class="pri"':''}>${l}</button>`).join('');if($('#xBtns').dataset.h!==bh){$('#xBtns').innerHTML=bh;$('#xBtns').dataset.h=bh}
   if(u==='hand'||u==='catalog')pdfUpdate()}
 function openExport(list,opt={}){list=list.filter(t=>t&&parse(t.pts).length>2);if(!list.length)return;xList=list.map(t=>Object.assign({},t,{len:+t.len,wid:+t.wid,depth:+t.depth||0}));xOnDepth=opt.onDepth||null;
-  $('#useFor').value=LS.get('useFor','');$('#xLay').value=LS.get('xLay',LS.get('useFor','')==='vinyl'?'nest':'zip');xQty={};xMir={};xQtyRender();
+  $('#useFor').value=LS.get('useFor','');$('#pdfCat').value=LS.get('pdfCat','dir');$('#xLay').value=LS.get('xLay',LS.get('useFor','')==='vinyl'?'nest':'zip');xQty={};xMir={};xQtyRender();
   $('#gPow').value=LS.get('gPow',80);$('#gSpd').value=LS.get('gSpd',600);$('#gPass').value=LS.get('gPass',2);
   const d={pdfPage:'letter',pdfBig:'tile',pdfStyle:'line'};for(const k in d)$('#'+k).value=LS.get(k,d[k]);['pdfLabels','pdfScale','pdfPhotos'].forEach(k=>$('#'+k).checked=LS.get(k,true));
   $('#expFor').textContent=xList.length===1?xList[0].name:plural(xList.length,'tool')+' selected';$('#xMsg').textContent='';$('#xDone').hidden=true;xFill();$('#expSheet').classList.add('on')}
 $('#xRoll').addEventListener('change',()=>{const v=$('#xRoll').value;if(v){LS.set('xW',+v);wrMm('xW',+v)}else $('#xW').focus();xUpdate()});
 $('#xUnit').addEventListener('change',()=>setUnits($('#xUnit').value));
-['useFor','xLay','xW','xGap','xLen','xLenMode','xDepth','gPow','gSpd','gPass'].forEach(k=>$('#'+k).addEventListener('change',()=>{LS.set(k,['xW','xGap','xLen','xDepth'].includes(k)?($('#'+k).value===''?'':+rdMm(k).toFixed(2)):$('#'+k).value);
+['useFor','xLay','xW','xGap','xLen','xLenMode','xDepth','gPow','gSpd','gPass','pdfCat'].forEach(k=>$('#'+k).addEventListener('change',()=>{LS.set(k,['xW','xGap','xLen','xDepth'].includes(k)?($('#'+k).value===''?'':+rdMm(k).toFixed(2)):$('#'+k).value);
   if(k==='xDepth'&&xList.length===1){const v=Math.max(0,rdMm('xDepth'));xList[0].depth=v;if(xOnDepth)xOnDepth(v)}xUpdate()}));
 $('#xClose').onclick=()=>$('#expSheet').classList.remove('on');
 $('#xBtns').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const k=b.dataset.x,u=$('#useFor').value,cq=['laser','router','vinyl','hand'].includes(u),XA=xActive(),n=cq?xTotal():XA.length,multi=n>1,lay=$('#xLay').value,sheet=multi&&lay!=='zip',W=Math.max(50,rdMm('xW')||610),gap=Math.max(0,Math.min(50,rdMm('xGap')));let LY=null;const lay1=l=>LY||(LY=sheetLayout(l,W,lay,gap));
@@ -1693,9 +1759,10 @@ $('#xBtns').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if
   const fixed=sheet&&lay==='nest'&&$('#xLenMode').value==='fixed',Hmax=Math.max(20,rdMm('xLen')||914.4),sheetsOf=l=>fixed?nestSheets(l,W,gap,Hmax):[lay1(l)];
   const many=(Ls,base,ext,mkf,mime)=>{if(Ls.length===1)saveFile(`${base}.${ext}`,mkf(Ls[0]),mime);else saveFile(`${base}_${Ls.length}_pieces.zip`,makeZip(Ls.map((L,i)=>({name:`${base}_${i+1}of${Ls.length}.${ext}`,data:mkf(L)}))),'application/zip')};
   const leftTxt=Ls=>{const z=Ls[Ls.length-1]||{};return(z.skip&&z.skip.length?`Too big for this ${fixed?'piece':'width'}, left out: ${z.skip.map(t=>t.name).join(', ')}. `:'')+(z.left&&z.left.length?`Didn't fit in 20 pieces: ${z.left.length} shapes. `:'')};
+  if(k==='pdf'&&u==='catalog'&&!window.qrcode){CAB=null;$('#xMsg').textContent='Preparing QR codes…';loadQr().then(()=>b.click(),()=>{window.qrcode=window.qrcode||null;b.click()});return}
   if(k==='pdf'){$('#xPdf').hidden=false;const{plan,o}=pdfUpdate();const title=multi?plural(n,'tool'):list[0].name;
-    saveFile(`${multi?'shadow_board_'+n+'_tools':slug(list[0].name)}_${o.mode==='cat'?'catalog':'templates'}_${stamp()}.pdf`,new Blob([pdfRender(plan,o,title+(o.mode==='cat'?' · catalog':' · cutting templates'))],{type:'application/pdf'}),'application/pdf');
-    CAB.pages=plan.pages.length;CAB.pageSize=($('#pdfPage').selectedOptions[0]||{}).textContent||o.page;CAB.format='pdf';msg=`Made a PDF: ${plan.summary}`+(o.mode==='cat'?'':' Print at Actual size (100%).')}
+    saveFile(`${multi?'shadow_board_'+n+'_tools':slug(list[0].name)}_${o.mode==='dir'?'directory':o.mode==='cat'?'catalog':'templates'}_${stamp()}.pdf`,new Blob([pdfRender(plan,o,title+(o.mode==='dir'?' · tool directory':o.mode==='cat'?' · catalog':' · cutting templates'))],{type:'application/pdf'}),'application/pdf');
+    CAB.pages=plan.pages.length;CAB.pageSize=($('#pdfPage').selectedOptions[0]||{}).textContent||o.page;CAB.format='pdf';msg=`Made a PDF: ${plan.summary}`+(o.mode!=='tpl'?'':' Print at Actual size (100%).')}
   else if(k==='pkg'){exportPackage(list);msg=`Saved the full package for ${plural(n,'tool')}.`}
   else if(k==='gc'){const pw=+$('#gPow').value||80,sp=+$('#gSpd').value||600,pa=Math.max(1,Math.min(20,+$('#gPass').value||1));
     if(!multi){CAB.dims={w:+list[0].len,h:+list[0].wid};saveFile(tag+'_laser.nc',gcFile(list[0],pw,sp,pa),'text/plain')}else if(sheet){const Ls=sheetsOf(list);if(!Ls.length){CAB=null;$('#xMsg').textContent='None of these shapes fit that size. '+leftTxt([{skip:list}]);return}CAB.dims={w:Ls[0].W,h:fixed?Ls[0].H:Ls.reduce((a,L)=>a+L.H,0),pieces:Ls.length};many(Ls,tag+'_sheet_laser','nc',L=>gcSheetFile(L,pw,sp,pa),'text/plain')}

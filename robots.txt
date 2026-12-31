@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /inbox/
+Disallow: /store/
+
+Sitemap: https://shadow5s.babin.space/sitemap.xml
