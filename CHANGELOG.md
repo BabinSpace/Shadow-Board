@@ -4,6 +4,10 @@ Shadow5S is in beta, so versions start with 0. A new feature raises the middle
 number (0.8 → 0.9). A small fix raises the last number (0.8.0 → 0.8.1).
 The version shows next to the Shadow5S name at the top of the app. The detailed notes are at https://shadow5s.babin.space/versions.html.
 
+## 0.14.0 (Dec 30, 2026)
+- File Cabinet (new Files tab): every file made with Export is kept on the device with a summary (tools and quantities, document size, pieces or pages, settings, who made it and when). Download, share or delete it when you choose.
+- Exports no longer download automatically; an "Also download each file right away" box brings that back.
+
 ## 0.13.0 (Dec 30, 2026)
 - Close gaps in drawn outlines: when a pen outline on the paper has a gap, the app bridges just the gap and fills the shape, instead of tracing the thin pen line. Setting: "Gaps in drawn outlines" (close automatically / leave open). Works in several-tools mode too.
 - Saved tools that look like an open line get a "Close the outline" button in their details, with Undo.
