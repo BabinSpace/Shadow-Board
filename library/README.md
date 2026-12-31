@@ -1,6 +1,6 @@
 # Tool shadow board library
 
-68 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
+69 tools. Outlines are true scale in millimeters with clearance and finger notches included. Synced from the Shadow5S app.
 
 | Tool | Brand | Model | Category | Board | Outline (mm) |
 |---|---|---|---|---|---|
@@ -37,6 +37,7 @@
 | [Screwdriver set, piece 8](tools/Screwdriver_set_piece_8/README.md) |  |  | Hand tools / Screwdrivers |  | 92.9 x 15.3 |
 | [Small dead blow hammer](tools/Small_dead_blow_hammer/README.md) | Gear Wrench | 69-501G | Hand tools / Hammers & mallets |  | 306.3 x 123.1 |
 | [Spreader scraper](tools/Spreader_scraper/README.md) | Hyde |  |  |  | 192.6 x 72.5 |
+| [Star-shaped object](tools/Star_shaped_object/README.md) |  |  | Other |  | 21.4 x 20.0 |
 | [t0001 Pliers](tools/t0001_Pliers/README.md) |  |  | Hand tools / Pliers |  | 159.0 x 106.2 |
 | [t0006 Unidentified tool](tools/t0006_Unidentified_tool/README.md) |  |  |  |  | 291.5 x 129.7 |
 | [t0007 Screwdriver](tools/t0007_Screwdriver/README.md) |  |  | Hand tools / Screwdrivers |  | 221.4 x 34.6 |
