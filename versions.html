@@ -43,16 +43,34 @@
 <div class="box"><p><b>How versions work.</b> Shadow5S is in beta, so versions start with 0. A new feature raises the middle number (0.9 → 0.10). A small fix raises the last number (0.6.0 → 0.6.1). The version your device is running shows next to the Shadow5S name at the top of the app. To update, close and reopen the app twice.</p></div>
 
 <div class="stats">
-<div><b>19</b><span>versions in two weeks</span></div>
+<div><b>20</b><span>versions in two weeks</span></div>
 <div><b>65</b><span>tools in the shared library</span></div>
 <div><b>6</b><span>ways to export (laser, router, vinyl, PDF, catalog, files)</span></div>
 <div><b>Dec 16</b><span>first version, 2026</span></div>
 </div>
 
-<p class="legend">Jump to: <a href="#v0.17.0">0.17</a> · <a href="#v0.16.0">0.16</a> · <a href="#v0.15.0">0.15</a> · <a href="#v0.14.1">0.14.1</a> · <a href="#v0.14.0">0.14</a> · <a href="#v0.13.0">0.13</a> · <a href="#v0.12.0">0.12</a> · <a href="#v0.11.0">0.11</a> · <a href="#v0.10.0">0.10</a> · <a href="#v0.9.0">0.9</a> · <a href="#v0.8.0">0.8</a> · <a href="#v0.7.0">0.7</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6</a> · <a href="#v0.5.0">0.5</a> · <a href="#v0.4.0">0.4</a> · <a href="#v0.3.0">0.3</a> · <a href="#v0.2.0">0.2</a> · <a href="#v0.1.0">0.1</a> · <a href="#next">What's next</a></p>
+<p class="legend">Jump to: <a href="#v0.18.0">0.18</a> · <a href="#v0.17.0">0.17</a> · <a href="#v0.16.0">0.16</a> · <a href="#v0.15.0">0.15</a> · <a href="#v0.14.1">0.14.1</a> · <a href="#v0.14.0">0.14</a> · <a href="#v0.13.0">0.13</a> · <a href="#v0.12.0">0.12</a> · <a href="#v0.11.0">0.11</a> · <a href="#v0.10.0">0.10</a> · <a href="#v0.9.0">0.9</a> · <a href="#v0.8.0">0.8</a> · <a href="#v0.7.0">0.7</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6</a> · <a href="#v0.5.0">0.5</a> · <a href="#v0.4.0">0.4</a> · <a href="#v0.3.0">0.3</a> · <a href="#v0.2.0">0.2</a> · <a href="#v0.1.0">0.1</a> · <a href="#next">What's next</a></p>
 
-<section class="v now" id="v0.17.0">
-<h2>0.17.0 · Search pages and a QR tool directory <span class="tag">Latest</span></h2>
+<section class="v now" id="v0.18.0">
+<h2>0.18.0 · Import scanned PDFs (beta) <span class="tag">Latest</span></h2>
+<p class="when">December 31, 2026</p>
+<div class="why">Shadows drawn on the shop floor were being scanned in stacks. Tracing each sheet with a photo one at a time was slow, and a scanner already keeps true scale.</div>
+<h3>Added</h3>
+<ul>
+<li><b>Import scanned PDF (beta)</b> in the Library (or from the Trace screen): choose a multi-page PDF, one sheet per page. Every separate shape on every page becomes a tool.</li>
+<li>Sizes come from each page's scanned size; pages that aren't a standard paper size are flagged, and you can choose the paper size instead.</li>
+<li>Settings are picked per tool: drawn outlines get no added clearance (the line is the cut), solid tools get 1.5 mm, gaps in pen lines are closed, holes are kept, and smoothing is chosen from how jagged each outline is.</li>
+<li>Optional AI reading of the names written on each page, then a review list to name, untick or keep each tool before anything is saved.</li>
+<li>Every imported tool is tagged <b>PDF import · beta</b>, with the file name and page, in the library, its details, the shared library and its web page.</li>
+</ul>
+<h3>Improved</h3>
+<ul><li><b>Square to long axis</b> now lines each shape up with its tightest-fitting rectangle. Rectangular shapes used to come out slightly tilted, which also made their measured size too big (a 120 × 40 mm bar read 121 × 57 mm; it now reads 120 × 40).</li></ul>
+<h3>Fixed</h3>
+<ul><li>The <b>Close</b> button on a tool's details stopped working in 0.13. It works again.</li></ul>
+</section>
+
+<section class="v" id="v0.17.0">
+<h2>0.17.0 · Search pages and a QR tool directory</h2>
 <p class="when">December 31, 2026</p>
 <div class="why">People searching for an outline of a specific tool couldn't find the library, and shops wanted a printed index of their tools that links back to the files.</div>
 <h3>Easier to find</h3>

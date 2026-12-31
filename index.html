@@ -57,7 +57,7 @@ main{max-width:1240px;margin:0 auto;padding:12px 16px 60px}
 </style>
 <noscript><div style="max-width:760px;margin:24px auto;padding:0 20px;font:16px/1.6 system-ui,sans-serif;color:#e9ecee"><h1>Shadow5S: free shadow board tool tracer</h1><p>Lay a tool on standard paper, take one photo, and Shadow5S traces a true-scale outline for shadow boards and foam tool inserts. Export SVG or DXF for a laser cutter, CNC router or vinyl cutter, laser G-code, or print-and-cut PDF templates. Trace several tools per photo, nest shapes on a vinyl roll, and share outlines in a free community library.</p><p>Shadow5S needs JavaScript. <a href="guide.html" style="color:#fc6434">Read the getting-started guide</a>, <a href="library/" style="color:#fc6434">browse the free tool outline library</a>, or <a href="product/" style="color:#fc6434">learn more</a>.</p></div></noscript>
 <header>
-  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 19V6h13M45 6h13v13M58 45v13H45M19 58H6V45" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="square"/><g transform="rotate(40 32 32)"><rect x="28" y="26" width="8" height="26" rx="4" fill="#fc6434"/><circle cx="32" cy="20" r="12" fill="#fc6434"/><rect x="27.5" y="4" width="9" height="15" fill="#141516"/></g></svg><h1>Shadow<b>5S</b></h1><a class="ver" id="appVer" href="versions.html" target="_blank" rel="noopener" title="Version notes: what's new">v0.17.0</a>
+  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 19V6h13M45 6h13v13M58 45v13H45M19 58H6V45" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="square"/><g transform="rotate(40 32 32)"><rect x="28" y="26" width="8" height="26" rx="4" fill="#fc6434"/><circle cx="32" cy="20" r="12" fill="#fc6434"/><rect x="27.5" y="4" width="9" height="15" fill="#141516"/></g></svg><h1>Shadow<b>5S</b></h1><a class="ver" id="appVer" href="versions.html" target="_blank" rel="noopener" title="Version notes: what's new">v0.18.0</a>
   <button id="btnDemo" class="demo" aria-label="Watch the demo video"><span class="play" aria-hidden="true"></span><span class="dl">Demo</span></button>
   <button class="demo" data-share aria-label="Share the app"><svg class="shico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3" fill="none" stroke-width="2"/></svg><span class="dl">Share</span></button>
   <div class="seg" role="tablist">
@@ -130,6 +130,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
       <div>
         <label for="paper">Paper under the tool</label>
         <select id="paper"></select>
+        <p class="note" style="margin:8px 0 0">Scanned a stack of sheets? <a href="#" id="lnkPdfImp">Import a multi-page PDF (beta)</a>.</p>
         <label for="multiSel" style="margin-top:10px">What's on the paper</label><select id="multiSel"><option value="0">One tool</option><option value="1">Several tools: trace them all</option></select>
       </div>
       <div id="refBox" class="refbox" hidden>
@@ -240,6 +241,7 @@ details[open]>summary .fold{transform:rotate(90deg)}
     <button id="xZip">Export cut files (ZIP)</button>
     <button id="xAll">Back up library</button>
     <label class="btn">Import backup<input type="file" accept=".json,application/json" id="fImport"></label>
+    <button id="btnPdfImp" type="button">Import scanned PDF (beta)</button>
   </div>
   <div class="libtop vrow">
     <div class="seg2" role="group" aria-label="Library view"><button id="vTree" aria-pressed="true">Folders</button><button id="vCards" aria-pressed="false">Cards</button></div>
@@ -297,7 +299,7 @@ details[open]>summary .fold{transform:rotate(90deg)}
   <div id="cartBar" hidden><div class="selin"><b id="cartN"></b><button id="cartClear">Clear</button><button id="cartGo" class="pri">Add to Amazon cart</button></div><p class="msg" id="cartMsg"></p></div>
 </section>
 <footer class="appfoot">
-  <p><b>Free web app</b> for Android, iPhone, iPad and computers. <a href="#" data-install>How to install</a> · <a href="guide.html" target="_blank" rel="noopener">Getting-started guide</a> · <a href="library/" target="_blank" rel="noopener">Tool library</a> · <a href="#" data-share>Share the app</a> · <a href="versions.html" target="_blank" rel="noopener">Version notes (v0.17.0)</a></p>
+  <p><b>Free web app</b> for Android, iPhone, iPad and computers. <a href="#" data-install>How to install</a> · <a href="guide.html" target="_blank" rel="noopener">Getting-started guide</a> · <a href="library/" target="_blank" rel="noopener">Tool library</a> · <a href="#" data-share>Share the app</a> · <a href="versions.html" target="_blank" rel="noopener">Version notes (v0.18.0)</a></p>
   <p>&copy; 2026 BABIN.SPACE. All rights reserved. Shadow5S&trade;, a place for every tool. A BABIN.SPACE product, in beta. As an Amazon Associate I earn from qualifying purchases. · <a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a> · Contact <a href="mailto:shadow5s@babin.space">shadow5s@babin.space</a></p>
 </footer>
 </main>
@@ -323,7 +325,7 @@ textarea.code{font:13px/1.4 ui-monospace,monospace;min-height:160px}
 .sthumb svg{width:100%;height:100%}.sitem h3{margin:0 0 4px;font-size:16px;line-height:1.25}.sitem p{margin:0 0 6px;font-size:14px;color:var(--mute)}
 .sact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.sact a{font-weight:600;font-size:14px}
 .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}.qty button{min-height:36px;min-width:40px;border:0;border-radius:0;padding:0}.qty span{min-width:30px;text-align:center;font-weight:700}
-.qty.on{border-color:var(--red)}.eprev svg{width:100%;max-height:260px;background:#141516;border-radius:12px;margin:6px 0}.fclist{display:grid;gap:10px;margin-top:10px}.fcard{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}.fcard h3{margin:0 0 2px;font-size:16px;word-break:break-all}.fcard .fm{color:var(--mute);font-size:13px;margin:0 0 8px}.fcard dl{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;margin:0 0 8px;font-size:14px}.fcard dt{color:var(--mute)}.fcard dd{margin:0}.fcard details{font-size:14px;margin:0 0 8px}.fcard ul{margin:4px 0 0;padding-left:18px}.fcard .row{margin:0}.mlist{display:grid;gap:8px;margin:8px 0}.mrow{border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center}.mrow.off{opacity:.5}.mrow .mn{font:700 15px 'Inter Tight',sans-serif;background:var(--red);color:#141516;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center}.mrow.off .mn{background:#888}.mrow .mf{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px}.mrow .mf input{min-width:0}.mrow .mi{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}.mrow .mi label{display:flex;gap:6px;align-items:center;margin:0;font-size:13px}@media(max-width:560px){.mrow .mf{grid-template-columns:1fr 1fr}.mrow .mf input:first-child{grid-column:1/-1}}label.chk{display:flex;gap:8px;align-items:center;font-weight:400;margin:8px 0}label.chk input{width:auto}.xqh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.xqty{max-height:210px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:10px}.xqty .qr{display:flex;align-items:center;gap:8px;padding:4px 8px;border-bottom:1px solid var(--line)}.xqty .qr:last-child{border-bottom:0}.xqty .qn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.xqty .qty input{width:46px;min-width:0;text-align:center;border:0;background:transparent;font:inherit;font-weight:600;padding:0;-moz-appearance:textfield}.xqty .qty input::-webkit-inner-spin-button,.xqty .qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.xqh .linkb{background:none;border:0;padding:0;color:var(--redink);font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap;width:auto}.xqty .mirb{width:40px;height:36px;padding:0;border-radius:10px;font-size:18px;flex:0 0 auto}.xqty .mirb[aria-pressed=true]{background:var(--red);color:#141516;border-color:var(--red)}.xqty .mtag{display:none;font-style:normal;font-size:11px;font-weight:600;color:var(--redink);margin-left:6px}.xqty .qr.mir .mtag{display:block;margin:1px 0 0}.nomir .mirb,.nomir .linkb{display:none!important}.xqty .qr.zero .qn{text-decoration:line-through;opacity:.45}.xqty .qr.zero .qty{opacity:.6}#xBtns.dim{opacity:.5}.uin{display:flex;gap:6px}.uin input{flex:1;min-width:0}.uin select{width:auto;flex:0 0 auto}.sown{display:flex;gap:6px;margin-top:6px}.sown button{min-height:32px;font-size:13px;padding:0 10px}
+.qty.on{border-color:var(--red)}.pdfb{display:inline-block;font:600 11px Inter,sans-serif;background:#e7e9ff;color:#2a2f8f;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}.pimp{display:grid;gap:10px;margin:10px 0}.pimp .pg{font:700 14px 'Inter Tight',sans-serif;margin:8px 0 0}.pimp .pi{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px}.pimp .pi.off{opacity:.45}.pimp .pi svg{width:86px;height:60px;background:#141516;border-radius:8px}.pimp .pi input[type=text]{width:100%}.pimp .pi small{display:block;color:var(--mute);font-size:12px;margin-top:3px}.pimp .pi label{display:flex;gap:6px;align-items:center;margin:4px 0 0;font-size:13px}.pimp .pi label input{width:18px;height:18px;flex:0 0 auto;margin:0}#piProg{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0}#piProg i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}.eprev svg{width:100%;max-height:260px;background:#141516;border-radius:12px;margin:6px 0}.fclist{display:grid;gap:10px;margin-top:10px}.fcard{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}.fcard h3{margin:0 0 2px;font-size:16px;word-break:break-all}.fcard .fm{color:var(--mute);font-size:13px;margin:0 0 8px}.fcard dl{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;margin:0 0 8px;font-size:14px}.fcard dt{color:var(--mute)}.fcard dd{margin:0}.fcard details{font-size:14px;margin:0 0 8px}.fcard ul{margin:4px 0 0;padding-left:18px}.fcard .row{margin:0}.mlist{display:grid;gap:8px;margin:8px 0}.mrow{border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center}.mrow.off{opacity:.5}.mrow .mn{font:700 15px 'Inter Tight',sans-serif;background:var(--red);color:#141516;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center}.mrow.off .mn{background:#888}.mrow .mf{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px}.mrow .mf input{min-width:0}.mrow .mi{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}.mrow .mi label{display:flex;gap:6px;align-items:center;margin:0;font-size:13px}@media(max-width:560px){.mrow .mf{grid-template-columns:1fr 1fr}.mrow .mf input:first-child{grid-column:1/-1}}label.chk{display:flex;gap:8px;align-items:center;font-weight:400;margin:8px 0}label.chk input{width:auto}.xqh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.xqty{max-height:210px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:10px}.xqty .qr{display:flex;align-items:center;gap:8px;padding:4px 8px;border-bottom:1px solid var(--line)}.xqty .qr:last-child{border-bottom:0}.xqty .qn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.xqty .qty input{width:46px;min-width:0;text-align:center;border:0;background:transparent;font:inherit;font-weight:600;padding:0;-moz-appearance:textfield}.xqty .qty input::-webkit-inner-spin-button,.xqty .qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.xqh .linkb{background:none;border:0;padding:0;color:var(--redink);font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap;width:auto}.xqty .mirb{width:40px;height:36px;padding:0;border-radius:10px;font-size:18px;flex:0 0 auto}.xqty .mirb[aria-pressed=true]{background:var(--red);color:#141516;border-color:var(--red)}.xqty .mtag{display:none;font-style:normal;font-size:11px;font-weight:600;color:var(--redink);margin-left:6px}.xqty .qr.mir .mtag{display:block;margin:1px 0 0}.nomir .mirb,.nomir .linkb{display:none!important}.xqty .qr.zero .qn{text-decoration:line-through;opacity:.45}.xqty .qr.zero .qty{opacity:.6}#xBtns.dim{opacity:.5}.uin{display:flex;gap:6px}.uin input{flex:1;min-width:0}.uin select{width:auto;flex:0 0 auto}.sown{display:flex;gap:6px;margin-top:6px}.sown button{min-height:32px;font-size:13px;padding:0 10px}
 .soon{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:18px}.soon h3{margin:0 0 6px}.soon p{margin:0;color:var(--mute)}
 #cartBar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--panel);border-top:2px solid var(--red);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 #cartBar .selin{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1100px;margin:0 auto}#cartBar b{margin-right:auto}#cartBar .msg{max-width:1100px;margin:6px auto 0}
@@ -445,6 +447,20 @@ details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[o
 </div></div>
 <div class="sheet" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vCap"><div class="in"><img id="vImg" alt=""><p id="vCap" style="margin:0;font-weight:600"></p><div class="row"><button id="vSave">Download photo</button><button id="vClose" class="pri">Close</button></div></div></div>
 
+<div class="sheet" id="pdfImp" role="dialog" aria-modal="true" aria-labelledby="piTitle"><div class="in">
+  <h2 id="piTitle">Import a scanned PDF <span class="pdfb">beta</span></h2>
+  <p class="note">Scan your shadow sheets (tools or drawn outlines on paper) into one PDF, one sheet per page. Every separate shape on each page becomes a tool. Sizes come from the scanned page size, so use a flatbed or document scanner at 100% (phone scanning apps often resize pages).</p>
+  <div id="piSetup">
+    <label class="btn pri" style="display:block;text-align:center">Choose PDF<input type="file" accept="application/pdf,.pdf" id="piFile"></label>
+    <div class="row"><div><label for="piSize">Page size</label><select id="piSize"><option value="auto">Use the PDF's page size (recommended)</option><option value="letter">Letter 8.5 × 11 in</option><option value="legal">Legal 8.5 × 14 in</option><option value="tabloid">Tabloid 11 × 17 in</option><option value="a4">A4</option><option value="a3">A3</option></select></div>
+      <div><label for="piCat">Category for these tools</label><input id="piCat" list="cats" placeholder="e.g. Shop floor / Station 3"></div></div>
+    <label class="chk"><input type="checkbox" id="piAi"> Read the names written on each page with AI (uses your Claude API key, about a cent per page)</label>
+  </div>
+  <div id="piProg" hidden><i></i></div><p class="msg" id="piMsg"></p>
+  <div id="piList" class="pimp"></div>
+  <div class="row" id="piDone" hidden><button id="piSave" class="pri">Add to library</button><button id="piAgain">Choose another PDF</button></div>
+  <div class="row"><button id="piClose">Close</button></div>
+</div></div>
 <div class="sheet" id="expSheet" role="dialog" aria-modal="true" aria-labelledby="expTitle"><div class="in">
   <h2 id="expTitle" style="margin:0">Export</h2>
   <p class="note" id="expFor"></p>
@@ -477,7 +493,7 @@ details.panel summary h2::after{content:" ▸";color:var(--mute)}details.panel[o
 
 <script>
 {
-const APP_VERSION='0.17.0'; // 0.minor.patch: features bump minor, fixes bump patch. Keep sw.js VERSION in step and add a line to CHANGELOG.md.
+const APP_VERSION='0.18.0'; // 0.minor.patch: features bump minor, fixes bump patch. Keep sw.js VERSION in step and add a line to CHANGELOG.md.
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAPERS={tabloid:[279.4,431.8,'Tabloid 11 × 17 in'],letter:[215.9,279.4,'Letter 8.5 × 11 in'],legal:[215.9,355.6,'Legal 8.5 × 14 in'],a3:[297,420,'A3 297 × 420 mm'],a4:[210,297,'A4 210 × 297 mm']};PAPERS['ref-letter']=[215.9,279.4,'Larger sheet + Letter reference'];PAPERS['ref-a4']=[210,297,'Larger sheet + A4 reference'];
@@ -524,6 +540,9 @@ function rdpOpen(p,eps){const keepF=new Uint8Array(p.length);keepF[0]=keepF[p.le
     if(md>eps){keepF[mi]=1;st.push([a,mi],[mi,b])}}return p.filter((_,i)=>keepF[i])}
 function rdp(p,eps){if(p.length<5)return p;let far=0,md=0;for(let i=1;i<p.length;i++){const d=(p[i][0]-p[0][0])**2+(p[i][1]-p[0][1])**2;if(d>md){md=d;far=i}}
   const a=rdpOpen(p.slice(0,far+1),eps),b=rdpOpen(p.slice(far).concat([p[0]]),eps);return a.slice(0,-1).concat(b.slice(0,-1))}
+// angle that squares a shape up: the tightest-fitting rectangle around it, long side horizontal
+function alignAng(H){if(H.length<3)return 0;let best=Infinity,ang=0;for(let i=0;i<H.length;i++){const[a,b]=H[i],[c,d]=H[(i+1)%H.length],t=Math.atan2(d-b,c-a),co=Math.cos(-t),si=Math.sin(-t);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(const[x,y]of H){const u=x*co-y*si,v=x*si+y*co;if(u<x0)x0=u;if(u>x1)x1=u;if(v<y0)y0=v;if(v>y1)y1=v}const A=(x1-x0)*(y1-y0);if(A<best-1e-9){best=A;ang=(y1-y0)>(x1-x0)?t+Math.PI/2:t}}return ang}
 function chaikin(p,n){for(let k=0;k<n;k++){const q=[];for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];q.push([.75*a[0]+.25*b[0],.75*a[1]+.25*b[1]],[.25*a[0]+.75*b[0],.25*a[1]+.75*b[1]])}p=q}return p}
 function hull(P){const p=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);if(p.length<3)return p;const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
   const lo=[],up=[];for(const q of p){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}
@@ -594,7 +613,8 @@ function runRect(){const q=orderQuad(S.corners);S.corners=q;const L=(a,b)=>Math.
     const x0=Math.max(0,Math.min(pw-2,Math.floor(x))),y0=Math.max(0,Math.min(ph-2,Math.floor(y))),fx=Math.max(0,Math.min(1,x-x0)),fy=Math.max(0,Math.min(1,y-y0)),k=(j*rw+i)*4,p=(y0*pw+x0)*4;
     for(let c=0;c<3;c++){const t=src[p+c]*(1-fx)+src[p+4+c]*fx,bb=src[p+pw*4+c]*(1-fx)+src[p+pw*4+4+c]*fx;o[k+c]=t*(1-fy)+bb*fy}o[k+3]=255}}
   S.rect=out;const rc=document.createElement('canvas');rc.width=rw;rc.height=rh;rc.getContext('2d').putImageData(out,0,0);S.rectCanvas=rc;runBase()}
-function runBase(){const w=S.rw,h=S.rh,d=S.rect.data,ppm=S.ppm,n=w*h;
+// find the ink (tools or pen lines) on a flattened sheet image
+function inkMask(d,w,h,ppm,sens,refMm){const n=w*h;
   const hs=[new Array(256).fill(0),new Array(256).fill(0),new Array(256).fill(0)];let cnt=0;const a=Math.round(3*ppm),b=Math.round(12*ppm);
   for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2){const e=Math.min(x,y,w-1-x,h-1-y);if(e<a||e>b)continue;const k=(y*w+x)*4;hs[0][d[k]]++;hs[1][d[k+1]]++;hs[2][d[k+2]]++;cnt++}
   const med=hs.map(H=>{let s=0;for(let i=0;i<256;i++){s+=H[i];if(s>=cnt/2)return i}return 255});
@@ -602,11 +622,13 @@ function runBase(){const w=S.rw,h=S.rh,d=S.rect.data,ppm=S.ppm,n=w*h;
   for(let pass=0;pass<2;pass++){const t=new Float32Array(n);for(let y=0;y<h;y++)for(let x=0;x<w;x++){let s=0,c=0;for(let k=-1;k<=1;k++){const xx=x+k;if(xx>=0&&xx<w){s+=dm[y*w+xx];c++}}t[y*w+x]=s/c}
     for(let y=0;y<h;y++)for(let x=0;x<w;x++){let s=0,c=0;for(let k=-1;k<=1;k++){const yy=y+k;if(yy>=0&&yy<h){s+=t[yy*w+x];c++}}dm[y*w+x]=s/c}}
   const mg=Math.round(2.5*ppm),hist=new Array(256).fill(0);let tot=0;for(let y=mg;y<h-mg;y++)for(let x=mg;x<w-mg;x++){hist[dm[y*w+x]|0]++;tot++}
-  let t=Math.max(18,otsu(hist,tot));t=Math.max(4,Math.min(250,t*(1-S.sens/100)));
+  let t=Math.max(18,otsu(hist,tot));t=Math.max(4,Math.min(250,t*(1-sens/100)));
   let m=new Uint8Array(n);for(let y=mg;y<h-mg;y++)for(let x=mg;x<w-mg;x++)m[y*w+x]=dm[y*w+x]>t?1:0;
-  if(S.refMm){const R=S.refMm,cx=R.reduce((t,p)=>t+p[0],0)/4,cy=R.reduce((t,p)=>t+p[1],0)/4,E=R.map(([a,b])=>{const dx=a-cx,dy=b-cy,Ln=Math.hypot(dx,dy)||1;return[(a+dx/Ln*7)*ppm,(b+dy/Ln*7)*ppm]});
+  if(refMm){const R=refMm,cx=R.reduce((t,p)=>t+p[0],0)/4,cy=R.reduce((t,p)=>t+p[1],0)/4,E=R.map(([a,b])=>{const dx=a-cx,dy=b-cy,Ln=Math.hypot(dx,dy)||1;return[(a+dx/Ln*7)*ppm,(b+dy/Ln*7)*ppm]});
     const xs=E.map(p=>p[0]),ys=E.map(p=>p[1]);for(let y=Math.max(0,Math.floor(Math.min(...ys)));y<Math.min(h,Math.ceil(Math.max(...ys)));y++)for(let x=Math.max(0,Math.floor(Math.min(...xs)));x<Math.min(w,Math.ceil(Math.max(...xs)));x++){let ok=true;for(let k=0;k<4;k++){const[a1,b1]=E[k],[a2,b2]=E[(k+1)%4];if((a2-a1)*(y-b1)-(b2-b1)*(x-a1)<0){ok=false;break}}if(ok)m[y*w+x]=0}}
-  m=erode(dilate(m,w,h,2),w,h,2);const{lab,sizes}=label(m,w,h);let id=0;
+  return erode(dilate(m,w,h,2),w,h,2)}
+function runBase(){const w=S.rw,h=S.rh,ppm=S.ppm,n=w*h;
+  let m=inkMask(S.rect.data,w,h,ppm,S.sens,S.refMm);const{lab,sizes}=label(m,w,h);let id=0;
   if(S.multiOn){S.base=null;S.pts=null;S.outlineMm=null;S.multi=multiDetect(lab,sizes,w,h,ppm);multiFinalAll();$('#msg').textContent=S.multi.length?'':S.sample?'':'No tools found on the paper. Try raising sensitivity or retaking the photo.';return}
   if(S.pick){const px=Math.round(S.pick[0]*ppm),py=Math.round(S.pick[1]*ppm);let bd=1e9;const R=Math.round(10*ppm);
     for(let y=Math.max(0,py-R);y<Math.min(h,py+R);y++)for(let x=Math.max(0,px-R);x<Math.min(w,px+R);x++){const l=lab[y*w+x];if(l){const dd=(x-px)**2+(y-py)**2;if(dd<bd){bd=dd;id=l}}}}
@@ -632,7 +654,7 @@ function runFinal(){if(S.multiOn){multiFinalAll();return}if(!S.base){S.pts=null;
     for(let l=1;l<hl.sizes.length&&hm.length<40;l++){if(hl.sizes[l]<60*ppm*ppm)continue;let q=trace(keep(hl.lab,l),w,h);if(q.length<3)continue;q=chaikin(rdp(q,.8),S.smooth);hm.push(q.map(([x,y])=>[x/ppm,y/ppm]))}}
   S.holesMm=hm;
   const H=hull(mm);let md=0,A=H[0],B=H[0];for(let i=0;i<H.length;i++)for(let j=i+1;j<H.length;j++){const d=(H[i][0]-H[j][0])**2+(H[i][1]-H[j][1])**2;if(d>md){md=d;A=H[i];B=H[j]}}
-  const ang=S.align?Math.atan2(B[1]-A[1],B[0]-A[0]):0,co=Math.cos(-ang),si=Math.sin(-ang);
+  const ang=S.align?alignAng(H):0,co=Math.cos(-ang),si=Math.sin(-ang);
   const rot=r=>r.map(([x,y])=>[x*co-y*si,x*si+y*co]);let q=rot(mm);const minx=Math.min(...q.map(v=>v[0])),miny=Math.min(...q.map(v=>v[1]));q=q.map(([x,y])=>[x-minx,y-miny]);
   S.holesPts=hm.map(r=>rot(r).map(([x,y])=>[x-minx,y-miny]));S.pts=q;S.len=Math.max(...q.map(v=>v[0]));S.wid=Math.max(...q.map(v=>v[1]));
   let bx0=w,by0=h,bx1=0,by1=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(S.base[y*w+x]){if(x<bx0)bx0=x;if(x>bx1)bx1=x;if(y<by0)by0=y;if(y>by1)by1=y}S.bbox=[bx0,by0,bx1,by1];
@@ -675,6 +697,66 @@ $('#fcList').addEventListener('click',async e=>{const b=e.target.closest('[data-
 $('#myName').value=who();$('#myName').addEventListener('change',e=>{LS.set('myName',e.target.value.trim())});
 $('#autoDl').checked=LS.get('autoDl',false);$('#autoDl').onchange=e=>LS.set('autoDl',e.target.checked);
 let lastFiles=[];$('#xDl').onclick=()=>lastFiles.forEach(r=>dlBlob(r.name,r.blob));$('#xCab').onclick=()=>{$('#expSheet').classList.remove('on');show('files')};
+/* ---------- import a scanned multi-page PDF (beta) ---------- */
+let pdfjsP=null;const PJ='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+function loadPdfJs(){return pdfjsP||(pdfjsP=new Promise((res,rej)=>{if(window.pdfjsLib)return res(window.pdfjsLib);const sc=document.createElement('script');sc.src=PJ+'pdf.min.js';
+  sc.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.js';res(window.pdfjsLib)};sc.onerror=()=>{pdfjsP=null;rej(new Error('The PDF reader could not load. Check your internet connection.'))};document.head.appendChild(sc)}))}
+const PI_SIZES={letter:[215.9,279.4],legal:[215.9,355.6],tabloid:[279.4,431.8],a4:[210,297],a3:[297,420]};
+const perim=p=>p.reduce((a,q,i)=>a+Math.hypot(q[0]-p[(i+1)%p.length][0],q[1]-p[(i+1)%p.length][1]),0);
+// trace every tool on one flattened page, picking clearance and smoothing per tool
+function traceSheet(img,w,h,ppm){const keepS={ppm:S.ppm,clr:S.clr,smooth:S.smooth,notches:S.notches,multi:S.multi,keepHoles:S.keepHoles,closeGaps:S.closeGaps,align:S.align};
+  try{Object.assign(S,{ppm,notches:[],multi:[],keepHoles:1,closeGaps:1,align:1});const m=inkMask(img.data,w,h,ppm,0,null),{lab,sizes}=label(m,w,h),L=multiDetect(lab,sizes,w,h,ppm),out=[];
+    for(const T of L){S.clr=T.line?0:1.5;S.smooth=1;if(!multiFinal(T))continue;const p1=perim(T.outlineMm),p4=perim(chaikin(T.outlineMm,4)),lvl=p1/p4>1.08?3:2;S.smooth=lvl;if(!multiFinal(T))continue;
+      out.push({pts:T.pts,holesPts:T.holesPts,len:T.len,wid:T.wid,bbox:T.bbox,line:T.line,gap:T.gap,clr:S.clr,smooth:lvl})}return out}
+  finally{Object.assign(S,keepS)}}
+function cropOf(cv,bb,ppm,max){const pad=5*ppm,[a,b,c,d]=bb,x=Math.max(0,a-pad),y=Math.max(0,b-pad),w=Math.min(cv.width,c+pad)-x,h=Math.min(cv.height,d+pad)-y,sc=Math.min(1,max/Math.max(w,h)),k=document.createElement('canvas');
+  k.width=Math.max(1,Math.round(w*sc));k.height=Math.max(1,Math.round(h*sc));k.getContext('2d').drawImage(cv,x,y,w,h,0,0,k.width,k.height);return k}
+// ask Claude to read the label next to each numbered box on a page image
+async function aiLabelsFor(src,boxes){const sc=Math.min(1,1568/Math.max(src.width,src.height)),k=document.createElement('canvas');k.width=Math.round(src.width*sc);k.height=Math.round(src.height*sc);
+  const g=k.getContext('2d');g.drawImage(src,0,0,k.width,k.height);g.lineWidth=Math.max(2,k.width/400);const fs=Math.round(k.width/28);g.font=`bold ${fs}px sans-serif`;
+  boxes.forEach(({n,b:[a,c,d,e]})=>{g.strokeStyle='#e00000';g.strokeRect(a*sc,c*sc,(d-a)*sc,(e-c)*sc);const tx=a*sc,ty=Math.max(fs,c*sc-4);g.fillStyle='#e00000';g.fillRect(tx-2,ty-fs,fs*(String(n).length*.7+.6),fs+4);g.fillStyle='#fff';g.fillText(String(n),tx+2,ty)});
+  const prompt=`This image shows a sheet of paper with ${boxes.length>1?boxes.length+' tools or tool outlines, each':'a tool or tool outline'} marked by a numbered red box. People often write the tool's name, size, brand or part number on the paper next to or inside the tool.
+For each numbered box, read any handwritten or printed text that belongs to that tool (usually the nearest writing), and identify the tool from its shape and that text.
+Reply with ONLY a JSON array, one object per box, no other text:
+[{"n":1,"label":"the text exactly as written, or empty","name":"short tool name with size, e.g. Clevis 1/2 in","brand":"","model":"","category":"folder path joined with ' / ', e.g. Hand tools / Wrenches"}]
+Only fill brand and model when they are written on the paper or printed on the tool. Use "" when unsure.`;
+  const j=await callClaude([{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:k.toDataURL('image/jpeg',.85).split(',')[1]}},{type:'text',text:prompt}]}],false,true);
+  const text=(j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n'),m=text.match(/\[[\s\S]*\]/);if(!m)throw new Error("Claude didn't return labels this time.");return JSON.parse(m[0])}
+let PI={items:[],file:'',busy:false};
+function piOpen(){$('#pdfImp').classList.add('on');$('#piAi').checked=!!LS.get('apiKey','')&&LS.get('piAi',true);$('#piAi').disabled=!LS.get('apiKey','');if(!PI.busy&&!PI.items.length)piReset()}
+function piReset(){PI={items:[],file:'',busy:false};$('#piSetup').hidden=false;$('#piList').innerHTML='';$('#piDone').hidden=true;$('#piProg').hidden=true;$('#piMsg').textContent=LS.get('apiKey','')?'':'Tip: save a Claude API key under Web lookup settings to have names read from the pages.';$('#piFile').value=''}
+$('#btnPdfImp').onclick=piOpen;$('#lnkPdfImp').onclick=e=>{e.preventDefault();piOpen()};$('#piClose').onclick=()=>{if(!PI.busy)$('#pdfImp').classList.remove('on')};$('#piAgain').onclick=piReset;$('#piAi').onchange=e=>LS.set('piAi',e.target.checked);
+$('#piFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;PI.busy=true;PI.items=[];PI.file=f.name.replace(/[^\w .()-]+/g,'_').slice(0,80);$('#piSetup').hidden=true;$('#piProg').hidden=false;$('#piList').innerHTML='';
+  const prog=(i,N,t)=>{$('#piProg i').style.width=(100*i/N)+'%';$('#piMsg').textContent=t};const warn=[],useAi=$('#piAi').checked&&!!LS.get('apiKey','');
+  try{prog(0,1,'Opening the PDF…');const lib=await loadPdfJs(),doc=await lib.getDocument({data:await f.arrayBuffer()}).promise,N=Math.min(doc.numPages,60);
+    for(let pn=1;pn<=N;pn++){prog(pn-1,N,`Tracing page ${pn} of ${N}…`);const page=await doc.getPage(pn),vp1=page.getViewport({scale:1});let wMm=vp1.width/72*25.4,hMm=vp1.height/72*25.4;
+      const fix=$('#piSize').value;if(fix!=='auto'){const[a,b]=PI_SIZES[fix];[wMm,hMm]=wMm>hMm?[b,a]:[a,b]}
+      else{const std=Object.values(PI_SIZES).some(([a,b])=>[[a,b],[b,a]].some(([x,y])=>Math.abs(x-wMm)/x<.03&&Math.abs(y-hMm)/y<.03));if(!std)warn.push(pn)}
+      const ppm=Math.min(6,4200/Math.max(wMm,hMm)),vp=page.getViewport({scale:ppm*72/25.4}),cv=document.createElement('canvas');cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);
+      const g=cv.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);await page.render({canvasContext:g,viewport:vp}).promise;await new Promise(r=>setTimeout(r,0));
+      const found=traceSheet(g.getImageData(0,0,cv.width,cv.height),cv.width,cv.height,cv.width/wMm);
+      found.forEach((T,i)=>{T.page=pn;T.n=i+1;T.include=true;T.name='';T.brand='';T.model='';T.label='';const k=cropOf(cv,T.bbox,cv.width/wMm,900);T.photo=k.toDataURL('image/jpeg',.8);const th=cropOf(cv,T.bbox,cv.width/wMm,360);T.thumb=th.toDataURL('image/jpeg',.72)});
+      if(useAi&&found.length){prog(pn-.5,N,`Reading the names on page ${pn} of ${N}…`);try{const arr=await aiLabelsFor(cv,found.map(T=>({n:T.n,b:T.bbox}))),str=v=>typeof v==='string'?v.trim().slice(0,200):'';
+          arr.forEach(o=>{const T=found.find(t=>t.n===+o.n);if(!T)return;T.label=str(o.label);T.name=str(o.name);T.brand=str(o.brand);T.model=str(o.model);T.cat=str(o.category)})}catch(err){warn.push('AI: '+apiErr(err))}}
+      PI.items.push(...found);piRender();cv.width=cv.height=0}
+    prog(1,1,`Found ${plural(PI.items.length,'tool')} on ${plural(N,'page')}.`+(doc.numPages>N?` Only the first ${N} pages were read.`:'')+(warn.filter(x=>typeof x==='number').length?` Page ${warn.filter(x=>typeof x==='number').join(', ')} ${warn.filter(x=>typeof x==='number').length>1?'are':'is'} not a standard paper size, so sizes there may be off. Pick the paper size above and import again if so.`:'')+warn.filter(x=>typeof x==='string').slice(0,1).map(x=>' '+x).join(''));
+    $('#piDone').hidden=!PI.items.length}
+  catch(err){$('#piMsg').textContent=(err&&err.message)||'This PDF could not be read.';$('#piSetup').hidden=false}
+  PI.busy=false};
+function piRender(){let last=0;$('#piList').innerHTML=PI.items.map((T,i)=>{const head=T.page!==last?`<p class="pg">Page ${T.page}</p>`:'';last=T.page;
+    const set=[T.line?'drawn outline, no added clearance':'solid tool, 1.5 mm clearance',['','','smoothing medium','smoothing strong'][T.smooth]||'',T.gap?`closed a ${T.gap} mm gap`:'',T.holesPts.length?plural(T.holesPts.length,'hole'):''].filter(Boolean).join(' · ');
+    return head+`<div class="pi${T.include?'':' off'}" data-pi="${i}">${shapeInline({len:T.len,wid:T.wid,pts:ser(T.pts),holes:serHoles(T.holesPts),name:T.name||'tool'})}<div><input type="text" data-pk="name" placeholder="Page ${T.page} tool ${T.n} name" value="${esc(T.name)}" aria-label="Name for page ${T.page} tool ${T.n}">
+      <small>${fmt(T.len)} × ${fmtU(T.wid)} · ${esc(set)}${T.label?` · label “${esc(T.label)}”`:''}</small><label><input type="checkbox" data-pc ${T.include?'checked':''}> Add to library</label></div></div>`}).join('');
+  const n=PI.items.filter(T=>T.include).length;$('#piSave').textContent=n?`Add ${plural(n,'tool')} to library`:'Add to library'}
+$('#piList').addEventListener('input',e=>{const r=e.target.closest('[data-pi]');if(r&&e.target.dataset.pk)PI.items[+r.dataset.pi][e.target.dataset.pk]=e.target.value});
+$('#piList').addEventListener('change',e=>{if(!e.target.hasAttribute('data-pc'))return;const r=e.target.closest('[data-pi]');PI.items[+r.dataset.pi].include=e.target.checked;r.classList.toggle('off',!e.target.checked);const n=PI.items.filter(T=>T.include).length;$('#piSave').textContent=n?`Add ${plural(n,'tool')} to library`:'Add to library'});
+$('#piSave').onclick=async()=>{const sel=PI.items.filter(T=>T.include);if(!sel.length){$('#piMsg').textContent='Tick at least one tool.';return}$('#piSave').disabled=true;let n=0;const now=Date.now(),cat=$('#piCat').value.trim();
+  try{for(const T of sel){await store.put({id:newId(),name:(T.name||'').trim()||`${PI.file.replace(/\.pdf$/i,'')} p${T.page} #${T.n}`,brand:T.brand||'',model:T.model||'',category:cat||T.cat||'',board:'',
+      desc:(T.label?'Label on the scanned sheet: '+T.label+'. ':'')+`Traced automatically from a scanned PDF (beta): ${T.line?'drawn outline, no added clearance':'solid tool, 1.5 mm clearance'}.`,specs:'',
+      pts:ser(T.pts),holes:serHoles(T.holesPts),len:+T.len.toFixed(2),wid:+T.wid.toFixed(2),depth:0,clearance:T.clr,notches:0,paper:'scanned PDF',source:`PDF upload (beta) · ${PI.file} · page ${T.page}`,
+      thumb:T.thumb,photos:[{id:pid(),role:'Trace sheet',src:T.photo,added:now}],links:[],created:now,updated:now});n++}
+    await reload();markDirty();$('#piMsg').textContent=`Added ${plural(n,'tool')} to the library, marked "PDF import · beta".`;PI.items=[];$('#piList').innerHTML='';$('#piDone').hidden=true;$('#piSetup').hidden=false;show('library')}
+  catch(err){$('#piMsg').textContent=(n?`Added ${n}, then stopped: `:'Not added: ')+((err&&err.message)||'try again.')}$('#piSave').disabled=false};
 /* ---------- several tools on one sheet ---------- */
 // every separate shape big enough to be a tool becomes its own outline; shapes inside another shape stay as its holes
 function multiDetect(lab,sizes,w,h,ppm){const L=sizes.length,x0=new Int32Array(L).fill(w),y0=new Int32Array(L).fill(h),x1=new Int32Array(L).fill(-1),y1=new Int32Array(L).fill(-1);
@@ -693,7 +775,7 @@ function multiDetect(lab,sizes,w,h,ppm){const L=sizes.length,x0=new Int32Array(L
   // keep paper order: top to bottom, then left to right
   top.sort((a,b)=>Math.abs(a.bb[1]-b.bb[1])<20*ppm?a.bb[0]-b.bb[0]:a.bb[1]-b.bb[1]);
   const old=S.multi||[];
-  return top.map((c,i)=>{const T={n:i+1,ox:c.ox,oy:c.oy,cw:c.cw,ch:c.ch,base:multiBase(c,ppm),gap:c.gap,include:true,name:'',brand:'',model:'',label:''};
+  return top.map((c,i)=>{const T={n:i+1,ox:c.ox,oy:c.oy,cw:c.cw,ch:c.ch,base:multiBase(c,ppm),gap:c.gap,line:c.ink<c.fa*.3,include:true,name:'',brand:'',model:'',label:''};
     const prev=old.find(o=>Math.abs(o.ox-c.ox)<4*ppm&&Math.abs(o.oy-c.oy)<4*ppm);if(prev){['include','name','brand','model','label'].forEach(k=>T[k]=prev[k])}return T})}
 function multiBase(c,ppm){const{cw,ch,sub,comp,F,l}=c,n=cw*ch;if(!S.keepHoles)return F;const minH=12*ppm*ppm;let H0=null;
   if(c.ink<c.fa*.3){const cnt=new Map(),out=new Set();for(let i=0;i<n;i++){const v=sub[i];if(v&&v!==l){cnt.set(v,(cnt.get(v)||0)+1);if(!F[i])out.add(v)}}
@@ -709,7 +791,7 @@ function multiFinal(T){const ppm=S.ppm,{cw,ch,ox,oy}=T;let m=dilate(T.base,cw,ch
   {const F=fillHoles(m,cw,ch),E=new Uint8Array(cw*ch);for(let i=0;i<E.length;i++)E[i]=F[i]&&!m[i]?1:0;const hl=label(E,cw,ch);
     for(let l=1;l<hl.sizes.length&&hm.length<40;l++){if(hl.sizes[l]<60*ppm*ppm)continue;let q=trace(keep(hl.lab,l),cw,ch);if(q.length<3)continue;hm.push(chaikin(rdp(q,.8),S.smooth).map(toMm))}}
   const H=hull(mm);let md=0,A=H[0],B=H[0];for(let i=0;i<H.length;i++)for(let j=i+1;j<H.length;j++){const d=(H[i][0]-H[j][0])**2+(H[i][1]-H[j][1])**2;if(d>md){md=d;A=H[i];B=H[j]}}
-  const ang=S.align?Math.atan2(B[1]-A[1],B[0]-A[0]):0,co=Math.cos(-ang),si=Math.sin(-ang),rot=q=>q.map(([x,y])=>[x*co-y*si,x*si+y*co]);
+  const ang=S.align?alignAng(H):0,co=Math.cos(-ang),si=Math.sin(-ang),rot=q=>q.map(([x,y])=>[x*co-y*si,x*si+y*co]);
   let q=rot(mm);const minx=Math.min(...q.map(v=>v[0])),miny=Math.min(...q.map(v=>v[1]));q=q.map(([x,y])=>[x-minx,y-miny]);
   let bx0=cw,by0=ch,bx1=0,by1=0;for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)if(T.base[y*cw+x]){if(x<bx0)bx0=x;if(x>bx1)bx1=x;if(y<by0)by0=y;if(y>by1)by1=y}
   Object.assign(T,{outlineMm:mm,holesMm:hm,pts:q,holesPts:hm.map(r=>rot(r).map(([x,y])=>[x-minx,y-miny])),len:Math.max(...q.map(v=>v[0])),wid:Math.max(...q.map(v=>v[1])),bbox:[bx0+ox,by0+oy,bx1+ox,by1+oy]});return true}
@@ -939,7 +1021,7 @@ function buildTree(list){const root={kids:new Map(),tools:[],n:0};
   for(const t of list){let segs=splitPath(groupVal(t));if(!segs.length)segs=['Unsorted'];let node=root;root.n++;
     for(const s of segs){const key=[...node.kids.keys()].find(k=>k.toLowerCase()===s.toLowerCase())||s;if(!node.kids.has(key))node.kids.set(key,{kids:new Map(),tools:[],n:0});node=node.kids.get(key);node.n++}
     node.tools.push(t)}return root}
-const toolRow=t=>(selMode?`<label class="trow"><input type="checkbox" class="selbox" data-sel="${esc(t.id)}"${selSet.has(t.id)?' checked':''} aria-label="Select ${esc(t.name)}">`:`<button class="trow" data-id="${esc(t.id)}">`)+`<span class="mini">${shapeSvg(t)}</span><span class="tinfo"><b>${esc(t.name)}${toolAsin(t)?'<span class="amz">On Amazon</span>':''}</b><small>${esc([t.brand,t.model].filter(Boolean).join(' · '))}${t.brand||t.model?' · ':''}${dimTxt(t)}${groupBy!=='board'&&t.board?' · '+esc(t.board):''}</small></span>`+(selMode?'</label>':'</button>');
+const toolRow=t=>(selMode?`<label class="trow"><input type="checkbox" class="selbox" data-sel="${esc(t.id)}"${selSet.has(t.id)?' checked':''} aria-label="Select ${esc(t.name)}">`:`<button class="trow" data-id="${esc(t.id)}">`)+`<span class="mini">${shapeSvg(t)}</span><span class="tinfo"><b>${esc(t.name)}${toolAsin(t)?'<span class="amz">On Amazon</span>':''}${t.source?'<span class="pdfb">PDF import · beta</span>':''}</b><small>${esc([t.brand,t.model].filter(Boolean).join(' · '))}${t.brand||t.model?' · ':''}${dimTxt(t)}${groupBy!=='board'&&t.board?' · '+esc(t.board):''}</small></span>`+(selMode?'</label>':'</button>');
 function treeHtml(node,prefix,force){return[...node.kids.entries()].sort((a,b)=>a[0]==='Unsorted'?1:b[0]==='Unsorted'?-1:nat(a[0],b[0])).map(([name,k])=>{
   const p=prefix?prefix+' / '+name:name,key=groupBy+':'+p,open=force||openSet.has(key);
   return`<details data-p="${esc(key)}"${open?' open':''}><summary>${selMode?`<input type="checkbox" class="selbox" data-fsel aria-label="Select everything in ${esc(name)}">`:''}<span class="fold" aria-hidden="true"></span><span class="fname">${esc(name)}</span><span class="cnt">${k.n}</span></summary><div class="sub">${treeHtml(k,p,force)}${k.tools.sort(byName).map(toolRow).join('')}</div></details>`}).join('')}
@@ -959,7 +1041,7 @@ function renderLib(){$('#libCount').textContent=tools.length?'('+tools.length+')
   if(!list.length){g.innerHTML='<p class="note">No tools match.</p>';return}
   lastList=list;if(libView==='tree'){g.innerHTML=treeHtml(buildTree(list),'',!!q);updateSel();return}
   g.innerHTML=list.map(t=>{const ph=photosOf(t),prod=ph.find(p=>p.role==='Product'),nl=(t.links||[]).length;
-    return(selMode?`<label class="card"><input type="checkbox" class="selbox" data-sel="${esc(t.id)}"${selSet.has(t.id)?' checked':''} aria-label="Select ${esc(t.name)}">`:`<button class="card" data-id="${esc(t.id)}">`)+`<div class="foam">${shapeSvg(t)}</div>${prod?`<img class="pic" src="${prod.src}" alt="">`:''}<div class="meta"><h3>${esc(t.name)}${toolAsin(t)?'<span class="amz">On Amazon</span>':''}</h3><p>${esc([t.brand,t.model].filter(Boolean).join(' · ')||joinPath(splitPath(t.category)))}</p><p>${dimTxt(t)}${t.board?' · '+esc(t.board):''}</p><p>${plural(ph.length,'photo')} · ${plural(nl,'link')}</p></div>`+(selMode?'</label>':'</button>')}).join('');updateSel()}
+    return(selMode?`<label class="card"><input type="checkbox" class="selbox" data-sel="${esc(t.id)}"${selSet.has(t.id)?' checked':''} aria-label="Select ${esc(t.name)}">`:`<button class="card" data-id="${esc(t.id)}">`)+`<div class="foam">${shapeSvg(t)}</div>${prod?`<img class="pic" src="${prod.src}" alt="">`:''}<div class="meta"><h3>${esc(t.name)}${toolAsin(t)?'<span class="amz">On Amazon</span>':''}${t.source?'<span class="pdfb">PDF import · beta</span>':''}</h3><p>${esc([t.brand,t.model].filter(Boolean).join(' · ')||joinPath(splitPath(t.category)))}</p><p>${dimTxt(t)}${t.board?' · '+esc(t.board):''}</p><p>${plural(ph.length,'photo')} · ${plural(nl,'link')}</p></div>`+(selMode?'</label>':'</button>')}).join('');updateSel()}
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.c;renderLib()};
 $('#q').oninput=renderLib;
 $('#grid').onclick=e=>{if(selMode)return;const c=e.target.closest('.card,.trow');if(c&&c.dataset.id)openDetail(c.dataset.id)};
@@ -979,7 +1061,7 @@ function openDetail(id,note){const t=tools.find(x=>x.id===id);if(!t)return;W=JSO
   if(!Array.isArray(W.links))W.links=[];if(W.specs==null)W.specs='';
   $('#detailIn').innerHTML=`<div class="dhead"><h2 id="dTitle">${esc(W.name)}</h2><button id="dClose">Close</button></div>
   <div class="foam">${shapeSvg(W)}</div>
-  <div class="dims">${dimTxt(W)} <small>· clearance ${esc(W.clearance??'')} mm${W.notches?' · '+esc(W.notches)+' notch'+(W.notches>1?'es':''):''}</small></div>
+  <div class="dims">${dimTxt(W)} <small>· clearance ${esc(W.clearance??'')} mm${W.notches?' · '+esc(W.notches)+' notch'+(W.notches>1?'es':''):''}</small></div>${W.source?`<p class="note"><span class="pdfb">PDF import · beta</span> ${esc(W.source)}. Check its size and outline before cutting.</p>`:''}
   <p class="msg" id="dMsg">${esc(note||'')}</p>
   <h3>Photos</h3><div class="gal" id="gal"></div>
   <div class="row"><div><label for="dRole">Add as</label><select id="dRole">${ROLES.map(r=>`<option>${esc(r)}</option>`).join('')}</select></div>
@@ -994,7 +1076,7 @@ function openDetail(id,note){const t=tools.find(x=>x.id===id);if(!t)return;W=JSO
   <div><label for="d_specs">Specs and part numbers (one per line)</label><textarea id="d_specs" data-k="specs" rows="4" placeholder="Length: 10 in&#10;Drive: 3/8 in&#10;Grainger: 55WR56"></textarea></div>
   <p class="note" id="dSaved">Changes save automatically.</p>
   ${!W.fromRepo||shareState(W)==='approved'?`<h3>Community library</h3><p class="shst${shareState(W)==='approved'?' ok':''}">${esc(SHARE_TXT[shareState(W)])}</p>${W.fromRepo?'':`<div class="row"><button id="dShare">${shareState(W)==='pending'?'Share again':'Share to the community library'}</button></div>`}`:''}
-  <h3>Edit outline</h3>${looksOpen(W)?`<p class="note" id="dCloseNote">This outline looks like a drawn line that never closed, so it would cut as a thin line instead of a pocket.</p><div class="row"><button id="dClose" class="pri">Close the outline</button></div>`:''}
+  <h3>Edit outline</h3>${looksOpen(W)?`<p class="note" id="dCloseNote">This outline looks like a drawn line that never closed, so it would cut as a thin line instead of a pocket.</p><div class="row"><button id="dCloseLine" class="pri">Close the outline</button></div>`:''}
   <div class="sl"><label for="eSm">Smoother</label><output id="oeSm"></output><input type="range" id="eSm" min="0" max="5" step="1" value="0"></div>
   <div class="sl"><label for="eCl">Clearance (looser + / tighter −)</label><output id="oeCl"></output><input type="range" id="eCl" min="-3" max="6" step="0.25" value="0"></div>
   <div id="ePrev" class="eprev"></div><p class="note" id="eMsg">Move a slider to preview. Gray is the current outline, orange is the new one.</p>
@@ -1016,7 +1098,7 @@ function openDetail(id,note){const t=tools.find(x=>x.id===id);if(!t)return;W=JSO
   if($('#dShare'))$('#dShare').onclick=()=>openContribute(W.id);
   $('#dCart').onclick=()=>{const a=toolAsin(W);if(!a)return;const c=cart();cartSet(a,[W.brand,W.model].filter(Boolean).join(' ')||W.name,((c[a]||{}).q||0)+1);$('#dMsg').textContent='Added to your Amazon cart list. Open the Store tab to send it to Amazon.'};
   $('#dExport').onclick=()=>openExport([rec()],{onDepth:v=>{W.depth=v;$('#d_depth').value=v||'';$('#dSaved').textContent='Saving…';persist()}});
-  if($('#dClose'))$('#dClose').onclick=async()=>{const r=closeSaved(W);if(!r){$('#dCloseNote').textContent="Couldn't find a gap small enough to close. Retrace it with the gap closed on the paper.";return}
+  if($('#dCloseLine'))$('#dCloseLine').onclick=async()=>{const r=closeSaved(W);if(!r){$('#dCloseNote').textContent="Couldn't find a gap small enough to close. Retrace it with the gap closed on the paper.";return}
     W.prevPts={pts:W.pts,len:W.len,wid:W.wid,holes:W.holes||''};Object.assign(W,r.t);await persist();openDetail(W.id,`Closed a ${r.gap} mm gap. The outline is now a solid pocket.`)};
   if($('#dUnclose'))$('#dUnclose').onclick=async()=>{const p=W.prevPts;Object.assign(W,{pts:p.pts,len:p.len,wid:p.wid,holes:p.holes});if(!W.holes)delete W.holes;delete W.prevPts;await persist();openDetail(W.id,'Put back the outline as it was before the last change.')};
   {const SM=['Off','Light','Medium','Strong','Stronger','Strongest'];let ed=null,tm=0;
@@ -1185,7 +1267,7 @@ function syncNote(t){const el=$('#syncStatus');if(el)el.textContent=t}
 function markDirty(){LS.set('dirty',true);if(gh.token){clearTimeout(syncTimer);syncTimer=setTimeout(()=>pushLibrary(false),20000);syncNote('Changes will sync to GitHub in a moment.')}else syncNote('Saved on this device. Add a GitHub token under GitHub sync to store it in the repo.')}
 function tomb(id){const t=LS.get('tombs',[]);if(!t.includes(id)){t.push(id);LS.set('tombs',t.slice(-2000))}LS.set('lastDel',Date.now())}
 function sanitize(r){const clean={id:/^[A-Za-z0-9_-]{1,60}$/.test(r.id||'')?r.id:newId()};
-  ['name','brand','model','category','board','desc','paper'].forEach(k=>clean[k]=String(r[k]??'').slice(0,2000));clean.specs=String(r.specs??'').slice(0,6000);
+  ['name','brand','model','category','board','desc','paper'].forEach(k=>clean[k]=String(r[k]??'').slice(0,2000));if(r.source)clean.source=String(r.source).slice(0,300);clean.specs=String(r.specs??'').slice(0,6000);
   clean.pts=ser(parse(r.pts));{const h=serHoles(holesOf(r));if(h)clean.holes=h}['len','wid','depth','clearance','notches','created','updated'].forEach(k=>clean[k]=+r[k]||0);
   clean.links=Array.isArray(r.links)?r.links.filter(l=>l&&/^https?:\/\//i.test(l.url||'')).slice(0,60).map(l=>({url:String(l.url).slice(0,2000),label:String(l.label||'').slice(0,120)})):[];
   return clean}
@@ -1196,7 +1278,7 @@ const hx=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 const pageHead=(title,desc,url,img,ld)=>`<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>${hx(title)}</title>\n<meta name="description" content="${hx(desc)}">\n<link rel="canonical" href="${url}">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Shadow5S">\n<meta property="og:title" content="${hx(title)}">\n<meta property="og:description" content="${hx(desc)}">\n<meta property="og:url" content="${url}">\n<meta property="og:image" content="${img}">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="theme-color" content="#141516">\n<link rel="icon" href="${SITE}/icon-192.png">\n<link rel="stylesheet" href="${SITE}/legal.css">\n<style>.prev{background:#141516;border-radius:14px;padding:14px;margin:14px 0}.prev svg{width:100%;max-height:340px;display:block}.dl a{display:inline-block;background:#fc6434;color:#141516;font-weight:700;text-decoration:none;padding:11px 16px;border-radius:12px;margin:4px 8px 4px 0}.dl a.alt{background:#fff;border:1px solid #d5d8dc}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e5e8;padding:7px 6px;text-align:left;vertical-align:top}.ph{max-width:100%;border-radius:12px;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;list-style:none;padding:0}.grid a{display:block;border:1px solid #d5d8dc;border-radius:12px;padding:10px;text-decoration:none;color:inherit;background:#fff}.grid svg{width:100%;height:90px;background:#141516;border-radius:8px}.grid b{display:block;margin-top:6px;font-size:14px}.grid small{color:#6b6f74}</style>\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}<\/script>\n</head>\n<body>\n<header><a href="${SITE}/">Shadow<b>5S</b></a> <small>A BABIN.SPACE product</small></header>\n<main>\n`;
 const pageFoot=`<p class="meta">&copy; ${new Date().getFullYear()} BABIN.SPACE. Shadow5S&trade; is a trademark of BABIN.SPACE. Outlines are true scale in millimeters. <a href="${SITE}/terms.html">Terms</a> · <a href="${SITE}/privacy.html">Privacy</a> · <a href="${SITE}/guide.html">Getting started</a></p>\n</main>\n</body>\n</html>\n`;
 const shapeInline=(t,h)=>{const L=+t.len||1,W=+t.wid||1,m=Math.max(L,W)*.04;return`<svg viewBox="${(-m).toFixed(1)} ${(-m).toFixed(1)} ${(L+2*m).toFixed(1)} ${(W+2*m).toFixed(1)}" role="img" aria-label="Outline of ${hx(t.name)}"${h?` height="${h}"`:''}><path d="${ringsD(rings(t),(x,y)=>x.toFixed(1)+' '+y.toFixed(1))}" fill="#fc6434" fill-rule="evenodd"/></svg>`};
-function toolPage(t,base,pics){const r={len:+t.len,wid:+t.wid},url=`${SITE}/library/tools/${base}/`,bm=[t.brand,t.model].filter(Boolean).join(' '),
+function toolPage(t,base,pics){/* source shown below */const r={len:+t.len,wid:+t.wid},url=`${SITE}/library/tools/${base}/`,bm=[t.brand,t.model].filter(Boolean).join(' '),
   dim=`${r.len.toFixed(1)} × ${r.wid.toFixed(1)} mm (${(r.len/25.4).toFixed(2)} × ${(r.wid/25.4).toFixed(2)} in)`,
   title=`${t.name}${bm?' · '+bm:''} shadow board outline (SVG, DXF) · Shadow5S`.slice(0,110),
   desc=`Free true-scale outline of the ${bm?bm+' ':''}${t.name}, ${dim}, for foam shadow boards and tool drawer inserts. Download SVG or DXF for a laser cutter, CNC router or vinyl cutter.`,
@@ -1210,7 +1292,7 @@ function toolPage(t,base,pics){const r={len:+t.len,wid:+t.wid},url=`${SITE}/libr
 <h1>${hx(t.name)}</h1>\n<p>${hx(bm?bm+' · ':'')}True-scale shadow board outline, ${hx(dim)}. Clearance${t.clearance!=null?` of ${hx(t.clearance)} mm`:''} is already included${+t.notches?`, with ${hx(t.notches)} finger notch${+t.notches>1?'es':''}`:''}.</p>
 <div class="prev">${shapeInline(t)}</div>
 <p class="dl"><a href="${base}_shadow.svg" download>Download SVG</a><a class="alt" href="${base}_shadow.dxf" download>Download DXF</a><a class="alt" href="${SITE}/#library">Open in Shadow5S</a></p>
-<table>${row('Brand',t.brand)}${row('Model / part no.',t.model)}${row('Category',t.category)}${row('Outline size',dim)}${+t.depth?row('Pocket depth',t.depth+' mm'):''}</table>
+<table>${row('Brand',t.brand)}${row('Model / part no.',t.model)}${row('Category',t.category)}${row('Outline size',dim)}${t.source?row('Source',t.source):''}${+t.depth?row('Pocket depth',t.depth+' mm'):''}</table>
 ${t.desc?`<p>${hx(t.desc)}</p>`:''}${specs.length?`<h2>Specs</h2><ul>${specs.map(x=>`<li>${hx(x)}</li>`).join('')}</ul>`:''}
 ${links.length?`<h2>Where to buy</h2><ul>${links.map(l=>{let u=l.url,am=false;try{am=AMZ_HOST.test(new URL(u).hostname)}catch(e){}if(am)u=affUrl(u);return`<li><a href="${hx(u)}" rel="${am?'sponsored ':''}noopener" target="_blank">${hx(l.label||vendorOf(l.url))}</a></li>`}).join('')}</ul>${amz?'<p class="meta">As an Amazon Associate I earn from qualifying purchases.</p>':''}`:''}
 ${pics.length?`<h2>Photos</h2>${pics.slice(0,4).map(p=>`<img class="ph" loading="lazy" src="../../photos/${t.id}/${p.fn}" alt="${hx(t.name+' · '+(p.role||'photo'))}">`).join('')}`:''}

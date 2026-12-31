@@ -4,6 +4,11 @@ Shadow5S is in beta, so versions start with 0. A new feature raises the middle
 number (0.8 → 0.9). A small fix raises the last number (0.8.0 → 0.8.1).
 The version shows next to the Shadow5S name at the top of the app. The detailed notes are at https://shadow5s.babin.space/versions.html.
 
+## 0.18.0 (Dec 31, 2026)
+- Import a scanned PDF (beta): every page of a multi-page scan is traced automatically, every shape becomes a tool, sizes come from the scanned page size, and clearance and smoothing are picked per tool (drawn outlines get no added clearance, solid tools 1.5 mm). Optional AI label reading, a review list before saving, and a "PDF import · beta" tag on each tool that syncs to the shared library.
+- Squaring up: "Square to long axis" now aligns each shape to its tightest-fitting rectangle, so rectangular shapes no longer come out tilted and oversized.
+- Fixed: the Close button on a tool's details didn't work since 0.13.
+
 ## 0.17.0 (Dec 31, 2026)
 - Search: a page for every library tool (outline, size, details, SVG and DXF downloads), a library index at /library/, a sitemap, robots.txt, better titles and descriptions, share previews and structured data. Tool pages and the sitemap update whenever the owner's library syncs.
 - Tool directory: Handout or catalog has a new layout, a printable directory of thumbnails (12 tools per Letter page) with each tool's outline, details and a QR code to its page. Catalog pages (one tool per page) get the QR code too.
