@@ -61,6 +61,6 @@
 | [t0049 Driver 7](tools/t0049_Driver_7/README.md) |  |  | Hand tools / Screwdrivers |  | 183.8 x 34.4 |
 | [Tape measure](tools/Tape_measure/README.md) | Stanley | 33-725 | Measuring |  | 84.2 x 79.6 |
 | [Thing](tools/Thing/README.md) |  |  |  |  | 271.3 x 50.5 |
-| [wire cutters 412073](tools/wire_cutters_412073/README.md) | Rock River | 412073 |  | Station 1 | 199.5 x 70.3 |
+| [wire cutters 412073](tools/wire_cutters_412073/README.md) | Rock River | 412073 | Hand tools / Pliers | Station 1 | 199.5 x 70.3 |
 | [Wiremans pliers](tools/Wiremans_pliers/README.md) | Rock river | 2112077 |  |  | 233.7 x 72.0 |
 | [Wiremans pliers](tools/Wiremans_pliers_2/README.md) | Rock river | 2112077 | Pliers |  | 233.7 x 71.9 |
